@@ -1,0 +1,22 @@
+name: Testes
+on: [push, pull_request]
+jobs:
+  teste:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q app ferramentas tests
+      - run: python -m unittest discover -s tests -v
+      - run: python -m app --autoteste
+      - run: python -m ferramentas.gerar_identidade
+      - uses: actions/upload-artifact@v4
+        with:
+          name: identidade-${{ matrix.os }}
+          path: identidade_visual/

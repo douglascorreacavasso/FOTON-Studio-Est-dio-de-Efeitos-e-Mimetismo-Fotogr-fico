@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+*.sqlite
+build/
+dist/
+identidade_visual/logo.png
+identidade_visual/app.ico
