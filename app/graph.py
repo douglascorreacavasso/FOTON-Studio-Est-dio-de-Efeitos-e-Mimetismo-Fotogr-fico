@@ -5,6 +5,7 @@ Não é o cérebro Arch-Neural original, nem rede neural profunda treinada.
 import hashlib
 import json
 import sqlite3
+import uuid
 from contextlib import closing
 from pathlib import Path
 from datetime import datetime, timezone
@@ -26,6 +27,7 @@ class Grafo:
               peso REAL NOT NULL DEFAULT 0,observacoes INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(origem,destino,tipo));
             CREATE TABLE IF NOT EXISTS experiencias(id TEXT PRIMARY KEY,receita TEXT REFERENCES nos(id),
               origem_hash TEXT,alvo_hash TEXT,ganho REAL,estado TEXT,criado_em TEXT,detalhe TEXT);
+            CREATE TABLE IF NOT EXISTS usos(id TEXT PRIMARY KEY,receita TEXT REFERENCES nos(id),origem_hash TEXT,saida_hash TEXT,criado_em TEXT);
             """)
     def conectar(self):
         c=sqlite3.connect(self.path,timeout=15);c.execute("PRAGMA foreign_keys=ON");return c
@@ -66,3 +68,45 @@ class Grafo:
               GROUP BY n.id,n.dados ORDER BY AVG(e.ganho) DESC""").fetchall()
         return [{"id":r[0],"receita":json.loads(r[1]),"pares":r[2],"ganho_medio":r[4],
                  "estado":"candidata_reutilizavel" if r[2]>=2 and r[3]>0.002 else "experimental"} for r in rows]
+
+    def registrar_uso(self,original,saida,receita):
+        # Aplicação sem referência registra atividade, não ganho de qualidade.
+        if original.size!=saida.size or hash_image(aplicar(original,receita))!=hash_image(saida):
+            raise ValueError("Saída não corresponde à receita.")
+        texto=serial(receita);rid="receita:"+hashlib.sha256(texto.encode()).hexdigest()
+        eid=uuid.uuid4().hex
+        with closing(self.conectar()) as c,c:
+            c.execute("BEGIN IMMEDIATE")
+            c.execute("INSERT OR IGNORE INTO nos VALUES(?,?,?)",(rid,"receita",texto))
+            c.execute("INSERT INTO usos VALUES(?,?,?,?,?)",(eid,rid,hash_image(original),hash_image(saida),datetime.now(timezone.utc).isoformat()))
+            node="uso:"+eid
+            c.execute("INSERT INTO nos VALUES(?,?,?)",(node,"evento",serial({"estado":"observed"})))
+            c.execute("INSERT INTO arestas VALUES(?,?,?,?,?)",(rid,node,"uso_sem_referencia",0,1))
+        return eid
+
+    def pacote(self):
+        with closing(self.conectar()) as c:
+            calib=c.execute("SELECT id,receita,ganho,estado,detalhe FROM experiencias ORDER BY criado_em,id LIMIT 10001").fetchall()
+            usos=c.execute("SELECT id,receita FROM usos ORDER BY criado_em,id LIMIT 10001").fetchall()
+        if len(calib)+len(usos)>10000:raise ValueError("Limite de 10000 eventos; paginação pendente.")
+        def contexto(servico):
+            return hashlib.sha256(serial(["foton-studio",servico]).encode()).hexdigest()
+        eventos=[]
+        for eid,rid,ganho,estado,detalhe in calib:
+            metrics=json.loads(detalhe)
+            metrics["ganho"]=ganho
+            # Ajuste no mesmo par não constitui validação independente.
+            eventos.append({"event_id":eid,"service":"calibrar_efeito","context_hash":contexto("calibrar_efeito"),
+                "outcome":"observed","recipe_version":rid,"metrics":metrics})
+        for eid,rid in usos:
+            eventos.append({"event_id":eid,"service":"aplicar_efeito","context_hash":contexto("aplicar_efeito"),
+                "outcome":"observed","recipe_version":rid,"metrics":{}})
+        return {"schema_version":"1.0","namespace":"foton-studio","pack_id":uuid.uuid4().hex,
+                "created_at":datetime.now(timezone.utc).isoformat(),
+                "capabilities":[{"service":s,"version":"0.2.0"} for s in ("calibrar_efeito","aplicar_efeito")],
+                "experiences":eventos}
+
+    def exportar(self,destino):
+        pacote=self.pacote()
+        with Path(destino).open("x",encoding="utf-8") as f:
+            json.dump(pacote,f,ensure_ascii=False,indent=2)

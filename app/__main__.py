@@ -9,18 +9,44 @@ from .graph import Grafo
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--autoteste",action="store_true")
+    p.add_argument("--calibrar",nargs=2,metavar=("ORIGINAL","ALVO"))
+    p.add_argument("--aplicar",nargs=3,metavar=("ORIGINAL","RECEITA_JSON","SAIDA_PNG"))
+    p.add_argument("--exportar-experiencias",type=Path)
     args=p.parse_args()
     if args.autoteste:
         a=Image.new("RGBA",(24,24),(80,100,120,255));b=aplicar(a,[{"op":"brilho","valor":1.5}])
         r=calibrar(a,b);assert r["melhorou"];print(json.dumps(r));return
+    pasta=Path(os.environ.get("FOTON_DADOS") or Path(os.environ.get("LOCALAPPDATA",str(Path.home()/".local/share")))/"FotonStudio")
+    if args.calibrar or args.aplicar or args.exportar_experiencias:
+        if sum(bool(x) for x in (args.calibrar,args.aplicar,args.exportar_experiencias))!=1:
+            p.error("Escolha uma operação por chamada.")
+        rede=Grafo(pasta/"experiencias.sqlite")
+        if args.exportar_experiencias:
+            rede.exportar(args.exportar_experiencias);return
+        if args.calibrar:
+            a,b=(abrir(x) for x in args.calibrar)
+            r=calibrar(a,b);exp=rede.registrar(a,b,r["receita"])
+            print(json.dumps({**r,"experiencia":exp},ensure_ascii=False));return
+        original,receita_path,destino=args.aplicar
+        if Path(destino).suffix.lower()!=".png":raise ValueError("Destino deve ser PNG.")
+        a=abrir(original);receita=json.loads(Path(receita_path).read_text(encoding="utf-8"))
+        b=aplicar(a,receita)
+        if Path(destino).resolve()==Path(original).resolve():raise ValueError("Preserve o original.")
+        import io
+        buffer=io.BytesIO();b.save(buffer,format="PNG")
+        with Path(destino).open("xb") as f:f.write(buffer.getvalue())
+        try:
+            eid=rede.registrar_uso(a,b,receita)
+        except Exception:
+            print(json.dumps({"estado":"exportado","aviso":"Arquivo salvo; memória indisponível."}));return
+        print(json.dumps({"estado":"exportado","experiencia_id":eid}));return
     import tkinter as tk
     from tkinter import ttk,filedialog,messagebox
     from ferramentas.gerar_identidade import garantir
     if os.name=="nt":
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("FotonStudio.Editor")
-    root=tk.Tk();root.title("FOTON Studio — 0.1.0");root.geometry("1200x820");root.minsize(900,650);root.configure(bg="#0A1428")
-    pasta=Path(os.environ.get("LOCALAPPDATA",str(Path.home()/".local/share")))/"FotonStudio"
+    root=tk.Tk();root.title("FOTON Studio — 0.2.0");root.geometry("1200x820");root.minsize(900,650);root.configure(bg="#0A1428")
     pasta.mkdir(parents=True,exist_ok=True)
     png,ico=garantir(pasta/"identidade_visual")
     icon=tk.PhotoImage(file=str(png));root.iconphoto(True,icon)
@@ -73,7 +99,12 @@ def main():
             try:
                 dest=Path(path).resolve()
                 if dest==estado["origem"] or dest.exists():raise ValueError("Escolha um novo arquivo; originais e saídas existentes são preservados.")
-                estado["saida"].save(dest);status.set("PNG exportado.")
+                estado["saida"].save(dest)
+                try:
+                    rede.registrar_uso(estado["original"],estado["saida"],estado["receita"])
+                    status.set("PNG exportado; uso registrado sem inferir qualidade.")
+                except Exception:
+                    status.set("PNG exportado; registro de experiência indisponível.")
             except Exception as e:messagebox.showerror("Exportar",str(e))
     def reset():
         atualizar([])
