@@ -65,6 +65,8 @@ def carregar(caminho):
         _exigir(isinstance(py.get("entrada"), str) and py["entrada"].endswith((".py", ".pyw")), "python.entrada: arquivo .py de entrada")
         py.setdefault("requirements", "requirements.txt")
         py.setdefault("janela", True)
+        py.setdefault("preparar_modulo", "")
+        _exigir(isinstance(py["preparar_modulo"], str) and (not py["preparar_modulo"] or re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", py["preparar_modulo"])), "python.preparar_modulo: módulo Python local válido")
         for lista in ("dados", "coletar", "coletar_dados", "ocultos", "caminhos"):
             py.setdefault(lista, [])
             _exigir(isinstance(py[lista], list) and all(isinstance(x, str) for x in py[lista]), f"python.{lista}: lista de textos")

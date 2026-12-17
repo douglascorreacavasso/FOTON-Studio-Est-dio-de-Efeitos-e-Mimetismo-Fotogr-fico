@@ -59,6 +59,8 @@ def modo_python(cfg, projeto, saida):
         pip("-r", req)
     else:
         print(f"Aviso: {req.name} não existe; seguindo sem dependências extras.")
+    if py["preparar_modulo"]:
+        rodar([sys.executable, "-m", py["preparar_modulo"]], cwd=projeto)
     pip(PYINSTALLER)
     entrada = (projeto / py["entrada"]).resolve()
     if not entrada.is_file():

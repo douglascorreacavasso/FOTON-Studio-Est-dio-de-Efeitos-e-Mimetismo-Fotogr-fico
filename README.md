@@ -10,3 +10,6 @@ Curvas tonais, histograma RGB, mimetismo por quantis, LUT JSON, máscara elípti
 
 ## V0.8 — engenharia óptica
 Adaptadores reais opcionais OpenCV e scikit-image: `pip install -r requirements-visao.txt` para habilitar filtros CLAHE/bilateral, Canny, descritores e comparação SSIM/Delta E 2000. [Escopo](documentos/RODADA_VISAO_V0.8.md). Sem as dependências, o editor clássico continua funcionando.
+
+## V0.9 — pacote desktop candidato
+`instalador.json` fixa modo Python, identidade e versão. `GERAR_INSTALADOR.bat` gera candidato local Windows; CI `Instalador Windows candidato` compila, instala, executa autoteste do binário e desinstala. Não publicar como release estável antes da homologação. [Notas](documentos/RODADA_INSTALADOR_V0.9.md).

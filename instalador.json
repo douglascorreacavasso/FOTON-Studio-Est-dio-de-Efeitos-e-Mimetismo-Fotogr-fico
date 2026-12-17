@@ -1,0 +1,27 @@
+{
+  "app_id": "FotonStudio.Editor",
+  "nome": "FOTON Studio",
+  "versao_arquivo": "VERSION",
+  "versao": "0.9.0",
+  "modo": "python",
+  "executavel": "FotonStudio.exe",
+  "pasta": "FotonStudio",
+  "icone": "identidade_visual/app.ico",
+  "webview2": false,
+  "python": {
+    "entrada": "foton_launcher.py",
+    "requirements": "requirements-visao.txt",
+    "janela": true,
+    "preparar_modulo": "ferramentas.gerar_identidade",
+    "coletar": [
+      "skimage"
+    ],
+    "dados": [
+      "identidade_visual;identidade_visual"
+    ]
+  },
+  "teste_fumaca": {
+    "argumentos": "",
+    "espera_segundos": 15
+  }
+}
