@@ -4,3 +4,6 @@ Editor de efeitos e mimetismo fotográfico — fundação V0.1.0. Python 3.10+ e
 
 ## V0.6 — projetos em camadas
 Mesa de camadas permite salvar e reabrir composições `.foton` (ZIP raster v1), sem sobrescrever projetos existentes. [Documento mestre e plano completo](documentos/FOTON-STUDIO-DOCUMENTO-MESTRE.md). [Notas da rodada](documentos/RODADA_PROJETOS_V0.6.md). A homologação Windows e os motores externos permanecem pendentes.
+
+## V0.7 — laboratório fotográfico
+Curvas tonais, histograma RGB, mimetismo por quantis, LUT JSON, máscara elíptica/importada/inversa, mapa de diferença, PSNR e lote cancelável. Abra **Laboratório fotográfico** no editor. [Escopo e limites](documentos/RODADA_FOTOGRAFIA_V0.7.md).
