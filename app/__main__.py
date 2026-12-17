@@ -51,7 +51,7 @@ def main():
     if os.name=="nt":
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("FotonStudio.Editor")
-    root=tk.Tk();root.title("FOTON Studio — 0.4.0");root.geometry("1200x820");root.minsize(900,650);root.configure(bg="#0A1428")
+    root=tk.Tk();root.title("FOTON Studio — 0.5.0");root.geometry("1200x820");root.minsize(900,650);root.configure(bg="#0A1428")
     pasta.mkdir(parents=True,exist_ok=True)
     png,ico=garantir(pasta/"identidade_visual")
     icon=tk.PhotoImage(file=str(png));root.iconphoto(True,icon)
@@ -211,5 +211,10 @@ def main():
         ttk.Scale(controles,from_=lo,to=hi,variable=v,orient="horizontal").pack(fill="x")
     ttk.Button(controles,text="Aplicar ajustes",command=manual).pack(fill="x",pady=12)
     ttk.Button(controles,text="Restaurar original",command=reset).pack(fill="x")
+    def camadas():
+        if estado["saida"] is None:return messagebox.showinfo("FOTON","Abra uma imagem primeiro.")
+        from .mesa_camadas import abrir_mesa
+        abrir_mesa(root,estado["saida"],rede)
+    ttk.Button(controles,text="Mesa de camadas",command=camadas).pack(fill="x",pady=8)
     root.mainloop()
 if __name__=="__main__":main()

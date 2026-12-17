@@ -28,6 +28,7 @@ class Grafo:
             CREATE TABLE IF NOT EXISTS experiencias(id TEXT PRIMARY KEY,receita TEXT REFERENCES nos(id),
               origem_hash TEXT,alvo_hash TEXT,ganho REAL,estado TEXT,criado_em TEXT,detalhe TEXT);
             CREATE TABLE IF NOT EXISTS usos(id TEXT PRIMARY KEY,receita TEXT REFERENCES nos(id),origem_hash TEXT,saida_hash TEXT,criado_em TEXT);
+            CREATE TABLE IF NOT EXISTS composicoes(id TEXT PRIMARY KEY,saida_hash TEXT NOT NULL,metricas TEXT NOT NULL,criado_em TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS validacoes(id TEXT PRIMARY KEY,receita TEXT REFERENCES nos(id),
               origem_hash TEXT NOT NULL,alvo_hash TEXT NOT NULL,erro_base REAL NOT NULL,erro_final REAL NOT NULL,
               criado_em TEXT NOT NULL,UNIQUE(receita,origem_hash));
@@ -125,12 +126,25 @@ class Grafo:
                 "estado":"aprovada_no_conjunto_local" if n>=2 and minimo>0.002 else "validacao_insuficiente_ou_negativa",
                 "limite":"Originais distintos por hash; independência semântica e representatividade dependem do operador."}
 
+    def registrar_composicao(self,imagem,metricas):
+        if set(metricas)!={"camadas","visiveis","mascaras"} or any(type(v) is not int or not 0<=v<=16 for v in metricas.values()):
+            raise ValueError("Resumo inválido.")
+        if not 1<=metricas["camadas"] or max(metricas["visiveis"],metricas["mascaras"])>metricas["camadas"]:raise ValueError("Resumo inconsistente.")
+        eid=uuid.uuid4().hex;node="composicao:"+eid;servico="operador:compor_camadas"
+        with closing(self.conectar()) as c,c:
+            c.execute("INSERT INTO composicoes VALUES(?,?,?,?)",(eid,hash_image(imagem),serial(metricas),datetime.now(timezone.utc).isoformat()))
+            c.execute("INSERT OR IGNORE INTO nos VALUES(?,?,?)",(servico,"operador",serial({"nome":"compor_camadas"})))
+            c.execute("INSERT INTO nos VALUES(?,?,?)",(node,"evento",serial({"estado":"observed"})))
+            c.execute("INSERT INTO arestas VALUES(?,?,?,?,?)",(servico,node,"uso_sem_referencia",0,1))
+        return eid
+
     def pacote(self):
         with closing(self.conectar()) as c:
             calib=c.execute("SELECT id,receita,ganho,estado,detalhe FROM experiencias ORDER BY criado_em,id LIMIT 10001").fetchall()
             usos=c.execute("SELECT id,receita FROM usos ORDER BY criado_em,id LIMIT 10001").fetchall()
             valid=c.execute("SELECT id,receita,erro_base,erro_final FROM validacoes ORDER BY criado_em,id LIMIT 10001").fetchall()
-        if len(calib)+len(usos)+len(valid)>10000:raise ValueError("Limite de 10000 eventos; paginação pendente.")
+            comp=c.execute("SELECT id,metricas FROM composicoes ORDER BY criado_em,id LIMIT 10001").fetchall()
+        if len(calib)+len(usos)+len(valid)+len(comp)>10000:raise ValueError("Limite de 10000 eventos; paginação pendente.")
         def contexto(servico):
             return hashlib.sha256(serial(["foton-studio",servico]).encode()).hexdigest()
         eventos=[]
@@ -146,9 +160,12 @@ class Grafo:
         for eid,rid,eb,ef in valid:
             eventos.append({"event_id":eid,"service":"validar_efeito","context_hash":contexto("validar_efeito"),
                 "outcome":"observed","recipe_version":rid,"metrics":{"erro_base":eb,"erro_final":ef,"ganho":eb-ef}})
+        for eid,metricas in comp:
+            eventos.append({"event_id":eid,"service":"compor_camadas","context_hash":contexto("compor_camadas"),
+                "outcome":"observed","recipe_version":None,"metrics":json.loads(metricas)})
         return {"schema_version":"1.0","namespace":"foton-studio","pack_id":uuid.uuid4().hex,
                 "created_at":datetime.now(timezone.utc).isoformat(),
-                "capabilities":[{"service":s,"version":"0.3.0"} for s in ("calibrar_efeito","aplicar_efeito","validar_efeito")],
+                "capabilities":[{"service":s,"version":"0.5.0"} for s in ("calibrar_efeito","aplicar_efeito","validar_efeito","compor_camadas")],
                 "experiences":eventos}
 
     def exportar(self,destino):
