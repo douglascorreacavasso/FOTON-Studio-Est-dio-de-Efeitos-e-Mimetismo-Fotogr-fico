@@ -1,0 +1,2 @@
+# V0.5 — mesa de camadas
+Composição raster independente a partir da prévia, até 16 camadas e 40 milhões de pixels somados. Ordem, coordenadas, opacidade, visibilidade, máscara cinza (branco revela), recorte de borda e exportação PNG exclusiva. Uso observado no grafo, sem inferir qualidade. Não modifica os originais nem o editor de efeitos. Ainda sem arquivo de projeto editável, pincel, undo/redo, mesclagens adicionais ou homologação gráfica. Testes de pixel e memória.
