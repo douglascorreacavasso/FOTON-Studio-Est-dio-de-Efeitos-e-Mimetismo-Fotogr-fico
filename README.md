@@ -7,3 +7,6 @@ Mesa de camadas permite salvar e reabrir composições `.foton` (ZIP raster v1),
 
 ## V0.7 — laboratório fotográfico
 Curvas tonais, histograma RGB, mimetismo por quantis, LUT JSON, máscara elíptica/importada/inversa, mapa de diferença, PSNR e lote cancelável. Abra **Laboratório fotográfico** no editor. [Escopo e limites](documentos/RODADA_FOTOGRAFIA_V0.7.md).
+
+## V0.8 — engenharia óptica
+Adaptadores reais opcionais OpenCV e scikit-image: `pip install -r requirements-visao.txt` para habilitar filtros CLAHE/bilateral, Canny, descritores e comparação SSIM/Delta E 2000. [Escopo](documentos/RODADA_VISAO_V0.8.md). Sem as dependências, o editor clássico continua funcionando.
