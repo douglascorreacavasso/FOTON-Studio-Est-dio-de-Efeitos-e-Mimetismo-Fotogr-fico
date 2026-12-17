@@ -6,3 +6,5 @@ build/
 dist/
 identidade_visual/logo.png
 identidade_visual/app.ico
+instalador_gerado/
+_build_instalador/
