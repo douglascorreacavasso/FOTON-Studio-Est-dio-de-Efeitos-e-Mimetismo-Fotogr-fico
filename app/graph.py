@@ -71,8 +71,16 @@ class Grafo:
             rows=c.execute("""SELECT n.id,n.dados,COUNT(DISTINCT e.origem_hash),MIN(e.ganho),AVG(e.ganho)
               FROM nos n JOIN experiencias e ON n.id=e.receita WHERE n.tipo='receita'
               GROUP BY n.id,n.dados ORDER BY AVG(e.ganho) DESC""").fetchall()
-        return [{"id":r[0],"receita":json.loads(r[1]),"pares":r[2],"ganho_medio":r[4],
-                 "estado":"candidata_reutilizavel" if r[2]>=2 and r[3]>0.002 else "experimental"} for r in rows]
+            val={r[0]:r[1:] for r in c.execute("SELECT receita,COUNT(*),MIN(erro_base-erro_final),AVG(erro_base-erro_final) FROM validacoes GROUP BY receita")}
+        resultado=[]
+        for r in rows:
+            n,minimo,media=val.get(r[0],(0,None,None))
+            estado="candidata_reutilizavel" if r[2]>=2 and r[3]>0.002 else "experimental"
+            if n:
+                estado="aprovada_no_conjunto_local" if n>=2 and minimo>0.002 else "validacao_insuficiente_ou_negativa"
+            resultado.append({"id":r[0],"receita":json.loads(r[1]),"pares":r[2],"ganho_medio":r[4],
+                              "amostras_separadas":n,"ganho_validacao":media,"estado":estado})
+        return resultado
 
     def registrar_uso(self,original,saida,receita):
         # Aplicação sem referência registra atividade, não ganho de qualidade.
