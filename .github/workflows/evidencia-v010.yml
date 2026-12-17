@@ -19,7 +19,7 @@ jobs:
       - name: Fotografias autorizadas e perfil CC0
         run: |
           mkdir -p dados_teste
-          curl --fail --location --retry 2 --max-time 90 'https://eol.jsc.nasa.gov/DatabaseImages/ESC/large/ISS075/ISS075-E-60500.JPG' -o dados_teste/nasa.jpg
+          curl --fail --location --retry 1 --connect-timeout 15 --max-time 90 -A 'FOTONStudio/0.10 (research benchmark)' 'https://commons.wikimedia.org/wiki/Special:FilePath/ISS075-E-60500_-_View_of_Earth.jpg' -o dados_teste/nasa.jpg
           curl --fail --location --retry 2 --max-time 90 'https://raw.githubusercontent.com/saucecontrol/Compact-ICC-Profiles/master/profiles/DisplayP3-v4.icc' -o dados_teste/P3.icc
       - name: Benchmark e telas reais
         run: xvfb-run -a -s "-screen 0 1440x1000x24" python -m ferramentas.evidencia_v010 dados_teste/nasa.jpg dados_teste/P3.icc evidencias_v010

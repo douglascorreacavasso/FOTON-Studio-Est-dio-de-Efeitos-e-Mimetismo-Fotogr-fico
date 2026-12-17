@@ -27,7 +27,7 @@ def main():
     for engine in ("pillow","vips"):
         for _ in range(3):
             runs.append(json.loads(subprocess.check_output([sys.executable,"-m","ferramentas.evidencia_v010","--bench",str(path),engine],text=True)))
-    report={"foto_grande":{"dimensoes":size,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"fonte":"NASA ISS075-E-60500"},"benchmark":runs,"fotos":[]}
+    report={"foto_grande":{"dimensoes":size,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"fonte":"Wikimedia Commons / NASA ISS075-E-60500"},"benchmark":runs,"fotos":[]}
     perfil=cor_icc.perfil_p3(p3)
     for nome,arr in (("astronaut",data.astronaut()),("coffee",data.coffee())):
         a=Image.fromarray(arr).convert("RGBA");d=ajustes.Documento(a);h0=d.hash()
