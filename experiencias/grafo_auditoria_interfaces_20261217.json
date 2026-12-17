@@ -1,0 +1,406 @@
+{
+  "schema": "mimicry-experience-graph/1",
+  "id": "auditoria-ui-20261217-foton",
+  "date": "2026-12-17",
+  "owner": "Douglas Corrêa Cavasso",
+  "role": "FOTON-Studio-Est-dio-de-Efeitos-e-Mimetismo-Fotogr-fico",
+  "nodes": [
+    {
+      "id": "captura-revisada",
+      "type": "evidence",
+      "label": "Interface executada em Linux virtual",
+      "status": "observed",
+      "source": "https://github.com/douglascorreacavasso/Marketron/blob/evidencias/telas-49994877755/documentos/capturas/rodada-visual/foton-editor.png",
+      "revision": "6b3a637afab175a980de0bb4c7b7591230d4ccf1",
+      "tags": [
+        "ui",
+        "qa"
+      ],
+      "metrics": {
+        "geometria": {
+          "foton": [],
+          "foton-minimo": [],
+          "foton-editor": [],
+          "foton-editor-minimo": [],
+          "foton-camadas": []
+        },
+        "visual": {
+          "CIS_controle_mae": 0,
+          "OTA_roi": {
+            "roi": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "native_size": [
+              256,
+              256
+            ],
+            "rgb_quantiles": [
+              [
+                10,
+                20,
+                40
+              ],
+              [
+                10,
+                20,
+                40
+              ],
+              [
+                10,
+                20,
+                40
+              ],
+              [
+                10,
+                20,
+                40
+              ],
+              [
+                10,
+                20,
+                40
+              ]
+            ],
+            "edge_orientation_deg": 169.58724518851528,
+            "orientation_strength": 0.0973741992244004,
+            "gradient_xy": [
+              1.3930759803921569,
+              1.1441176470588235
+            ],
+            "mode": "reviewed_roi",
+            "physical_material": null,
+            "metric_depth": null
+          },
+          "OCROTA": {
+            "segmentation": "full_plane",
+            "depth_kind": "visible_silhouette_prior_not_measured"
+          },
+          "VOTRA": {
+            "global_quality": {
+              "analysis_size_px": [
+                640,
+                437
+              ],
+              "dark_fraction": 0,
+              "bright_fraction": 0,
+              "contrast_p05_p95": 18,
+              "laplacian_variance": 502.9837528604119,
+              "warnings": [
+                "low_contrast"
+              ],
+              "basis": "heuristic_not_calibrated"
+            },
+            "tiles": [
+              {
+                "bbox_analysis_px": [
+                  0,
+                  0,
+                  197,
+                  135
+                ],
+                "contrast_p01_p99": 132,
+                "laplacian_variance": 885.4490986913116,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  148,
+                  0,
+                  345,
+                  135
+                ],
+                "contrast_p01_p99": 111,
+                "laplacian_variance": 940.2400933982159,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  295,
+                  0,
+                  492,
+                  135
+                ],
+                "contrast_p01_p99": 103,
+                "laplacian_variance": 875.7035026925331,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  443,
+                  0,
+                  640,
+                  135
+                ],
+                "contrast_p01_p99": 126,
+                "laplacian_variance": 1591.5961924604126,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  0,
+                  101,
+                  197,
+                  236
+                ],
+                "contrast_p01_p99": 0,
+                "laplacian_variance": 0,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  148,
+                  101,
+                  345,
+                  236
+                ],
+                "contrast_p01_p99": 0,
+                "laplacian_variance": 0,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  295,
+                  101,
+                  492,
+                  236
+                ],
+                "contrast_p01_p99": 0,
+                "laplacian_variance": 0,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  443,
+                  101,
+                  640,
+                  236
+                ],
+                "contrast_p01_p99": 142,
+                "laplacian_variance": 1379.5630757661215,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  0,
+                  201,
+                  197,
+                  336
+                ],
+                "contrast_p01_p99": 0,
+                "laplacian_variance": 0,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  148,
+                  201,
+                  345,
+                  336
+                ],
+                "contrast_p01_p99": 0,
+                "laplacian_variance": 0,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  295,
+                  201,
+                  492,
+                  336
+                ],
+                "contrast_p01_p99": 0,
+                "laplacian_variance": 0,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  443,
+                  201,
+                  640,
+                  336
+                ],
+                "contrast_p01_p99": 18,
+                "laplacian_variance": 1.0308704643730024,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  0,
+                  302,
+                  197,
+                  437
+                ],
+                "contrast_p01_p99": 67.06000000000131,
+                "laplacian_variance": 650.8317352885881,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  148,
+                  302,
+                  345,
+                  437
+                ],
+                "contrast_p01_p99": 0,
+                "laplacian_variance": 0,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  295,
+                  302,
+                  492,
+                  437
+                ],
+                "contrast_p01_p99": 0,
+                "laplacian_variance": 0,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  443,
+                  302,
+                  640,
+                  437
+                ],
+                "contrast_p01_p99": 0,
+                "laplacian_variance": 0,
+                "signal": false
+              }
+            ],
+            "signal_tiles": 6,
+            "sparse_detail_signal": true,
+            "basis": "experimental_correlated_tile_heuristic_not_calibrated"
+          },
+          "MRC": {
+            "orientation": [
+              0.2154744267463684,
+              0.05015350133180618,
+              0.04134732857346535,
+              0.04437779635190964,
+              0.04334520921111107,
+              0.06895776838064194,
+              0.2802867293357849,
+              0.043666936457157135,
+              0.0434831902384758,
+              0.044825732707977295,
+              0.05275971069931984,
+              0.07132165133953094
+            ],
+            "fine_std": 0.031283676624298096,
+            "middle_std": 0.020399272441864014
+          },
+          "RIP": {
+            "schema": 1,
+            "perfil": "desktop",
+            "homologado": false,
+            "normas": [
+              "PTSA v1.0",
+              "Universal 2026-12-15"
+            ],
+            "checks": [
+              {
+                "id": "perfil",
+                "estado": "observado",
+                "evidencia": "desktop"
+              },
+              {
+                "id": "index",
+                "estado": "observado",
+                "evidencia": "index.html"
+              },
+              {
+                "id": "readme",
+                "estado": "observado",
+                "evidencia": "README.md"
+              },
+              {
+                "id": "documentacao",
+                "estado": "observado",
+                "evidencia": [
+                  "documentos"
+                ]
+              },
+              {
+                "id": "testes",
+                "estado": "observado",
+                "evidencia": [
+                  "tests"
+                ]
+              },
+              {
+                "id": "manifesto_release",
+                "estado": "pendente",
+                "evidencia": "release.json; formatos equivalentes precisam de revisão"
+              },
+              {
+                "id": "instalador_windows_raiz",
+                "estado": "verificar_release_ou_instalador_ausente",
+                "evidencia": []
+              },
+              {
+                "id": "instalacao_nativa",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              },
+              {
+                "id": "atualizacao_mesmo_produto",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              },
+              {
+                "id": "preservacao_dados",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              },
+              {
+                "id": "rollback",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              },
+              {
+                "id": "links_e_integridade",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              },
+              {
+                "id": "regressao",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              },
+              {
+                "id": "auditoria_independente",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "licao-ui",
+      "type": "lesson",
+      "label": "Organizar controles e preservar estados",
+      "rule": "Prévia proporcional ao viewport; preservar arquivos e comparar original e resultado sem alteração de escala enganosa.",
+      "status": "candidate_rule",
+      "tags": [
+        "ui",
+        "qa"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "captura-revisada",
+      "to": "licao-ui",
+      "relation": "supports"
+    }
+  ],
+  "training_status": "not_neural_training",
+  "gep_status": "not_imported",
+  "promotion": "candidate"
+}
