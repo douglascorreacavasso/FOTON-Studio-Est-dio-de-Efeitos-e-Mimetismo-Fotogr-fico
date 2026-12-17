@@ -1,3 +1,6 @@
 # FOTON Studio
 
 Editor de efeitos e mimetismo fotográfico — fundação V0.1.0. Python 3.10+ e Tkinter. Instale `pip install -r requirements.txt`; execute `python -m app`. Autoteste `python -m app --autoteste`; testes `python -m unittest discover -s tests -v`. Grafo interno adaptativo local, sem tela própria. Ícone gerado ao iniciar e por `python -m ferramentas.gerar_identidade`. Não há instalador homologado nem editor profissional completo. [Arquitetura e botões](documentos/ARQUITETURA.md). Autor: Douglas Corrêa Cavasso.
+
+## V0.6 — projetos em camadas
+Mesa de camadas permite salvar e reabrir composições `.foton` (ZIP raster v1), sem sobrescrever projetos existentes. [Documento mestre e plano completo](documentos/FOTON-STUDIO-DOCUMENTO-MESTRE.md). [Notas da rodada](documentos/RODADA_PROJETOS_V0.6.md). A homologação Windows e os motores externos permanecem pendentes.

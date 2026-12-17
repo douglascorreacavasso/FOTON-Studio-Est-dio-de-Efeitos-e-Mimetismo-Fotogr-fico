@@ -1,0 +1,2 @@
+# V0.6 — persistência de composição
+17/12/2026. Salvar/abrir .foton na mesa de camadas; formato ZIP com manifesto e PNGs; sem sobrescrita; abertura não extrai arquivos. Mesa acessível sem imagem aberta (canvas inicial transparente 1024×768). Testes de ida e volta, versão incompatível e canvas independente adicionados. CI existente deve executar; não há homologação manual Windows nesta rodada. Rollback: reverter o commit, sem apagar dados do usuário. Limites: edição de camadas normal; sem histórico, RAW, ICC, EXIF, adaptação de HTML ou motores externos.

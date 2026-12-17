@@ -5,6 +5,7 @@ from tkinter import ttk,filedialog,messagebox
 from PIL import ImageTk
 from .effects import abrir
 from .camadas import Projeto
+from .projeto_arquivo import salvar_projeto, abrir_projeto
 
 def abrir_mesa(root,base,rede):
     p=Projeto(base);w=tk.Toplevel(root);w.title("FOTON — camadas");w.geometry("1080x740");w.minsize(850,620);w.transient(root);w.grab_set()
@@ -53,6 +54,17 @@ def abrir_mesa(root,base,rede):
         i=idx()
         if messagebox.askyesno("Remover","Remover da composição? O arquivo original será preservado.",parent=w):
             p.remover(i);mostrar(min(i,len(p.camadas)-1))
+    def salvar_composicao():
+        f=filedialog.asksaveasfilename(parent=w,defaultextension=".foton",filetypes=[("Projeto FOTON","*.foton")])
+        if f:
+            salvar_projeto(p,f)
+            messagebox.showinfo("Projeto","Projeto salvo com camadas editáveis.",parent=w)
+    def abrir_composicao():
+        nonlocal p
+        f=filedialog.askopenfilename(parent=w,filetypes=[("Projeto FOTON","*.foton")])
+        if f and messagebox.askyesno("Abrir projeto","Substituir a composição atual? Salve antes se necessário.",parent=w):
+            novo=abrir_projeto(f)
+            p=novo;mostrar()
     def exportar():
         f=filedialog.asksaveasfilename(parent=w,defaultextension=".png",filetypes=[("PNG","*.png")])
         if not f:return
@@ -66,5 +78,7 @@ def abrir_mesa(root,base,rede):
         ttk.Button(painel,text=label,command=lambda f=fn:seguro(f)).pack(fill="x",pady=2)
     rodape=ttk.Frame(w);rodape.pack(fill="x",padx=12,pady=10)
     ttk.Button(rodape,text="Exportar composição PNG",command=lambda:seguro(exportar)).pack(side="left")
+    ttk.Button(rodape,text="Salvar projeto",command=lambda:seguro(salvar_composicao)).pack(side="left",padx=5)
+    ttk.Button(rodape,text="Abrir projeto",command=lambda:seguro(abrir_composicao)).pack(side="left",padx=5)
     ttk.Button(rodape,text="Fechar",command=w.destroy).pack(side="right")
     lista.bind("<<ListboxSelect>>",selecionar);mostrar()
