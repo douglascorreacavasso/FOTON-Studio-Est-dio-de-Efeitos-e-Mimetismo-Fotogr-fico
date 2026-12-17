@@ -2,7 +2,7 @@
   "app_id": "FotonStudio.Editor",
   "nome": "FOTON Studio",
   "versao_arquivo": "VERSION",
-  "versao": "0.9.0",
+  "versao": "0.10.0",
   "modo": "python",
   "executavel": "FotonStudio.exe",
   "pasta": "FotonStudio",

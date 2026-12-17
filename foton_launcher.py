@@ -18,7 +18,7 @@ def smoke(destino):
     if abs(m["ssim"]-1)>1e-9 or m["delta_e_2000_medio"]>1e-9:
         raise RuntimeError("Falha nas métricas ópticas")
     with Path(destino).open("x",encoding="utf-8") as f:
-        json.dump({"ok":True,"versao":"0.9.0","motores":deps,"metricas":m},f,ensure_ascii=False)
+        json.dump({"ok":True,"versao":"0.10.0","motores":deps,"metricas":m},f,ensure_ascii=False)
 if __name__=="__main__":
     if len(sys.argv)==3 and sys.argv[1]=="--smoke-file":
         try:smoke(sys.argv[2])

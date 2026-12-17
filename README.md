@@ -13,3 +13,6 @@ Adaptadores reais opcionais OpenCV e scikit-image: `pip install -r requirements-
 
 ## V0.9 — pacote desktop candidato
 `instalador.json` fixa modo Python, identidade e versão. `GERAR_INSTALADOR.bat` gera candidato local Windows; CI `Instalador Windows candidato` compila, instala, executa autoteste do binário e desinstala. Não publicar como release estável antes da homologação. [Notas](documentos/RODADA_INSTALADOR_V0.9.md).
+
+## V0.10 — editor não destrutivo
+Nova mesa de ajustes com laço, varinha contígua, pincel, histórico, projeto de ajustes e exportação ICC. Prévia de arquivos grandes com libvips opcional (`pip install -r requirements-vips.txt`), fallback Pillow. Ver [rodada 1](documentos/RODADA_1_V0.10.md).
