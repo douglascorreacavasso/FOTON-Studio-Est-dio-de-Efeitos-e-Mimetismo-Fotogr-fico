@@ -10,6 +10,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--autoteste",action="store_true")
     p.add_argument("--calibrar",nargs=2,metavar=("ORIGINAL","ALVO"))
+    p.add_argument("--validar",nargs=3,metavar=("ORIGINAL","ALVO","RECEITA_JSON"))
     p.add_argument("--aplicar",nargs=3,metavar=("ORIGINAL","RECEITA_JSON","SAIDA_PNG"))
     p.add_argument("--exportar-experiencias",type=Path)
     args=p.parse_args()
@@ -17,8 +18,8 @@ def main():
         a=Image.new("RGBA",(24,24),(80,100,120,255));b=aplicar(a,[{"op":"brilho","valor":1.5}])
         r=calibrar(a,b);assert r["melhorou"];print(json.dumps(r));return
     pasta=Path(os.environ.get("FOTON_DADOS") or Path(os.environ.get("LOCALAPPDATA",str(Path.home()/".local/share")))/"FotonStudio")
-    if args.calibrar or args.aplicar or args.exportar_experiencias:
-        if sum(bool(x) for x in (args.calibrar,args.aplicar,args.exportar_experiencias))!=1:
+    if args.calibrar or args.aplicar or args.exportar_experiencias or args.validar:
+        if sum(bool(x) for x in (args.calibrar,args.aplicar,args.exportar_experiencias,args.validar))!=1:
             p.error("Escolha uma operação por chamada.")
         rede=Grafo(pasta/"experiencias.sqlite")
         if args.exportar_experiencias:
@@ -27,6 +28,10 @@ def main():
             a,b=(abrir(x) for x in args.calibrar)
             r=calibrar(a,b);exp=rede.registrar(a,b,r["receita"])
             print(json.dumps({**r,"experiencia":exp},ensure_ascii=False));return
+        if args.validar:
+            original,alvo,receita_path=args.validar
+            r=rede.validar(abrir(original),abrir(alvo),json.loads(Path(receita_path).read_text(encoding="utf-8")))
+            print(json.dumps(r,ensure_ascii=False));return
         original,receita_path,destino=args.aplicar
         if Path(destino).suffix.lower()!=".png":raise ValueError("Destino deve ser PNG.")
         a=abrir(original);receita=json.loads(Path(receita_path).read_text(encoding="utf-8"))
@@ -46,7 +51,7 @@ def main():
     if os.name=="nt":
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("FotonStudio.Editor")
-    root=tk.Tk();root.title("FOTON Studio — 0.2.0");root.geometry("1200x820");root.minsize(900,650);root.configure(bg="#0A1428")
+    root=tk.Tk();root.title("FOTON Studio — 0.3.0");root.geometry("1200x820");root.minsize(900,650);root.configure(bg="#0A1428")
     pasta.mkdir(parents=True,exist_ok=True)
     png,ico=garantir(pasta/"identidade_visual")
     icon=tk.PhotoImage(file=str(png));root.iconphoto(True,icon)
