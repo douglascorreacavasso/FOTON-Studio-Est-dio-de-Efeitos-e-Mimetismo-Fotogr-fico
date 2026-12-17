@@ -1,0 +1,2 @@
+# Revisão visual — 17/12/2026
+Referência real: https://github.com/douglascorreacavasso/Marketron/tree/evidencias/telas-49993999514/documentos/capturas/rodada-visual. Tema escuro, hierarquia dos controles, preservação da lógica e dos ícones. Auditoria com CIS, OTA, OCROTA, VOTRA, MRC e RIP; RIP Studio produziu 25 células a partir do DOM. Necessita recaptura e homologação visual; não é treinamento neural.
