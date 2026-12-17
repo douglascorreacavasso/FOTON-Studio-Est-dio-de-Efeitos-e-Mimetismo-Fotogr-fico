@@ -5,6 +5,7 @@ Não é o cérebro Arch-Neural original, nem rede neural profunda treinada.
 import hashlib
 import json
 import sqlite3
+import uuid
 from contextlib import closing
 from pathlib import Path
 from datetime import datetime, timezone
@@ -26,6 +27,10 @@ class Grafo:
               peso REAL NOT NULL DEFAULT 0,observacoes INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(origem,destino,tipo));
             CREATE TABLE IF NOT EXISTS experiencias(id TEXT PRIMARY KEY,receita TEXT REFERENCES nos(id),
               origem_hash TEXT,alvo_hash TEXT,ganho REAL,estado TEXT,criado_em TEXT,detalhe TEXT);
+            CREATE TABLE IF NOT EXISTS usos(id TEXT PRIMARY KEY,receita TEXT REFERENCES nos(id),origem_hash TEXT,saida_hash TEXT,criado_em TEXT);
+            CREATE TABLE IF NOT EXISTS validacoes(id TEXT PRIMARY KEY,receita TEXT REFERENCES nos(id),
+              origem_hash TEXT NOT NULL,alvo_hash TEXT NOT NULL,erro_base REAL NOT NULL,erro_final REAL NOT NULL,
+              criado_em TEXT NOT NULL,UNIQUE(receita,origem_hash));
             """)
     def conectar(self):
         c=sqlite3.connect(self.path,timeout=15);c.execute("PRAGMA foreign_keys=ON");return c
@@ -45,6 +50,8 @@ class Grafo:
             def aresta(a,b,t,peso):
                 c.execute("""INSERT INTO arestas VALUES(?,?,?,?,1) ON CONFLICT(origem,destino,tipo)
                 DO UPDATE SET peso=(peso*observacoes+excluded.peso)/(observacoes+1),observacoes=observacoes+1""",(a,b,t,peso))
+            if c.execute("SELECT 1 FROM validacoes WHERE receita=? AND origem_hash=?",(rid,ah)).fetchone():
+                raise ValueError("Imagem reservada para validação desta receita; não pode ser usada para calibrá-la.")
             no(rid,"receita",receita);cid="contexto:"+contexto;no(cid,"contexto",{"nome":contexto})
             estado="favoravel" if ganho>0.002 else "desfavoravel"
             cur=c.execute("INSERT OR IGNORE INTO experiencias VALUES(?,?,?,?,?,?,?,?)",
@@ -66,3 +73,77 @@ class Grafo:
               GROUP BY n.id,n.dados ORDER BY AVG(e.ganho) DESC""").fetchall()
         return [{"id":r[0],"receita":json.loads(r[1]),"pares":r[2],"ganho_medio":r[4],
                  "estado":"candidata_reutilizavel" if r[2]>=2 and r[3]>0.002 else "experimental"} for r in rows]
+
+    def registrar_uso(self,original,saida,receita):
+        # Aplicação sem referência registra atividade, não ganho de qualidade.
+        if original.size!=saida.size or hash_image(aplicar(original,receita))!=hash_image(saida):
+            raise ValueError("Saída não corresponde à receita.")
+        texto=serial(receita);rid="receita:"+hashlib.sha256(texto.encode()).hexdigest()
+        eid=uuid.uuid4().hex
+        with closing(self.conectar()) as c,c:
+            c.execute("BEGIN IMMEDIATE")
+            c.execute("INSERT OR IGNORE INTO nos VALUES(?,?,?)",(rid,"receita",texto))
+            c.execute("INSERT INTO usos VALUES(?,?,?,?,?)",(eid,rid,hash_image(original),hash_image(saida),datetime.now(timezone.utc).isoformat()))
+            node="uso:"+eid
+            c.execute("INSERT INTO nos VALUES(?,?,?)",(node,"evento",serial({"estado":"observed"})))
+            c.execute("INSERT INTO arestas VALUES(?,?,?,?,?)",(rid,node,"uso_sem_referencia",0,1))
+        return eid
+
+    def validar(self,original,alvo,receita):
+        """Aplica receita congelada a um original ainda não calibrado; nunca reajusta."""
+        if original.size!=alvo.size or original.convert("RGBA").getchannel("A").tobytes()!=alvo.convert("RGBA").getchannel("A").tobytes():
+            raise ValueError("Dimensões ou transparência incompatíveis.")
+        texto=serial(receita);rid="receita:"+hashlib.sha256(texto.encode()).hexdigest()
+        ah,bh=hash_image(original),hash_image(alvo)
+        eb,ef=erro(original,alvo),erro(aplicar(original,receita),alvo)
+        eid=hashlib.sha256(serial(["validacao",rid,ah,bh]).encode()).hexdigest()
+        with closing(self.conectar()) as c,c:
+            c.execute("BEGIN IMMEDIATE")
+            if not c.execute("SELECT 1 FROM experiencias WHERE receita=?",(rid,)).fetchone():
+                raise ValueError("Calibre e registre a receita antes da validação.")
+            if c.execute("SELECT 1 FROM experiencias WHERE receita=? AND (origem_hash=? OR alvo_hash=?)",(rid,ah,ah)).fetchone():
+                raise ValueError("A imagem já apareceu na calibração da receita.")
+            row=c.execute("SELECT alvo_hash FROM validacoes WHERE receita=? AND origem_hash=?",(rid,ah)).fetchone()
+            if row and row[0]!=bh:raise ValueError("Original já avaliado com outra referência.")
+            cur=c.execute("INSERT OR IGNORE INTO validacoes VALUES(?,?,?,?,?,?,?)",
+                (eid,rid,ah,bh,eb,ef,datetime.now(timezone.utc).isoformat()))
+            if cur.rowcount:
+                node="validacao:"+eid
+                c.execute("INSERT INTO nos VALUES(?,?,?)",(node,"evento",serial({"estado":"validacao_separada"})))
+                c.execute("INSERT INTO arestas VALUES(?,?,?,?,?)",(rid,node,"validacao_separada",eb-ef,1))
+            n,minimo,media=c.execute("SELECT COUNT(*),MIN(erro_base-erro_final),AVG(erro_base-erro_final) FROM validacoes WHERE receita=?",(rid,)).fetchone()
+        return {"receita_id":rid,"evento_id":eid,"nova":bool(cur.rowcount),"erro_base":eb,"erro_final":ef,
+                "amostras_separadas":n,"ganho_medio":media,
+                "estado":"aprovada_no_conjunto_local" if n>=2 and minimo>0.002 else "validacao_insuficiente_ou_negativa",
+                "limite":"Originais distintos por hash; independência semântica e representatividade dependem do operador."}
+
+    def pacote(self):
+        with closing(self.conectar()) as c:
+            calib=c.execute("SELECT id,receita,ganho,estado,detalhe FROM experiencias ORDER BY criado_em,id LIMIT 10001").fetchall()
+            usos=c.execute("SELECT id,receita FROM usos ORDER BY criado_em,id LIMIT 10001").fetchall()
+            valid=c.execute("SELECT id,receita,erro_base,erro_final FROM validacoes ORDER BY criado_em,id LIMIT 10001").fetchall()
+        if len(calib)+len(usos)+len(valid)>10000:raise ValueError("Limite de 10000 eventos; paginação pendente.")
+        def contexto(servico):
+            return hashlib.sha256(serial(["foton-studio",servico]).encode()).hexdigest()
+        eventos=[]
+        for eid,rid,ganho,estado,detalhe in calib:
+            metrics=json.loads(detalhe)
+            metrics["ganho"]=ganho
+            # Ajuste no mesmo par não constitui validação independente.
+            eventos.append({"event_id":eid,"service":"calibrar_efeito","context_hash":contexto("calibrar_efeito"),
+                "outcome":"observed","recipe_version":rid,"metrics":metrics})
+        for eid,rid in usos:
+            eventos.append({"event_id":eid,"service":"aplicar_efeito","context_hash":contexto("aplicar_efeito"),
+                "outcome":"observed","recipe_version":rid,"metrics":{}})
+        for eid,rid,eb,ef in valid:
+            eventos.append({"event_id":eid,"service":"validar_efeito","context_hash":contexto("validar_efeito"),
+                "outcome":"observed","recipe_version":rid,"metrics":{"erro_base":eb,"erro_final":ef,"ganho":eb-ef}})
+        return {"schema_version":"1.0","namespace":"foton-studio","pack_id":uuid.uuid4().hex,
+                "created_at":datetime.now(timezone.utc).isoformat(),
+                "capabilities":[{"service":s,"version":"0.3.0"} for s in ("calibrar_efeito","aplicar_efeito","validar_efeito")],
+                "experiences":eventos}
+
+    def exportar(self,destino):
+        pacote=self.pacote()
+        with Path(destino).open("x",encoding="utf-8") as f:
+            json.dump(pacote,f,ensure_ascii=False,indent=2)
