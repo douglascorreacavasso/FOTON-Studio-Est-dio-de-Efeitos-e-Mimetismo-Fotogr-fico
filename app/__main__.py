@@ -51,7 +51,9 @@ def main():
     if os.name=="nt":
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("FotonStudio.Editor")
-    root=tk.Tk();root.title("FOTON Studio — 0.5.0");root.geometry("1200x820");root.minsize(900,650);root.configure(bg="#0A1428")
+    root=tk.Tk();root.title("FOTON Studio — 0.5.0");root.geometry("1200x820");root.minsize(1000,650);root.configure(bg="#0A1428")
+    from .tema import instalar
+    instalar(root,"#22D3EE")
     pasta.mkdir(parents=True,exist_ok=True)
     png,ico=garantir(pasta/"identidade_visual")
     icon=tk.PhotoImage(file=str(png));root.iconphoto(True,icon)
@@ -59,22 +61,29 @@ def main():
     rede=Grafo(pasta/"experiencias.sqlite")
     estado={"original":None,"saida":None,"alvo":None,"receita":[],"fotos":[],"origem":None}
     barra=ttk.Frame(root);barra.pack(fill="x",padx=14,pady=10)
-    tk.Label(barra,text="FOTON Studio",font=("Segoe UI",22,"bold"),fg="#087EAA").pack(side="left",padx=12)
+    tk.Label(barra,text="FOTON Studio",font=("Segoe UI",18,"bold"),fg="#22D3EE",bg="#0A1428").pack(side="left",padx=12)
     status=tk.StringVar(value="Abra uma imagem para começar.")
     centro=ttk.Frame(root);centro.pack(fill="both",expand=True,padx=14)
     controles=ttk.Frame(centro,width=220);controles.pack(side="right",fill="y",padx=(12,0))
     painel=ttk.Frame(centro);painel.pack(side="left",fill="both",expand=True)
-    painel.columnconfigure(0,weight=1);painel.columnconfigure(1,weight=1);painel.rowconfigure(1,weight=1)
+    painel.columnconfigure(0,weight=1,uniform="preview");painel.columnconfigure(1,weight=1,uniform="preview");painel.rowconfigure(1,weight=1)
+    painel.grid_propagate(False)
     ttk.Label(painel,text="ORIGINAL").grid(row=0,column=0);ttk.Label(painel,text="PRÉVIA").grid(row=0,column=1)
-    views=[ttk.Label(painel),ttk.Label(painel)]
+    views=[ttk.Label(painel,anchor="center"),ttk.Label(painel,anchor="center")]
     for i,v in enumerate(views):v.grid(row=1,column=i,sticky="nsew",padx=5,pady=5)
     ttk.Label(root,textvariable=status,wraplength=1080).pack(fill="x",padx=14,pady=12)
     def mostrar():
         fotos=[]
         for v,im in zip(views,[estado["original"],estado["saida"]]):
             if im is not None:
-                a=im.copy();a.thumbnail((430,530));f=ImageTk.PhotoImage(a);v.configure(image=f);fotos.append(f)
+                a=im.copy();a.thumbnail((max(32,(painel.winfo_width()-24)//2),max(32,painel.winfo_height()-46)));f=ImageTk.PhotoImage(a);v.configure(image=f);fotos.append(f)
         estado["fotos"]=fotos
+    resize_job=None
+    def redimensionar(_):
+        nonlocal resize_job
+        if resize_job is not None:root.after_cancel(resize_job)
+        resize_job=root.after(80,mostrar)
+    painel.bind("<Configure>",redimensionar)
     def abrir_imagem():
         path=filedialog.askopenfilename(filetypes=[("Imagens","*.png *.jpg *.jpeg *.webp *.bmp *.tif *.tiff")])
         if path:
@@ -209,7 +218,7 @@ def main():
     for k,lo,hi in [("brilho",.5,1.8),("contraste",.5,1.8),("saturacao",0,2),("nitidez",0,2)]:
         ttk.Label(controles,text=k.capitalize()).pack(pady=(12,0));v=tk.DoubleVar(value=1);sliders[k]=v
         ttk.Scale(controles,from_=lo,to=hi,variable=v,orient="horizontal").pack(fill="x")
-    ttk.Button(controles,text="Aplicar ajustes",command=manual).pack(fill="x",pady=12)
+    ttk.Button(controles,text="Aplicar ajustes",command=manual,style="Accent.TButton").pack(fill="x",pady=12)
     ttk.Button(controles,text="Restaurar original",command=reset).pack(fill="x")
     def camadas():
         if estado["saida"] is None:return messagebox.showinfo("FOTON","Abra uma imagem primeiro.")
