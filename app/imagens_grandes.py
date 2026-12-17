@@ -9,7 +9,7 @@ def previa(path,max_side=1600,motor="auto"):
         if src.width*src.height>80_000_000:raise ValueError("Limite de 80 MP para prévia.")
         perfil=src.info.get("icc_profile")
         # CMYK, paletas e modos incomuns permanecem no caminho Pillow.
-        rgb=src.mode in ("RGB","RGBA","L")
+        rgb=src.mode in ("RGB","RGBA")
         if motor!="pillow" and rgb:
             try:
                 import pyvips
@@ -26,6 +26,7 @@ def previa(path,max_side=1600,motor="auto"):
                 except Exception:
                     if motor=="vips":raise
         if motor=="vips":raise ValueError("Formato não suportado por este adaptador")
+        if perfil and not rgb:raise ValueError("Perfil não RGB exige conversão especializada.")
         result=ImageOps.exif_transpose(src).convert("RGBA")
         result.thumbnail((max_side,max_side),Image.Resampling.LANCZOS)
         if perfil:result.info["icc_profile"]=perfil

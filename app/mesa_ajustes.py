@@ -6,7 +6,7 @@ from . import ajustes,cor_icc,imagens_grandes
 
 def abrir_mesa(root,base=None):
     w=tk.Toplevel(root);w.title("FOTON — Ajustes não destrutivos · V0.10");w.geometry("1200x800");w.minsize(1000,680)
-    s={"doc":ajustes.Documento(base) if base is not None else None,"sel":None,"points":[],"color":[255,180,40],"pic":None,"scale":1,"offset":(0,0)}
+    s={"doc":ajustes.Documento(cor_icc.converter(base,cor_icc.srgb())) if base is not None else None,"sel":None,"points":[],"color":[255,180,40],"pic":None,"scale":1,"offset":(0,0)}
     status=tk.StringVar(value="Abra uma imagem RGB ou projeto de ajustes.")
     bar=ttk.Frame(w);bar.pack(fill="x",padx=10,pady=8)
     body=ttk.Frame(w);body.pack(fill="both",expand=True,padx=10)

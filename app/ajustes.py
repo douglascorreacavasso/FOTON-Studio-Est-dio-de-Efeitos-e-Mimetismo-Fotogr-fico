@@ -9,7 +9,7 @@ MAX_ARCHIVE=200_000_000
 
 def laco(size,pontos):
     if len(pontos)<3:raise ValueError("Laço exige três pontos.")
-    m=Image.new("L",size);ImageDraw.Draw(m).polygon(pontos,fill=255);return m
+    m=Image.new("L",size);ImageDraw.Draw(m).polygon([tuple(p) for p in pontos],fill=255);return m
 
 def varinha(im,x,y,tolerancia):
     if type(tolerancia) is not int or not 0<=tolerancia<=255 or not 0<=x<im.width or not 0<=y<im.height:raise ValueError("Varinha inválida.")
@@ -22,7 +22,7 @@ def varinha(im,x,y,tolerancia):
     return mask.point([255 if i==128 else 0 for i in range(256)])
 
 def pincel(im,pontos,cor,raio,opacidade,dureza,pressao,mascara=None):
-    if not (1<=raio<=200 and 0<=opacidade<=1 and 0<=dureza<=1 and 0<=pressao<=1):raise ValueError("Pincel inválido.")
+    if type(raio) is not int or not (1<=raio<=200 and 0<=opacidade<=1 and 0<=dureza<=1 and 0<=pressao<=1):raise ValueError("Pincel inválido.")
     if not isinstance(cor,(list,tuple)) or len(cor)!=3 or any(type(v) is not int or not 0<=v<=255 for v in cor):raise ValueError("Cor inválida.")
     r=max(1,round(raio*pressao));m=Image.new("L",im.size)
     # Cada segmento usa carimbos espaçados, com borda radial.
@@ -34,7 +34,7 @@ def pincel(im,pontos,cor,raio,opacidade,dureza,pressao,mascara=None):
             a,b=pontos[i-1];n=max(1,math.ceil(math.hypot(x-a,y-b)/max(1,r/3)))
             coords.extend((round(a+(x-a)*j/n),round(b+(y-b)*j/n)) for j in range(1,n+1))
         else:coords.append((x,y))
-    if len(coords)>20000:raise ValueError("Traço muito longo.")
+        if len(coords)>20000:raise ValueError("Traço muito longo.")
     for x,y in coords:
         box=(max(0,x-r),max(0,y-r),min(im.width,x+r+1),min(im.height,y+r+1))
         if box[0]>=box[2] or box[1]>=box[3]:continue
