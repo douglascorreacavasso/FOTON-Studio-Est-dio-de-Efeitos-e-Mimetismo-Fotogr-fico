@@ -1,0 +1,31 @@
+name: Evidências V0.10
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/**', 'ferramentas/evidencia_v010.py', 'requirements-vips.txt', '.github/workflows/evidencia-v010.yml']
+permissions:
+  contents: read
+jobs:
+  fotografias:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth python3-tk
+      - run: pip install -r requirements-visao.txt -r requirements-vips.txt
+      - name: Fotografias autorizadas e perfil CC0
+        run: |
+          mkdir -p dados_teste
+          curl --fail --location --retry 1 --connect-timeout 15 --max-time 90 -A 'FOTONStudio/0.10 (research benchmark)' 'https://commons.wikimedia.org/wiki/Special:FilePath/ISS075-E-60500_-_View_of_Earth.jpg' -o dados_teste/nasa.jpg
+          curl --fail --location --retry 2 --max-time 90 'https://raw.githubusercontent.com/saucecontrol/Compact-ICC-Profiles/master/profiles/DisplayP3-v4.icc' -o dados_teste/P3.icc
+      - name: Benchmark e telas reais
+        run: xvfb-run -a -s "-screen 0 1440x1000x24" python -m ferramentas.evidencia_v010 dados_teste/nasa.jpg dados_teste/P3.icc evidencias_v010
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FOTON-V010-evidencias
+          path: evidencias_v010/
+          if-no-files-found: warn

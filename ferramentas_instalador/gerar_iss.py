@@ -156,6 +156,7 @@ function PrepareToInstall(var NeedsRestart: Boolean): String;
 var Codigo: Integer;
 begin
   Result := '';
+  if not $webview2_obrigatorio then Exit;
   if WebView2Instalado() then Exit;
   try
     DownloadTemporaryFile('https://go.microsoft.com/fwlink/p/?LinkId=2124703', 'MicrosoftEdgeWebview2Setup.exe', '', nil);

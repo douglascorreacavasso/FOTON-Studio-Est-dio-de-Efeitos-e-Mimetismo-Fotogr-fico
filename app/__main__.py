@@ -51,7 +51,7 @@ def main():
     if os.name=="nt":
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("FotonStudio.Editor")
-    root=tk.Tk();root.title("FOTON Studio — 0.6.0");root.geometry("1200x820");root.minsize(1000,650);root.configure(bg="#0A1428")
+    root=tk.Tk();root.title("FOTON Studio — 0.10.0");root.geometry("1200x820");root.minsize(1000,650);root.configure(bg="#0A1428")
     from .tema import instalar
     instalar(root,"#22D3EE")
     pasta.mkdir(parents=True,exist_ok=True)
@@ -224,5 +224,17 @@ def main():
         from .mesa_camadas import abrir_mesa
         abrir_mesa(root,estado["saida"] if estado["saida"] is not None else Image.new("RGBA",(1024,768)),rede)
     ttk.Button(controles,text="Mesa de camadas",command=camadas).pack(fill="x",pady=8)
+    def fotografia():
+        from .mesa_fotografia import abrir_mesa
+        abrir_mesa(root,estado["saida"],rede)
+    ttk.Button(controles,text="Laboratório fotográfico",command=fotografia).pack(fill="x",pady=6)
+    def engenharia_optica():
+        from .mesa_visao import abrir_mesa
+        abrir_mesa(root,estado["saida"],rede)
+    ttk.Button(controles,text="Engenharia óptica",command=engenharia_optica).pack(fill="x",pady=6)
+    def ajustes():
+        from .mesa_ajustes import abrir_mesa
+        abrir_mesa(root,estado["saida"])
+    ttk.Button(controles,text="Editor não destrutivo",command=ajustes).pack(fill="x",pady=6)
     root.mainloop()
 if __name__=="__main__":main()
