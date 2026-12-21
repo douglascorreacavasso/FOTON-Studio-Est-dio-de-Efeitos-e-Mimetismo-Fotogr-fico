@@ -1,0 +1,11 @@
+{
+  "nome": "FOTON Studio",
+  "versao": "0.1.0",
+  "fonte": "instalador-candidato.yml",
+  "artefato": "FotonStudio-Windows-candidato",
+  "arquivos": [
+    "*.exe"
+  ],
+  "prerelease": true,
+  "observacao": "Instalador candidato do workflow do repositório."
+}
