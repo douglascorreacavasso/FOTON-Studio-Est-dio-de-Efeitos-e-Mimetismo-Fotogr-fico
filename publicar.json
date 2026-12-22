@@ -7,5 +7,6 @@
     "*.exe"
   ],
   "prerelease": true,
-  "observacao": "Instalador candidato do workflow do repositório."
+  "observacao": "Instalador candidato do workflow do repositório.",
+  "revisao": 2
 }
