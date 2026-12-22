@@ -1,0 +1,77 @@
+{
+  "pillow": "11.3.0",
+  "treino": {
+    "grupos": 8,
+    "pares": 64
+  },
+  "reserva": {
+    "grupos": [
+      "laje_de_livros",
+      "janela_listrada",
+      "louca_colorida",
+      "mosaico_ondulado",
+      "papel_frio",
+      "arcos_de_ceramica"
+    ],
+    "casos": 48
+  },
+  "balanco": {
+    "suporte": {
+      "n": 24,
+      "abstencoes": 5,
+      "metodos": {
+        "identidade": {
+          "mae_medio": 0.07086619,
+          "pioras_gt_0_002": 0,
+          "clipping_excedente_medio": 0.0
+        },
+        "melhor_global_treino": {
+          "mae_medio": 0.07086619,
+          "pioras_gt_0_002": 0,
+          "clipping_excedente_medio": 0.0
+        },
+        "percentis_calibrados": {
+          "mae_medio": 0.0382963,
+          "pioras_gt_0_002": 8,
+          "clipping_excedente_medio": 0.0
+        },
+        "memoria": {
+          "mae_medio": 0.03891382,
+          "pioras_gt_0_002": 4,
+          "clipping_excedente_medio": 0.0
+        }
+      }
+    },
+    "estresse": {
+      "n": 24,
+      "abstencoes": 6,
+      "metodos": {
+        "identidade": {
+          "mae_medio": 0.12560905,
+          "pioras_gt_0_002": 0,
+          "clipping_excedente_medio": 0.0
+        },
+        "melhor_global_treino": {
+          "mae_medio": 0.12560905,
+          "pioras_gt_0_002": 0,
+          "clipping_excedente_medio": 0.0
+        },
+        "percentis_calibrados": {
+          "mae_medio": 0.07701305,
+          "pioras_gt_0_002": 8,
+          "clipping_excedente_medio": 0.0
+        },
+        "memoria": {
+          "mae_medio": 0.09834283,
+          "pioras_gt_0_002": 6,
+          "clipping_excedente_medio": 0.00064054
+        }
+      }
+    }
+  },
+  "guardas": {
+    "transparencia": "abstencao",
+    "imagem_7px": "abstencao"
+  },
+  "limite": "Sintético; não autoaplicar, não representa fotografia física ou homologação GUI/Windows."
+}

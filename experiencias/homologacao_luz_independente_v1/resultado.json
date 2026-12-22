@@ -1,0 +1,1231 @@
+{
+  "pillow": "11.3.0",
+  "treino": {
+    "grupos": 8,
+    "pares": 64
+  },
+  "reserva": {
+    "grupos": [
+      "laje_de_livros",
+      "janela_listrada",
+      "louca_colorida",
+      "mosaico_ondulado",
+      "papel_frio",
+      "arcos_de_ceramica"
+    ],
+    "casos": 48
+  },
+  "balanco": {
+    "suporte": {
+      "n": 24,
+      "abstencoes": 5,
+      "metodos": {
+        "identidade": {
+          "mae_medio": 0.07086619,
+          "pioras_gt_0_002": 0,
+          "clipping_excedente_medio": 0.0
+        },
+        "melhor_global_treino": {
+          "mae_medio": 0.07086619,
+          "pioras_gt_0_002": 0,
+          "clipping_excedente_medio": 0.0
+        },
+        "percentis_calibrados": {
+          "mae_medio": 0.0382963,
+          "pioras_gt_0_002": 8,
+          "clipping_excedente_medio": 0.0
+        },
+        "memoria": {
+          "mae_medio": 0.03891382,
+          "pioras_gt_0_002": 4,
+          "clipping_excedente_medio": 0.0
+        }
+      }
+    },
+    "estresse": {
+      "n": 24,
+      "abstencoes": 6,
+      "metodos": {
+        "identidade": {
+          "mae_medio": 0.12560905,
+          "pioras_gt_0_002": 0,
+          "clipping_excedente_medio": 0.0
+        },
+        "melhor_global_treino": {
+          "mae_medio": 0.12560905,
+          "pioras_gt_0_002": 0,
+          "clipping_excedente_medio": 0.0
+        },
+        "percentis_calibrados": {
+          "mae_medio": 0.07701305,
+          "pioras_gt_0_002": 8,
+          "clipping_excedente_medio": 0.0
+        },
+        "memoria": {
+          "mae_medio": 0.09834283,
+          "pioras_gt_0_002": 6,
+          "clipping_excedente_medio": 0.00064054
+        }
+      }
+    }
+  },
+  "guardas": {
+    "transparencia": "abstencao",
+    "imagem_7px": "abstencao"
+  },
+  "casos": [
+    {
+      "cena": "laje_de_livros",
+      "split": "suporte",
+      "caso": "subexposicao",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.115146214,
+        "melhor_global_treino": 0.115146214,
+        "percentis_calibrados": 0.027910469,
+        "memoria": 0.067469856
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "laje_de_livros",
+      "split": "suporte",
+      "caso": "suave",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.062467602,
+        "melhor_global_treino": 0.062467602,
+        "percentis_calibrados": 0.029866464,
+        "memoria": 0.029947318
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "laje_de_livros",
+      "split": "suporte",
+      "caso": "sobreexposicao",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.113835925,
+        "melhor_global_treino": 0.113835925,
+        "percentis_calibrados": 0.026683288,
+        "memoria": 0.049269213
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "laje_de_livros",
+      "split": "suporte",
+      "caso": "neutra",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.029421343,
+        "memoria": 0.056651735
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": true
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "laje_de_livros",
+      "split": "estresse",
+      "caso": "gama_clara",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.160680077,
+        "melhor_global_treino": 0.160680077,
+        "percentis_calibrados": 0.026779637,
+        "memoria": 0.054960841
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "laje_de_livros",
+      "split": "estresse",
+      "caso": "facho_local",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.208791413,
+        "melhor_global_treino": 0.208791413,
+        "percentis_calibrados": 0.111094208,
+        "memoria": 0.17130719
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "laje_de_livros",
+      "split": "estresse",
+      "caso": "canal_comprimido",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.101478476,
+        "melhor_global_treino": 0.101478476,
+        "percentis_calibrados": 0.111440162,
+        "memoria": 0.108574769
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": true
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "laje_de_livros",
+      "split": "estresse",
+      "caso": "alto_contraste_perdido",
+      "absteve": true,
+      "mae": {
+        "identidade": 0.033947769,
+        "melhor_global_treino": 0.033947769,
+        "percentis_calibrados": 0.0550262,
+        "memoria": 0.033947769
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "janela_listrada",
+      "split": "suporte",
+      "caso": "subexposicao",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.110935756,
+        "melhor_global_treino": 0.110935756,
+        "percentis_calibrados": 0.047356482,
+        "memoria": 0.011743015
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "janela_listrada",
+      "split": "suporte",
+      "caso": "suave",
+      "absteve": true,
+      "mae": {
+        "identidade": 0.056087108,
+        "melhor_global_treino": 0.056087108,
+        "percentis_calibrados": 0.046411239,
+        "memoria": 0.056087108
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "janela_listrada",
+      "split": "suporte",
+      "caso": "sobreexposicao",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.108849793,
+        "melhor_global_treino": 0.108849793,
+        "percentis_calibrados": 0.040363724,
+        "memoria": 0.035858598
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "janela_listrada",
+      "split": "suporte",
+      "caso": "neutra",
+      "absteve": true,
+      "mae": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.034999072,
+        "memoria": 0.0
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "janela_listrada",
+      "split": "estresse",
+      "caso": "gama_clara",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.159288703,
+        "melhor_global_treino": 0.159288703,
+        "percentis_calibrados": 0.052786206,
+        "memoria": 0.057292377
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "janela_listrada",
+      "split": "estresse",
+      "caso": "facho_local",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.202836512,
+        "melhor_global_treino": 0.202836512,
+        "percentis_calibrados": 0.110789671,
+        "memoria": 0.174674183
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "janela_listrada",
+      "split": "estresse",
+      "caso": "canal_comprimido",
+      "absteve": true,
+      "mae": {
+        "identidade": 0.100185808,
+        "melhor_global_treino": 0.100185808,
+        "percentis_calibrados": 0.097702357,
+        "memoria": 0.100185808
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "janela_listrada",
+      "split": "estresse",
+      "caso": "alto_contraste_perdido",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.031183082,
+        "melhor_global_treino": 0.031183082,
+        "percentis_calibrados": 0.054834798,
+        "memoria": 0.0774059
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": true
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "louca_colorida",
+      "split": "suporte",
+      "caso": "subexposicao",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.106329754,
+        "melhor_global_treino": 0.106329754,
+        "percentis_calibrados": 0.048501935,
+        "memoria": 0.008366645
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "louca_colorida",
+      "split": "suporte",
+      "caso": "suave",
+      "absteve": true,
+      "mae": {
+        "identidade": 0.042739457,
+        "melhor_global_treino": 0.042739457,
+        "percentis_calibrados": 0.05181392,
+        "memoria": 0.042739457
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "louca_colorida",
+      "split": "suporte",
+      "caso": "sobreexposicao",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.104074025,
+        "melhor_global_treino": 0.104074025,
+        "percentis_calibrados": 0.048025842,
+        "memoria": 0.038026183
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "louca_colorida",
+      "split": "suporte",
+      "caso": "neutra",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.062319581,
+        "memoria": 0.089880223
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": true
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "louca_colorida",
+      "split": "estresse",
+      "caso": "gama_clara",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.165320573,
+        "melhor_global_treino": 0.165320573,
+        "percentis_calibrados": 0.058854167,
+        "memoria": 0.04266797
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "louca_colorida",
+      "split": "estresse",
+      "caso": "facho_local",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.204369942,
+        "melhor_global_treino": 0.204369942,
+        "percentis_calibrados": 0.099233825,
+        "memoria": 0.182919001
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "louca_colorida",
+      "split": "estresse",
+      "caso": "canal_comprimido",
+      "absteve": true,
+      "mae": {
+        "identidade": 0.07963814,
+        "melhor_global_treino": 0.07963814,
+        "percentis_calibrados": 0.095678445,
+        "memoria": 0.07963814
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "louca_colorida",
+      "split": "estresse",
+      "caso": "alto_contraste_perdido",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.025255797,
+        "melhor_global_treino": 0.025255797,
+        "percentis_calibrados": 0.066798212,
+        "memoria": 0.069762245
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": true
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "mosaico_ondulado",
+      "split": "suporte",
+      "caso": "subexposicao",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.107140767,
+        "melhor_global_treino": 0.107140767,
+        "percentis_calibrados": 0.010357696,
+        "memoria": 0.01011654
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "mosaico_ondulado",
+      "split": "suporte",
+      "caso": "suave",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.051411433,
+        "melhor_global_treino": 0.051411433,
+        "percentis_calibrados": 0.003443113,
+        "memoria": 0.026471609
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "mosaico_ondulado",
+      "split": "suporte",
+      "caso": "sobreexposicao",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.110233375,
+        "melhor_global_treino": 0.110233375,
+        "percentis_calibrados": 0.003571745,
+        "memoria": 0.033149574
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "mosaico_ondulado",
+      "split": "suporte",
+      "caso": "neutra",
+      "absteve": true,
+      "mae": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.004547259,
+        "memoria": 0.0
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "mosaico_ondulado",
+      "split": "estresse",
+      "caso": "gama_clara",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.166526011,
+        "melhor_global_treino": 0.166526011,
+        "percentis_calibrados": 0.01308528,
+        "memoria": 0.043717573
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "mosaico_ondulado",
+      "split": "estresse",
+      "caso": "facho_local",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.201549707,
+        "melhor_global_treino": 0.201549707,
+        "percentis_calibrados": 0.101738911,
+        "memoria": 0.179757392
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "mosaico_ondulado",
+      "split": "estresse",
+      "caso": "canal_comprimido",
+      "absteve": true,
+      "mae": {
+        "identidade": 0.095730195,
+        "melhor_global_treino": 0.095730195,
+        "percentis_calibrados": 0.098512227,
+        "memoria": 0.095730195
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "mosaico_ondulado",
+      "split": "estresse",
+      "caso": "alto_contraste_perdido",
+      "absteve": true,
+      "mae": {
+        "identidade": 0.028722552,
+        "melhor_global_treino": 0.028722552,
+        "percentis_calibrados": 0.017591477,
+        "memoria": 0.028722552
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "papel_frio",
+      "split": "suporte",
+      "caso": "subexposicao",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.127422969,
+        "melhor_global_treino": 0.127422969,
+        "percentis_calibrados": 0.086672184,
+        "memoria": 0.067788176
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "papel_frio",
+      "split": "suporte",
+      "caso": "suave",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.057272091,
+        "melhor_global_treino": 0.057272091,
+        "percentis_calibrados": 0.078878066,
+        "memoria": 0.119734106
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": true
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "papel_frio",
+      "split": "suporte",
+      "caso": "sobreexposicao",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.122687802,
+        "melhor_global_treino": 0.122687802,
+        "percentis_calibrados": 0.080514175,
+        "memoria": 0.042383287
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "papel_frio",
+      "split": "suporte",
+      "caso": "neutra",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.075408497,
+        "memoria": 0.081714837
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": true
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "papel_frio",
+      "split": "estresse",
+      "caso": "gama_clara",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.148446227,
+        "melhor_global_treino": 0.148446227,
+        "percentis_calibrados": 0.083068288,
+        "memoria": 0.056595365
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "papel_frio",
+      "split": "estresse",
+      "caso": "facho_local",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.230132417,
+        "melhor_global_treino": 0.230132417,
+        "percentis_calibrados": 0.108960615,
+        "memoria": 0.188300229
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "papel_frio",
+      "split": "estresse",
+      "caso": "canal_comprimido",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.107675919,
+        "melhor_global_treino": 0.107675919,
+        "percentis_calibrados": 0.125435659,
+        "memoria": 0.127530345
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": true
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "papel_frio",
+      "split": "estresse",
+      "caso": "alto_contraste_perdido",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.040124353,
+        "melhor_global_treino": 0.040124353,
+        "percentis_calibrados": 0.104320728,
+        "memoria": 0.081904762
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": true
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "arcos_de_ceramica",
+      "split": "suporte",
+      "caso": "subexposicao",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.118797664,
+        "melhor_global_treino": 0.118797664,
+        "percentis_calibrados": 0.015354603,
+        "memoria": 0.011582455
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "arcos_de_ceramica",
+      "split": "suporte",
+      "caso": "suave",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.059400125,
+        "melhor_global_treino": 0.059400125,
+        "percentis_calibrados": 0.015234827,
+        "memoria": 0.022801803
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "arcos_de_ceramica",
+      "split": "suporte",
+      "caso": "sobreexposicao",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.125956765,
+        "melhor_global_treino": 0.125956765,
+        "percentis_calibrados": 0.022418599,
+        "memoria": 0.032149899
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "arcos_de_ceramica",
+      "split": "suporte",
+      "caso": "neutra",
+      "absteve": true,
+      "mae": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.029037117,
+        "memoria": 0.0
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": true,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "arcos_de_ceramica",
+      "split": "estresse",
+      "caso": "gama_clara",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.160394544,
+        "melhor_global_treino": 0.160394544,
+        "percentis_calibrados": 0.020632107,
+        "memoria": 0.044209867
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "arcos_de_ceramica",
+      "split": "estresse",
+      "caso": "facho_local",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.215802668,
+        "melhor_global_treino": 0.215802668,
+        "percentis_calibrados": 0.098788711,
+        "memoria": 0.190690701
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.015372907
+      }
+    },
+    {
+      "cena": "arcos_de_ceramica",
+      "split": "estresse",
+      "caso": "canal_comprimido",
+      "absteve": true,
+      "mae": {
+        "identidade": 0.117732812,
+        "melhor_global_treino": 0.117732812,
+        "percentis_calibrados": 0.107977637,
+        "memoria": 0.117732812
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": false
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    },
+    {
+      "cena": "arcos_de_ceramica",
+      "split": "estresse",
+      "caso": "alto_contraste_perdido",
+      "absteve": false,
+      "mae": {
+        "identidade": 0.028803534,
+        "melhor_global_treino": 0.028803534,
+        "percentis_calibrados": 0.027183574,
+        "memoria": 0.051999881
+      },
+      "piora": {
+        "identidade": false,
+        "melhor_global_treino": false,
+        "percentis_calibrados": false,
+        "memoria": true
+      },
+      "corte": {
+        "identidade": 0.0,
+        "melhor_global_treino": 0.0,
+        "percentis_calibrados": 0.0,
+        "memoria": 0.0
+      }
+    }
+  ],
+  "limite": "Sintético; não autoaplicar, não representa fotografia física ou homologação GUI/Windows."
+}
