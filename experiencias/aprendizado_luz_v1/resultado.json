@@ -1,0 +1,68 @@
+{
+  "protocolo": "sintético; degradação de referência por operadores nativos FOTON; sem fotos externas",
+  "grupos": {
+    "treino": [
+      "dunas",
+      "prateleira",
+      "vidro",
+      "facetas",
+      "ondas",
+      "torres",
+      "mosaico",
+      "viga"
+    ],
+    "teste": [
+      "engrenagem",
+      "folha",
+      "mesa",
+      "placas"
+    ]
+  },
+  "contagens": {
+    "treino": 64,
+    "teste": 32,
+    "arestas": 128,
+    "abstencoes": 4
+  },
+  "comparacao": {
+    "sem_alterar": {
+      "mae_rgb_medio": 0.08358891958918341,
+      "ganho_medio": 0.0,
+      "pioras": 0,
+      "clip_excedente_medio": 0.0
+    },
+    "melhor_global_treino": {
+      "mae_rgb_medio": 0.08358891958918341,
+      "ganho_medio": 0.0,
+      "pioras": 0,
+      "clip_excedente_medio": 0.0
+    },
+    "heuristica_forte_percentis": {
+      "mae_rgb_medio": 0.023085321287722907,
+      "ganho_medio": 0.0605035983014605,
+      "pioras": 4,
+      "clip_excedente_medio": 0.0
+    },
+    "foton_memoria_luz": {
+      "mae_rgb_medio": 0.011606421278645203,
+      "ganho_medio": 0.07198249831053821,
+      "pioras": 0,
+      "clip_excedente_medio": 0.0
+    },
+    "calibracao_com_alvo_oraculo": {
+      "mae_rgb_medio": 0.01160958901950698,
+      "ganho_medio": 0.07197933056967643,
+      "pioras": 0,
+      "clip_excedente_medio": 0.0
+    }
+  },
+  "fora_do_dominio": {
+    "quantidade": 16,
+    "abstencoes": 4,
+    "pioras": 0,
+    "mae_candidato": 0.053675997791091744,
+    "mae_heuristica": 0.03501149527455015,
+    "mae_sem_alterar": 0.11508843828169128
+  },
+  "aviso": "A calibração com alvo é um oráculo, não concorrente de método sem referência. Nenhum desses testes autoriza aplicar automaticamente."
+}

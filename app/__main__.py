@@ -13,15 +13,28 @@ def main():
     p.add_argument("--validar",nargs=3,metavar=("ORIGINAL","ALVO","RECEITA_JSON"))
     p.add_argument("--aplicar",nargs=3,metavar=("ORIGINAL","RECEITA_JSON","SAIDA_PNG"))
     p.add_argument("--exportar-experiencias",type=Path)
+    p.add_argument("--luz-aprender",nargs=3,metavar=("ORIGINAL","ALVO","GRUPO_DA_CENA"))
+    p.add_argument("--luz-sugerir",metavar="ORIGINAL")
     args=p.parse_args()
     if args.autoteste:
         a=Image.new("RGBA",(24,24),(80,100,120,255));b=aplicar(a,[{"op":"brilho","valor":1.5}])
         r=calibrar(a,b);assert r["melhorou"];print(json.dumps(r));return
     pasta=Path(os.environ.get("FOTON_DADOS") or Path(os.environ.get("LOCALAPPDATA",str(Path.home()/".local/share")))/"FotonStudio")
-    if args.calibrar or args.aplicar or args.exportar_experiencias or args.validar:
-        if sum(bool(x) for x in (args.calibrar,args.aplicar,args.exportar_experiencias,args.validar))!=1:
+    operacoes=(args.calibrar,args.aplicar,args.exportar_experiencias,args.validar,args.luz_aprender,args.luz_sugerir)
+    if any(operacoes):
+        if sum(bool(x) for x in operacoes)!=1:
             p.error("Escolha uma operação por chamada.")
         rede=Grafo(pasta/"experiencias.sqlite")
+        if args.luz_aprender or args.luz_sugerir:
+            from .aprender_luz import LaboratorioLuz, sugerir
+            lab=LaboratorioLuz(rede)
+            if args.luz_aprender:
+                original,alvo,grupo=args.luz_aprender
+                r=lab.registrar(abrir(original),abrir(alvo),grupo)
+            else:
+                r=sugerir(abrir(args.luz_sugerir),lab.modelo())
+            print(json.dumps(r,ensure_ascii=False));return
+
         if args.exportar_experiencias:
             rede.exportar(args.exportar_experiencias);return
         if args.calibrar:

@@ -1,0 +1,37 @@
+test_historico (test_ajustes.TestAjustes.test_historico) ... ok
+test_icc_previa (test_ajustes.TestAjustes.test_icc_previa) ... ok
+test_pincel_varinha (test_ajustes.TestAjustes.test_pincel_varinha) ... ok
+test_cli_sem_mudar_original (test_aprender_luz.Luz.test_cli_sem_mudar_original) ... ok
+test_grafo_preserva_e_idempotencia (test_aprender_luz.Luz.test_grafo_preserva_e_idempotencia) ... ok
+test_malha_de_cenas_e_modelo_congelado (test_aprender_luz.Luz.test_malha_de_cenas_e_modelo_congelado) ... ok
+test_transparencia_e_inversao (test_aprender_luz.Luz.test_transparencia_e_inversao) ... ok
+test_composicao (test_camadas.TestCamadas.test_composicao) ... ok
+test_rede (test_camadas.TestCamadas.test_rede) ... ok
+test_uso_nao_promove_receita (test_exportacao_rede.TesteExportacao.test_uso_nao_promove_receita) ... ok
+test_comparacao (test_fotografia.TestFotografia.test_comparacao) ... ok
+test_curva_identidade (test_fotografia.TestFotografia.test_curva_identidade) ... ok
+test_elipse (test_fotografia.TestFotografia.test_elipse) ... ok
+test_histograma_alpha (test_fotografia.TestFotografia.test_histograma_alpha) ... ok
+test_invalidos (test_fotografia.TestFotografia.test_invalidos) ... ok
+test_mascara (test_fotografia.TestFotografia.test_mascara) ... ok
+test_quantiles (test_fotografia.TestFotografia.test_quantiles) ... ok
+test_receita_lote (test_fotografia.TestFotografia.test_receita_lote) ... ok
+test_calibrar (test_foton.TestFoton.test_calibrar) ... ok
+test_grafo_persistencia (test_foton.TestFoton.test_grafo_persistencia) ... ok
+test_icone (test_foton.TestFoton.test_icone) ... ok
+test_invalido (test_foton.TestFoton.test_invalido) ... ok
+test_arquivo_invalido (test_projeto_arquivo.TestProjetoArquivo.test_arquivo_invalido) ... ok
+test_canvas_independente (test_projeto_arquivo.TestProjetoArquivo.test_canvas_independente) ... ok
+test_roundtrip (test_projeto_arquivo.TestProjetoArquivo.test_roundtrip) ... ok
+test_separacao_e_negativo (test_validacao.TestValidacao.test_separacao_e_negativo) ... ok
+test_disponibilidade (test_visao.TestDependenciasVisao.test_disponibilidade) ... ok
+test_analisar (test_visao.TestVisao.test_analisar) ... ok
+test_filtros (test_visao.TestVisao.test_filtros) ... ok
+test_identidade (test_visao.TestVisao.test_identidade) ... ok
+test_mudanca (test_visao.TestVisao.test_mudanca) ... ok
+test_rejeicoes (test_visao.TestVisao.test_rejeicoes) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 4.432s
+
+OK

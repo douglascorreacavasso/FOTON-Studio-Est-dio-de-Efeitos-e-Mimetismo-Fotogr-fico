@@ -1,0 +1,40 @@
+{
+  "contagens": {
+    "treino": 64,
+    "teste": 32,
+    "arestas": 128,
+    "abstencoes": 4
+  },
+  "comparacao": {
+    "sem_alterar": {
+      "mae_rgb_medio": 0.08358891958918341,
+      "ganho_medio": 0.0,
+      "pioras": 0,
+      "clip_excedente_medio": 0.0
+    },
+    "melhor_global_treino": {
+      "mae_rgb_medio": 0.08358891958918341,
+      "ganho_medio": 0.0,
+      "pioras": 0,
+      "clip_excedente_medio": 0.0
+    },
+    "heuristica_forte_percentis": {
+      "mae_rgb_medio": 0.023085321287722907,
+      "ganho_medio": 0.0605035983014605,
+      "pioras": 4,
+      "clip_excedente_medio": 0.0
+    },
+    "foton_memoria_luz": {
+      "mae_rgb_medio": 0.011606421278645203,
+      "ganho_medio": 0.07198249831053821,
+      "pioras": 0,
+      "clip_excedente_medio": 0.0
+    },
+    "calibracao_com_alvo_oraculo": {
+      "mae_rgb_medio": 0.01160958901950698,
+      "ganho_medio": 0.07197933056967643,
+      "pioras": 0,
+      "clip_excedente_medio": 0.0
+    }
+  }
+}
