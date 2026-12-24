@@ -1,0 +1,1167 @@
+{
+  "build": {
+    "schema": "foton.qa315.integrated-portable-build/1",
+    "exe_sha256": "d9bce04e0c14d30ed67f31822d4f353856e710a52cabd31b8590eeadba5d9f08",
+    "size": 5915102,
+    "machine": "x64",
+    "selfcheck": {
+      "schema": "foton.v4.qa-selfcheck/1",
+      "ok": true,
+      "version": "4.0.0-qa.315.1",
+      "profile": "cv2-fallback-qa314-local",
+      "assets": 9,
+      "dependencies": {
+        "PIL": "12.3.0",
+        "numpy": "2.5.5",
+        "cv2": "4.14.0"
+      },
+      "skimage_optional_available": false,
+      "loopback_only": true,
+      "image_tests_run": false
+    },
+    "old_install_preserved": true,
+    "prior_candidate_preserved": true,
+    "minimum_ram_gib": 15.730789184570312,
+    "elapsed": 18.319002599979285,
+    "no_installer": true,
+    "compiled_backend": {
+      "studio.py": "de894cc9cfd328e08733fa16cd416940a0be73e746fa4f39370068622fc4c5a0",
+      "cor_icc.py": "6f42ac3571c75bd8b90aa71c5557fd7ee605c6129d42c3cf155b07c0e6aae522"
+    }
+  },
+  "integration": {
+    "schema": "foton.qa315.actual-exe-integration/1",
+    "exe_sha256": "d9bce04e0c14d30ed67f31822d4f353856e710a52cabd31b8590eeadba5d9f08",
+    "checks": {
+      "module_clone": true,
+      "module_edit": true,
+      "module_clean": true,
+      "module_optic": true,
+      "optic_metrics_edges_hist": true,
+      "new_reference_invalidates": true,
+      "different_dimensions_no_metrics": true,
+      "batch_native_outputs": true,
+      "batch_session_preserved": true,
+      "layout_320_clone": true,
+      "layout_320_edit": true,
+      "layout_320_clean": true,
+      "layout_320_optic": true,
+      "layout_390_clone": true,
+      "layout_390_edit": true,
+      "layout_390_clean": true,
+      "layout_390_optic": true,
+      "layout_800_clone": true,
+      "layout_800_edit": true,
+      "layout_800_clean": true,
+      "layout_800_optic": true,
+      "layout_801_clone": true,
+      "layout_801_edit": true,
+      "layout_801_clean": true,
+      "layout_801_optic": true,
+      "layout_1024_clone": true,
+      "layout_1024_edit": true,
+      "layout_1024_clean": true,
+      "layout_1024_optic": true,
+      "layout_1440_clone": true,
+      "layout_1440_edit": true,
+      "layout_1440_clean": true,
+      "layout_1440_optic": true,
+      "p3_valid_http_download": true,
+      "p3_dimensions_icc_alpha": true,
+      "p3_lcms_exact": true,
+      "p3_independent_matrix": true,
+      "p3_reject_gamma": true,
+      "p3_reject_pq": true,
+      "p3_reject_srgb": true,
+      "p3_reject_malformed": true,
+      "p3_reject_oversize": true,
+      "p3_session_preserved": true,
+      "owned_port_closed": true,
+      "no_js_errors": true,
+      "input_hashes_preserved": true,
+      "installed_exe_preserved": true,
+      "bundle_assets_preserved": true
+    },
+    "details": {
+      "module_clone": 200,
+      "module_edit": 200,
+      "module_clean": 200,
+      "module_optic": 200,
+      "optic_metrics_edges_hist": null,
+      "new_reference_invalidates": null,
+      "different_dimensions_no_metrics": null,
+      "batch_native_outputs": null,
+      "batch_session_preserved": null,
+      "layout_320_clone": {
+        "geom": {
+          "width": 320,
+          "scrollWidth": 320,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 59,
+              "right": 161.75
+            },
+            {
+              "width": 83.453125,
+              "left": 165.75,
+              "right": 249.203125
+            },
+            {
+              "width": 79.921875,
+              "left": 8,
+              "right": 87.921875
+            },
+            {
+              "width": 84.828125,
+              "left": 91.921875,
+              "right": 176.75
+            },
+            {
+              "width": 42.953125,
+              "left": 180.75,
+              "right": 223.703125
+            }
+          ],
+          "view": 320
+        },
+        "primary": {
+          "x": 19,
+          "y": 383.390625,
+          "width": 283,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_320_edit": {
+        "geom": {
+          "width": 320,
+          "scrollWidth": 320,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 59,
+              "right": 161.75
+            },
+            {
+              "width": 83.453125,
+              "left": 165.75,
+              "right": 249.203125
+            },
+            {
+              "width": 79.921875,
+              "left": 8,
+              "right": 87.921875
+            },
+            {
+              "width": 84.828125,
+              "left": 91.921875,
+              "right": 176.75
+            },
+            {
+              "width": 42.953125,
+              "left": 180.75,
+              "right": 223.703125
+            }
+          ],
+          "view": 320
+        },
+        "primary": {
+          "x": 19,
+          "y": 673.1875,
+          "width": 137.5,
+          "height": 31
+        },
+        "hit": true
+      },
+      "layout_320_clean": {
+        "geom": {
+          "width": 320,
+          "scrollWidth": 320,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 59,
+              "right": 161.75
+            },
+            {
+              "width": 83.453125,
+              "left": 165.75,
+              "right": 249.203125
+            },
+            {
+              "width": 79.921875,
+              "left": 8,
+              "right": 87.921875
+            },
+            {
+              "width": 84.828125,
+              "left": 91.921875,
+              "right": 176.75
+            },
+            {
+              "width": 42.953125,
+              "left": 180.75,
+              "right": 223.703125
+            }
+          ],
+          "view": 320
+        },
+        "primary": {
+          "x": 19,
+          "y": 341.390625,
+          "width": 283,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_320_optic": {
+        "geom": {
+          "width": 320,
+          "scrollWidth": 320,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 59,
+              "right": 161.75
+            },
+            {
+              "width": 83.453125,
+              "left": 165.75,
+              "right": 249.203125
+            },
+            {
+              "width": 79.921875,
+              "left": 8,
+              "right": 87.921875
+            },
+            {
+              "width": 84.828125,
+              "left": 91.921875,
+              "right": 176.75
+            },
+            {
+              "width": 42.953125,
+              "left": 180.75,
+              "right": 223.703125
+            }
+          ],
+          "view": 320
+        },
+        "primary": {
+          "x": 19,
+          "y": 600.1875,
+          "width": 283,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_390_clone": {
+        "geom": {
+          "width": 390,
+          "scrollWidth": 390,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 59,
+              "right": 161.75
+            },
+            {
+              "width": 83.453125,
+              "left": 165.75,
+              "right": 249.203125
+            },
+            {
+              "width": 79.921875,
+              "left": 253.203125,
+              "right": 333.125
+            },
+            {
+              "width": 84.828125,
+              "left": 8,
+              "right": 92.828125
+            },
+            {
+              "width": 42.953125,
+              "left": 96.828125,
+              "right": 139.78125
+            }
+          ],
+          "view": 390
+        },
+        "primary": {
+          "x": 19,
+          "y": 506.90625,
+          "width": 353,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_390_edit": {
+        "geom": {
+          "width": 390,
+          "scrollWidth": 390,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 59,
+              "right": 161.75
+            },
+            {
+              "width": 83.453125,
+              "left": 165.75,
+              "right": 249.203125
+            },
+            {
+              "width": 79.921875,
+              "left": 253.203125,
+              "right": 333.125
+            },
+            {
+              "width": 84.828125,
+              "left": 8,
+              "right": 92.828125
+            },
+            {
+              "width": 42.953125,
+              "left": 96.828125,
+              "right": 139.78125
+            }
+          ],
+          "view": 390
+        },
+        "primary": {
+          "x": 19,
+          "y": 796.703125,
+          "width": 172.5,
+          "height": 31
+        },
+        "hit": true
+      },
+      "layout_390_clean": {
+        "geom": {
+          "width": 390,
+          "scrollWidth": 390,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 59,
+              "right": 161.75
+            },
+            {
+              "width": 83.453125,
+              "left": 165.75,
+              "right": 249.203125
+            },
+            {
+              "width": 79.921875,
+              "left": 253.203125,
+              "right": 333.125
+            },
+            {
+              "width": 84.828125,
+              "left": 8,
+              "right": 92.828125
+            },
+            {
+              "width": 42.953125,
+              "left": 96.828125,
+              "right": 139.78125
+            }
+          ],
+          "view": 390
+        },
+        "primary": {
+          "x": 19,
+          "y": 458.90625,
+          "width": 353,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_390_optic": {
+        "geom": {
+          "width": 390,
+          "scrollWidth": 390,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 59,
+              "right": 161.75
+            },
+            {
+              "width": 83.453125,
+              "left": 165.75,
+              "right": 249.203125
+            },
+            {
+              "width": 79.921875,
+              "left": 253.203125,
+              "right": 333.125
+            },
+            {
+              "width": 84.828125,
+              "left": 8,
+              "right": 92.828125
+            },
+            {
+              "width": 42.953125,
+              "left": 96.828125,
+              "right": 139.78125
+            }
+          ],
+          "view": 390
+        },
+        "primary": {
+          "x": 19,
+          "y": 723.703125,
+          "width": 353,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_800_clone": {
+        "geom": {
+          "width": 800,
+          "scrollWidth": 800,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 59,
+              "right": 161.75
+            },
+            {
+              "width": 83.453125,
+              "left": 165.75,
+              "right": 249.203125
+            },
+            {
+              "width": 79.921875,
+              "left": 253.203125,
+              "right": 333.125
+            },
+            {
+              "width": 84.828125,
+              "left": 337.125,
+              "right": 421.953125
+            },
+            {
+              "width": 42.953125,
+              "left": 425.953125,
+              "right": 468.90625
+            }
+          ],
+          "view": 800
+        },
+        "primary": {
+          "x": 19,
+          "y": 176.796875,
+          "width": 763,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_800_edit": {
+        "geom": {
+          "width": 800,
+          "scrollWidth": 800,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 59,
+              "right": 161.75
+            },
+            {
+              "width": 83.453125,
+              "left": 165.75,
+              "right": 249.203125
+            },
+            {
+              "width": 79.921875,
+              "left": 253.203125,
+              "right": 333.125
+            },
+            {
+              "width": 84.828125,
+              "left": 337.125,
+              "right": 421.953125
+            },
+            {
+              "width": 42.953125,
+              "left": 425.953125,
+              "right": 468.90625
+            }
+          ],
+          "view": 800
+        },
+        "primary": {
+          "x": 19,
+          "y": 342.59375,
+          "width": 377.5,
+          "height": 31
+        },
+        "hit": true
+      },
+      "layout_800_clean": {
+        "geom": {
+          "width": 800,
+          "scrollWidth": 800,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 59,
+              "right": 161.75
+            },
+            {
+              "width": 83.453125,
+              "left": 165.75,
+              "right": 249.203125
+            },
+            {
+              "width": 79.921875,
+              "left": 253.203125,
+              "right": 333.125
+            },
+            {
+              "width": 84.828125,
+              "left": 337.125,
+              "right": 421.953125
+            },
+            {
+              "width": 42.953125,
+              "left": 425.953125,
+              "right": 468.90625
+            }
+          ],
+          "view": 800
+        },
+        "primary": {
+          "x": 19,
+          "y": 176.796875,
+          "width": 763,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_800_optic": {
+        "geom": {
+          "width": 800,
+          "scrollWidth": 800,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 59,
+              "right": 161.75
+            },
+            {
+              "width": 83.453125,
+              "left": 165.75,
+              "right": 249.203125
+            },
+            {
+              "width": 79.921875,
+              "left": 253.203125,
+              "right": 333.125
+            },
+            {
+              "width": 84.828125,
+              "left": 337.125,
+              "right": 421.953125
+            },
+            {
+              "width": 42.953125,
+              "left": 425.953125,
+              "right": 468.90625
+            }
+          ],
+          "view": 800
+        },
+        "primary": {
+          "x": 19,
+          "y": 269.59375,
+          "width": 763,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_801_clone": {
+        "geom": {
+          "width": 801,
+          "scrollWidth": 801,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 363.09375,
+              "right": 465.84375
+            },
+            {
+              "width": 83.453125,
+              "left": 473.84375,
+              "right": 557.296875
+            },
+            {
+              "width": 79.921875,
+              "left": 565.296875,
+              "right": 645.21875
+            },
+            {
+              "width": 84.828125,
+              "left": 653.21875,
+              "right": 738.046875
+            },
+            {
+              "width": 42.953125,
+              "left": 746.046875,
+              "right": 789
+            }
+          ],
+          "view": 507.84375
+        },
+        "primary": {
+          "x": 649.390625,
+          "y": 463.59375,
+          "width": 129.609375,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_801_edit": {
+        "geom": {
+          "width": 801,
+          "scrollWidth": 801,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 363.09375,
+              "right": 465.84375
+            },
+            {
+              "width": 83.453125,
+              "left": 473.84375,
+              "right": 557.296875
+            },
+            {
+              "width": 79.921875,
+              "left": 565.296875,
+              "right": 645.21875
+            },
+            {
+              "width": 84.828125,
+              "left": 653.21875,
+              "right": 738.046875
+            },
+            {
+              "width": 42.953125,
+              "left": 746.046875,
+              "right": 789
+            }
+          ],
+          "view": 526.265625
+        },
+        "primary": {
+          "x": 649.390625,
+          "y": 853,
+          "width": 85.6875,
+          "height": 31
+        },
+        "hit": true
+      },
+      "layout_801_clean": {
+        "geom": {
+          "width": 801,
+          "scrollWidth": 801,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 363.09375,
+              "right": 465.84375
+            },
+            {
+              "width": 83.453125,
+              "left": 473.84375,
+              "right": 557.296875
+            },
+            {
+              "width": 79.921875,
+              "left": 565.296875,
+              "right": 645.21875
+            },
+            {
+              "width": 84.828125,
+              "left": 653.21875,
+              "right": 738.046875
+            },
+            {
+              "width": 42.953125,
+              "left": 746.046875,
+              "right": 789
+            }
+          ],
+          "view": 507.84375
+        },
+        "primary": {
+          "x": 649.390625,
+          "y": 479.59375,
+          "width": 129.609375,
+          "height": 56
+        },
+        "hit": true
+      },
+      "layout_801_optic": {
+        "geom": {
+          "width": 801,
+          "scrollWidth": 801,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 363.09375,
+              "right": 465.84375
+            },
+            {
+              "width": 83.453125,
+              "left": 473.84375,
+              "right": 557.296875
+            },
+            {
+              "width": 79.921875,
+              "left": 565.296875,
+              "right": 645.21875
+            },
+            {
+              "width": 84.828125,
+              "left": 653.21875,
+              "right": 738.046875
+            },
+            {
+              "width": 42.953125,
+              "left": 746.046875,
+              "right": 789
+            }
+          ],
+          "view": 507.84375
+        },
+        "primary": {
+          "x": 649.390625,
+          "y": 703.984375,
+          "width": 129.609375,
+          "height": 56
+        },
+        "hit": true
+      },
+      "layout_1024_clone": {
+        "geom": {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 586.09375,
+              "right": 688.84375
+            },
+            {
+              "width": 83.453125,
+              "left": 696.84375,
+              "right": 780.296875
+            },
+            {
+              "width": 79.921875,
+              "left": 788.296875,
+              "right": 868.21875
+            },
+            {
+              "width": 84.828125,
+              "left": 876.21875,
+              "right": 961.046875
+            },
+            {
+              "width": 42.953125,
+              "left": 969.046875,
+              "right": 1012
+            }
+          ],
+          "view": 649.234375
+        },
+        "primary": {
+          "x": 823.78125,
+          "y": 435.796875,
+          "width": 178.21875,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_1024_edit": {
+        "geom": {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 586.09375,
+              "right": 688.84375
+            },
+            {
+              "width": 83.453125,
+              "left": 696.84375,
+              "right": 780.296875
+            },
+            {
+              "width": 79.921875,
+              "left": 788.296875,
+              "right": 868.21875
+            },
+            {
+              "width": 84.828125,
+              "left": 876.21875,
+              "right": 961.046875
+            },
+            {
+              "width": 42.953125,
+              "left": 969.046875,
+              "right": 1012
+            }
+          ],
+          "view": 672.78125
+        },
+        "primary": {
+          "x": 823.78125,
+          "y": 721,
+          "width": 85.6875,
+          "height": 31
+        },
+        "hit": true
+      },
+      "layout_1024_clean": {
+        "geom": {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 586.09375,
+              "right": 688.84375
+            },
+            {
+              "width": 83.453125,
+              "left": 696.84375,
+              "right": 780.296875
+            },
+            {
+              "width": 79.921875,
+              "left": 788.296875,
+              "right": 868.21875
+            },
+            {
+              "width": 84.828125,
+              "left": 876.21875,
+              "right": 961.046875
+            },
+            {
+              "width": 42.953125,
+              "left": 969.046875,
+              "right": 1012
+            }
+          ],
+          "view": 649.234375
+        },
+        "primary": {
+          "x": 823.78125,
+          "y": 443.59375,
+          "width": 178.21875,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_1024_optic": {
+        "geom": {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 586.09375,
+              "right": 688.84375
+            },
+            {
+              "width": 83.453125,
+              "left": 696.84375,
+              "right": 780.296875
+            },
+            {
+              "width": 79.921875,
+              "left": 788.296875,
+              "right": 868.21875
+            },
+            {
+              "width": 84.828125,
+              "left": 876.21875,
+              "right": 961.046875
+            },
+            {
+              "width": 42.953125,
+              "left": 969.046875,
+              "right": 1012
+            }
+          ],
+          "view": 649.234375
+        },
+        "primary": {
+          "x": 823.78125,
+          "y": 644.390625,
+          "width": 178.21875,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_1440_clone": {
+        "geom": {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 1002.09375,
+              "right": 1104.84375
+            },
+            {
+              "width": 83.453125,
+              "left": 1112.84375,
+              "right": 1196.296875
+            },
+            {
+              "width": 79.921875,
+              "left": 1204.296875,
+              "right": 1284.21875
+            },
+            {
+              "width": 84.828125,
+              "left": 1292.21875,
+              "right": 1377.046875
+            },
+            {
+              "width": 42.953125,
+              "left": 1385.046875,
+              "right": 1428
+            }
+          ],
+          "view": 912.984375
+        },
+        "primary": {
+          "x": 1149.09375,
+          "y": 435.796875,
+          "width": 268.90625,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_1440_edit": {
+        "geom": {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 1002.09375,
+              "right": 1104.84375
+            },
+            {
+              "width": 83.453125,
+              "left": 1112.84375,
+              "right": 1196.296875
+            },
+            {
+              "width": 79.921875,
+              "left": 1204.296875,
+              "right": 1284.21875
+            },
+            {
+              "width": 84.828125,
+              "left": 1292.21875,
+              "right": 1377.046875
+            },
+            {
+              "width": 42.953125,
+              "left": 1385.046875,
+              "right": 1428
+            }
+          ],
+          "view": 946.09375
+        },
+        "primary": {
+          "x": 1149.09375,
+          "y": 853,
+          "width": 130.453125,
+          "height": 31
+        },
+        "hit": true
+      },
+      "layout_1440_clean": {
+        "geom": {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 1002.09375,
+              "right": 1104.84375
+            },
+            {
+              "width": 83.453125,
+              "left": 1112.84375,
+              "right": 1196.296875
+            },
+            {
+              "width": 79.921875,
+              "left": 1204.296875,
+              "right": 1284.21875
+            },
+            {
+              "width": 84.828125,
+              "left": 1292.21875,
+              "right": 1377.046875
+            },
+            {
+              "width": 42.953125,
+              "left": 1385.046875,
+              "right": 1428
+            }
+          ],
+          "view": 912.984375
+        },
+        "primary": {
+          "x": 1149.09375,
+          "y": 394.796875,
+          "width": 268.90625,
+          "height": 37
+        },
+        "hit": true
+      },
+      "layout_1440_optic": {
+        "geom": {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "nav": 4,
+          "header": [
+            {
+              "width": 102.75,
+              "left": 1002.09375,
+              "right": 1104.84375
+            },
+            {
+              "width": 83.453125,
+              "left": 1112.84375,
+              "right": 1196.296875
+            },
+            {
+              "width": 79.921875,
+              "left": 1204.296875,
+              "right": 1284.21875
+            },
+            {
+              "width": 84.828125,
+              "left": 1292.21875,
+              "right": 1377.046875
+            },
+            {
+              "width": 42.953125,
+              "left": 1385.046875,
+              "right": 1428
+            }
+          ],
+          "view": 912.984375
+        },
+        "primary": {
+          "x": 1149.09375,
+          "y": 627.59375,
+          "width": 268.90625,
+          "height": 37
+        },
+        "hit": true
+      },
+      "p3_valid_http_download": 200,
+      "p3_dimensions_icc_alpha": null,
+      "p3_lcms_exact": null,
+      "p3_independent_matrix": {
+        "max_levels": 1.0,
+        "pixels": 437
+      },
+      "p3_reject_gamma": 400,
+      "p3_reject_pq": 400,
+      "p3_reject_srgb": 400,
+      "p3_reject_malformed": 400,
+      "p3_reject_oversize": 400,
+      "p3_session_preserved": null,
+      "owned_port_closed": null,
+      "no_js_errors": [],
+      "input_hashes_preserved": null,
+      "installed_exe_preserved": null,
+      "bundle_assets_preserved": null
+    },
+    "passed": 48,
+    "total": 48,
+    "failure": null,
+    "minimum_ram_gib": 15.40383529663086,
+    "elapsed_seconds": 10.142128100036643,
+    "external_attempts_blocked": 1,
+    "scope": "Actual compiled Windows EXE, real loopback Edge, no private photos, no physical mobile/monitor or artistic approval"
+  },
+  "race": {
+    "schema": "foton.qa315.actual-exe-integration/1",
+    "exe_sha256": "d9bce04e0c14d30ed67f31822d4f353856e710a52cabd31b8590eeadba5d9f08",
+    "checks": {
+      "module_clone": true,
+      "module_edit": true,
+      "module_clean": true,
+      "module_optic": true,
+      "optic_metrics_edges_hist": true,
+      "new_reference_invalidates": true,
+      "different_dimensions_no_metrics": true,
+      "batch_native_outputs": true,
+      "batch_session_preserved": true,
+      "old_pair_real_backend_metrics": true,
+      "delayed_old_pair_discarded": true,
+      "new_pair_after_race_runs": true,
+      "owned_port_closed": true,
+      "no_js_errors": true,
+      "input_hashes_preserved": true,
+      "installed_exe_preserved": true,
+      "bundle_assets_preserved": true
+    },
+    "passed": 17,
+    "total": 17,
+    "failure": null,
+    "minimum_ram_gib": 15.777786254882812,
+    "elapsed_seconds": 5.1841388999600895,
+    "external_attempts_blocked": 1,
+    "scope": "Actual compiled Windows EXE, real loopback Edge, no private photos, no physical mobile/monitor or artistic approval",
+    "details": {
+      "old_pair_real_backend_metrics": null,
+      "delayed_old_pair_discarded": null,
+      "new_pair_after_race_runs": null
+    }
+  },
+  "lineage_sha256": "3a98951e51a7d642aadfba5dfe19e2ebff0e2054b24a80c1d13fe8ae63ee682b",
+  "source_archive_note": "All app files and 9 existing synthetic/corporate assets in private portable source archive; public recipe pins exact predecessors. No installed files distributed."
+}
