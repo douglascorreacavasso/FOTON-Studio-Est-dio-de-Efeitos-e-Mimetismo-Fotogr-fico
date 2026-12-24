@@ -1,0 +1,491 @@
+{
+  "schema": "foton.qa3143.mobile-flow-source/1",
+  "decision": "source_candidate_only_browser_pending",
+  "checks": {
+    "exact_one_mobile_replacement": true,
+    "desktop_css_byte_identical": true,
+    "desktop_divider_js_identical": true,
+    "html_and_labels_byte_identical": true,
+    "normal_flow_status_after_view": true,
+    "status_aria_live_kept": true,
+    "workspace_height_content_driven": true,
+    "prior_view_geometry_preserved": true,
+    "status_in_normal_flow_wrapped": true,
+    "mobile_viewbar_rules_unchanged": true,
+    "status_empty_hidden_still": true,
+    "status_pointer_transparent_unchanged": true,
+    "analytic_zero_overlap_all_sizes_and_status_heights": true
+  },
+  "passed": 13,
+  "total": 13,
+  "analytic_cases": 40,
+  "sizes": [
+    [
+      320,
+      720
+    ],
+    [
+      360,
+      780
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      800,
+      900
+    ]
+  ],
+  "cases": [
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "status_height": 0,
+      "scroll": 0,
+      "estimated_view_height": 345.59999999999997,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "status_height": 0,
+      "scroll": 260,
+      "estimated_view_height": 345.59999999999997,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "status_height": 23,
+      "scroll": 0,
+      "estimated_view_height": 345.59999999999997,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "status_height": 23,
+      "scroll": 260,
+      "estimated_view_height": 345.59999999999997,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "status_height": 46,
+      "scroll": 0,
+      "estimated_view_height": 345.59999999999997,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "status_height": 46,
+      "scroll": 260,
+      "estimated_view_height": 345.59999999999997,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "status_height": 92,
+      "scroll": 0,
+      "estimated_view_height": 345.59999999999997,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "status_height": 92,
+      "scroll": 260,
+      "estimated_view_height": 345.59999999999997,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        360,
+        780
+      ],
+      "status_height": 0,
+      "scroll": 0,
+      "estimated_view_height": 374.4,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        360,
+        780
+      ],
+      "status_height": 0,
+      "scroll": 260,
+      "estimated_view_height": 374.4,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        360,
+        780
+      ],
+      "status_height": 23,
+      "scroll": 0,
+      "estimated_view_height": 374.4,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        360,
+        780
+      ],
+      "status_height": 23,
+      "scroll": 260,
+      "estimated_view_height": 374.4,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        360,
+        780
+      ],
+      "status_height": 46,
+      "scroll": 0,
+      "estimated_view_height": 374.4,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        360,
+        780
+      ],
+      "status_height": 46,
+      "scroll": 260,
+      "estimated_view_height": 374.4,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        360,
+        780
+      ],
+      "status_height": 92,
+      "scroll": 0,
+      "estimated_view_height": 374.4,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        360,
+        780
+      ],
+      "status_height": 92,
+      "scroll": 260,
+      "estimated_view_height": 374.4,
+      "estimated_toolbar_rows": 2,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "status_height": 0,
+      "scroll": 0,
+      "estimated_view_height": 405.12,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "status_height": 0,
+      "scroll": 260,
+      "estimated_view_height": 405.12,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "status_height": 23,
+      "scroll": 0,
+      "estimated_view_height": 405.12,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "status_height": 23,
+      "scroll": 260,
+      "estimated_view_height": 405.12,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "status_height": 46,
+      "scroll": 0,
+      "estimated_view_height": 405.12,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "status_height": 46,
+      "scroll": 260,
+      "estimated_view_height": 405.12,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "status_height": 92,
+      "scroll": 0,
+      "estimated_view_height": 405.12,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "status_height": 92,
+      "scroll": 260,
+      "estimated_view_height": 405.12,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "status_height": 0,
+      "scroll": 0,
+      "estimated_view_height": 447.35999999999996,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "status_height": 0,
+      "scroll": 260,
+      "estimated_view_height": 447.35999999999996,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "status_height": 23,
+      "scroll": 0,
+      "estimated_view_height": 447.35999999999996,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "status_height": 23,
+      "scroll": 260,
+      "estimated_view_height": 447.35999999999996,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "status_height": 46,
+      "scroll": 0,
+      "estimated_view_height": 447.35999999999996,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "status_height": 46,
+      "scroll": 260,
+      "estimated_view_height": 447.35999999999996,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "status_height": 92,
+      "scroll": 0,
+      "estimated_view_height": 447.35999999999996,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "status_height": 92,
+      "scroll": 260,
+      "estimated_view_height": 447.35999999999996,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        800,
+        900
+      ],
+      "status_height": 0,
+      "scroll": 0,
+      "estimated_view_height": 432.0,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        800,
+        900
+      ],
+      "status_height": 0,
+      "scroll": 260,
+      "estimated_view_height": 432.0,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        800,
+        900
+      ],
+      "status_height": 23,
+      "scroll": 0,
+      "estimated_view_height": 432.0,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        800,
+        900
+      ],
+      "status_height": 23,
+      "scroll": 260,
+      "estimated_view_height": 432.0,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        800,
+        900
+      ],
+      "status_height": 46,
+      "scroll": 0,
+      "estimated_view_height": 432.0,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        800,
+        900
+      ],
+      "status_height": 46,
+      "scroll": 260,
+      "estimated_view_height": 432.0,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        800,
+        900
+      ],
+      "status_height": 92,
+      "scroll": 0,
+      "estimated_view_height": 432.0,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    },
+    {
+      "viewport": [
+        800,
+        900
+      ],
+      "status_height": 92,
+      "scroll": 260,
+      "estimated_view_height": 432.0,
+      "estimated_toolbar_rows": 1,
+      "overlap_px_analytic": 0
+    }
+  ],
+  "original_css_sha256": "a2cecce0288cb0ff075e2b1e2d66d98e5d78eaf7bab741ec0a5644f7d660be9f",
+  "new_css_sha256": "d3c62a3e170992bb228ae0aea0ae29e1e6990f2a166433161140a8cd6376a755",
+  "unchanged_js_sha256": "e11aa9b2f1a48988d3a498591a7c01b72fd6fa3ac83cf8049c1822da9d64b8b1",
+  "unchanged_html_sha256": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+  "scope": "Static exact source contract and analytic interval consequences only, not CSS engine/hit-test/accessibility proof. Actual mobile 390/nearby and desktop real browser QA pending."
+}
