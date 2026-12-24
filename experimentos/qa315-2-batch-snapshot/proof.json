@@ -1,0 +1,239 @@
+{
+  "schema": "foton.qa315.2.batch-snapshot-vm/1",
+  "assetHash": "14c6ede2d6df3e85da1ca780c942f80275f1a9a2106d71149d083d74a5bffd27",
+  "bundledHash": "14c6ede2d6df3e85da1ca780c942f80275f1a9a2106d71149d083d74a5bffd27",
+  "candidateInMemoryHash": "f47d3f2d854a9237efb035df69cfb966c47a5f10bbcaba5a68dcc8a18d41a1bf",
+  "baseline": [
+    {
+      "kind": "control",
+      "settingsStable": true,
+      "filesCorrect": true,
+      "alignedDisabled": true,
+      "downloadsCorrect": true,
+      "projectUnmodified": true,
+      "received": [
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ]
+      ]
+    },
+    {
+      "kind": "before_read",
+      "settingsStable": false,
+      "filesCorrect": true,
+      "alignedDisabled": true,
+      "downloadsCorrect": true,
+      "projectUnmodified": true,
+      "received": [
+        [
+          "REFERENCE_B",
+          80,
+          0,
+          2
+        ],
+        [
+          "REFERENCE_B",
+          80,
+          0,
+          2
+        ],
+        [
+          "REFERENCE_B",
+          80,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "kind": "between_files",
+      "settingsStable": false,
+      "filesCorrect": true,
+      "alignedDisabled": true,
+      "downloadsCorrect": true,
+      "projectUnmodified": true,
+      "received": [
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_B",
+          80,
+          0,
+          2
+        ],
+        [
+          "REFERENCE_B",
+          80,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "kind": "replace_params",
+      "settingsStable": false,
+      "filesCorrect": true,
+      "alignedDisabled": true,
+      "downloadsCorrect": true,
+      "projectUnmodified": true,
+      "received": [
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_B",
+          90,
+          80,
+          4
+        ]
+      ]
+    }
+  ],
+  "candidate": [
+    {
+      "kind": "control",
+      "settingsStable": true,
+      "filesCorrect": true,
+      "alignedDisabled": true,
+      "downloadsCorrect": true,
+      "projectUnmodified": true,
+      "received": [
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ]
+      ]
+    },
+    {
+      "kind": "before_read",
+      "settingsStable": true,
+      "filesCorrect": true,
+      "alignedDisabled": true,
+      "downloadsCorrect": true,
+      "projectUnmodified": true,
+      "received": [
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ]
+      ]
+    },
+    {
+      "kind": "between_files",
+      "settingsStable": true,
+      "filesCorrect": true,
+      "alignedDisabled": true,
+      "downloadsCorrect": true,
+      "projectUnmodified": true,
+      "received": [
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ]
+      ]
+    },
+    {
+      "kind": "replace_params",
+      "settingsStable": true,
+      "filesCorrect": true,
+      "alignedDisabled": true,
+      "downloadsCorrect": true,
+      "projectUnmodified": true,
+      "received": [
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ],
+        [
+          "REFERENCE_A",
+          30,
+          40,
+          2
+        ]
+      ]
+    }
+  ],
+  "passed": {
+    "baseline": 17,
+    "candidate": 20,
+    "total": 20
+  }
+}
