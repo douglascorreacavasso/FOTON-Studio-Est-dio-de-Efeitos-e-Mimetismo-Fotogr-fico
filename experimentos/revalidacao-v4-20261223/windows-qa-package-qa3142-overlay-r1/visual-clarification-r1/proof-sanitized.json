@@ -1,0 +1,157 @@
+{
+  "schema": "foton.qa3142.visual-clarification/1",
+  "exe_sha256": "27d35bebea1dc120e859c53c041fbe5571c27585bda01c5503b133d83e19f33f",
+  "checks": {
+    "mobile_all_four_buttons_hit_test_after_scroll": true,
+    "mobile_toolbar_visually_clear_after_scroll": false,
+    "mobile_scrolled": true,
+    "original_only_split_100": true,
+    "result_only_split_0": true,
+    "actual_result_pixels_changed": true,
+    "input_files_preserved": true,
+    "no_page_errors": true,
+    "owned_app_graceful_exit": true,
+    "owned_edge_closed": true,
+    "owned_port_closed": true
+  },
+  "captures": {
+    "01-mobile-toolbar-before-scroll": "e72ccdea2c08c7874d86324b4a4745084642660fd2010335378c5bbc6dda86fc",
+    "02-mobile-toolbar-after-scroll": "9d148faab384f61b38cb58615c8a31d12a8086477815cba96db34d12dc820f80",
+    "03-original-full": "b24fde51184c7990f0a40f5204391aa40198808655af2bc7e98f6b799cb8f574",
+    "04-inpaint-result-full": "02724323a11606e6cebedc3fc24ae00260f11890a36d5eef61acf153d82540ff"
+  },
+  "measurements": {
+    "mobile_before_scroll": {
+      "scrollY": 0,
+      "viewport": [
+        390,
+        844
+      ],
+      "status": {
+        "visible": true,
+        "top": 524.109375,
+        "bottom": 547.109375,
+        "pointerEvents": "none"
+      },
+      "buttons": [
+        {
+          "text": "100%",
+          "top": 513.0625,
+          "bottom": 539.0625,
+          "overlap_px": 855.832763671875,
+          "overlap_percent": 57.51201923076923,
+          "center_hit": true,
+          "visible_center": true
+        },
+        {
+          "text": "Ajustar \u00e0 tela",
+          "top": 513.0625,
+          "bottom": 539.0625,
+          "overlap_px": 1449.05126953125,
+          "overlap_percent": 57.51201923076923,
+          "center_hit": true,
+          "visible_center": true
+        },
+        {
+          "text": "Antes / Depois",
+          "top": 513.0625,
+          "bottom": 539.0625,
+          "overlap_px": 1585.03125,
+          "overlap_percent": 57.51201923076923,
+          "center_hit": true,
+          "visible_center": true
+        },
+        {
+          "text": "Comparar",
+          "top": 513.0625,
+          "bottom": 539.0625,
+          "overlap_px": 1202.32470703125,
+          "overlap_percent": 57.51201923076923,
+          "center_hit": true,
+          "visible_center": true
+        }
+      ]
+    },
+    "mobile_after_scroll": {
+      "scrollY": 260,
+      "viewport": [
+        390,
+        844
+      ],
+      "status": {
+        "visible": true,
+        "top": 264.109375,
+        "bottom": 287.109375,
+        "pointerEvents": "none"
+      },
+      "buttons": [
+        {
+          "text": "100%",
+          "top": 253.0625,
+          "bottom": 279.0625,
+          "overlap_px": 855.832763671875,
+          "overlap_percent": 57.51201923076923,
+          "center_hit": true,
+          "visible_center": true
+        },
+        {
+          "text": "Ajustar \u00e0 tela",
+          "top": 253.0625,
+          "bottom": 279.0625,
+          "overlap_px": 1449.05126953125,
+          "overlap_percent": 57.51201923076923,
+          "center_hit": true,
+          "visible_center": true
+        },
+        {
+          "text": "Antes / Depois",
+          "top": 253.0625,
+          "bottom": 279.0625,
+          "overlap_px": 1585.03125,
+          "overlap_percent": 57.51201923076923,
+          "center_hit": true,
+          "visible_center": true
+        },
+        {
+          "text": "Comparar",
+          "top": 253.0625,
+          "bottom": 279.0625,
+          "overlap_px": 1202.32470703125,
+          "overlap_percent": 57.51201923076923,
+          "center_hit": true,
+          "visible_center": true
+        }
+      ]
+    },
+    "inpaint": {
+      "image_size": [
+        176,
+        132
+      ],
+      "changed_pixels": 18206,
+      "total_pixels": 23232,
+      "difference_bbox": [
+        0,
+        18,
+        176,
+        132
+      ],
+      "source_sha256": "e15edbb3cc2325338fb82dea83c7b9282e89fb521fa6ec8161e14ec698b2e8f9",
+      "result_sha256": "89701d4883649cfaaa74e4c18212a944a279c8bc0bc8df973d60c02b1b6df160"
+    }
+  },
+  "input": "Same prior authorial synthetic chart and matching inpaint stroke; only two visual questions",
+  "passed": 10,
+  "total": 11,
+  "decision": "visual_hold",
+  "page_errors": 0,
+  "external_attempts_blocked": 1,
+  "no_external_request_continued": true,
+  "resource": {
+    "start_available_gib": 17.960124969482422,
+    "min_available_gib": 17.584373474121094,
+    "elapsed_seconds": 14.020735000027344,
+    "cpu_cores": 1
+  },
+  "setup_executed": false
+}
