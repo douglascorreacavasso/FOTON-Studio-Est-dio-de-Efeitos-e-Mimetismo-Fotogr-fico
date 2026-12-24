@@ -1,0 +1,43 @@
+{
+  "schema": "foton.qa3143.mobile-flow-gui/1",
+  "exe_sha256": "e817b6b3e34fb124fa92c9ed3dc919572775a772b618bc32ee723ff51e6cd7fd",
+  "checks": {
+    "desktop_geometry_unchanged": true,
+    "desktop_drag_67_no_jump": true,
+    "desktop_keyboard": true,
+    "desktop_accessibility": true,
+    "owned_app_graceful_exit": true,
+    "owned_edge_closed": false,
+    "owned_port_closed": true
+  },
+  "captures": {
+    "01-desktop-before": "64b45aac4fc61b8fecbb39c974aafd7920871d1fe89f237958cf7044a35a1476",
+    "02-desktop-after": "c7178f36b03ac07d460fc0b64f63d8f40f214a45ce8768cbdd9a4e97d57af5d6"
+  },
+  "measurements": {
+    "desktop": {
+      "compare_width": 867.359375,
+      "start": 50.0,
+      "down": 50.0,
+      "drag": 67.0000019703302,
+      "prior_qa3142_width": 867.359375
+    }
+  },
+  "input": "Fresh authorial geometric chart and long synthetic filename",
+  "browser": "own isolated sandboxed Edge headless; emulated touch, not physical phone",
+  "failure_type": "TimeoutError",
+  "passed": 6,
+  "total": 7,
+  "decision": "visual_hold",
+  "page_errors": 0,
+  "external_attempts_blocked": 1,
+  "no_external_request_continued": true,
+  "resource": {
+    "start_available_gib": 17.653553009033203,
+    "min_available_gib": 17.19274139404297,
+    "elapsed_seconds": 25.748198599962052,
+    "cpu_cores": 1
+  },
+  "setup_executed": false,
+  "visual_review": "pending independent"
+}

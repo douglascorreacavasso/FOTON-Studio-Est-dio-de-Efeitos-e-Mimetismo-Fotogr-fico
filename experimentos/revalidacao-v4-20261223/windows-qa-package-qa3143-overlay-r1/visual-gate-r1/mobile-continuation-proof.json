@@ -1,0 +1,319 @@
+{
+  "schema": "foton.qa3143.mobile-flow-gui/1",
+  "exe_sha256": "e817b6b3e34fb124fa92c9ed3dc919572775a772b618bc32ee723ff51e6cd7fd",
+  "checks": {
+    "mobile390_full_toolbar_clear_before_after": true,
+    "mobile390_status_in_flow_wrapped": true,
+    "mobile390_scroll_no_horizontal": true,
+    "mobile390_toolbar_names": true,
+    "mobile_touch_cancel_preserved": true,
+    "mobile_320_toolbar_clear": true,
+    "mobile_320_width_no_overflow": false,
+    "mobile_320_status_flow": true,
+    "mobile_320_toolbar_named": true,
+    "mobile_430_toolbar_clear": true,
+    "mobile_430_width_no_overflow": true,
+    "mobile_430_status_flow": true,
+    "mobile_430_toolbar_named": true,
+    "mobile_800-landscape_toolbar_clear": true,
+    "mobile_800-landscape_width_no_overflow": true,
+    "mobile_800-landscape_status_flow": true,
+    "mobile_800-landscape_toolbar_named": true,
+    "input_files_unchanged": true,
+    "no_page_errors": true,
+    "owned_app_graceful_exit": true,
+    "owned_edge_closed": true,
+    "owned_port_closed": true
+  },
+  "captures": {
+    "03-mobile390-before-scroll": "b1ab74502844f39829fa9b4840cc8b95e1b5cc3714dfddef892382b8c58f6dad",
+    "04-mobile390-after-scroll": "94de33aa988703bbd6584eb31cfaa150e2b74b1d7218f95f896612a766f0eb67",
+    "05-320-toolbar": "1733370b2bcfd3cf8ca2c945e5cf9e3b5ea20272a27e1000db08ec9405861305",
+    "05-430-toolbar": "4322d691f5370aa810d6f3686c946554ae62d2fbcadbeab9593147048b433877",
+    "05-800-landscape-toolbar": "3f85011671755fcf22ab498864c80afc679a5fc1842942bd3b7299eb426c96ee"
+  },
+  "measurements": {
+    "390_before_scroll": {
+      "scrollY": 0,
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "scrollHeight": 1338,
+      "status": {
+        "visible": true,
+        "top": 547.109375,
+        "bottom": 600.109375,
+        "height": 53,
+        "position": "static",
+        "overflowWrap": "anywhere",
+        "viewBottom": 547.109375
+      },
+      "buttons": [
+        {
+          "text": "100%",
+          "top": 513.0625,
+          "bottom": 539.0625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Ajustar \u00e0 tela",
+          "top": 513.0625,
+          "bottom": 539.0625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Antes / Depois",
+          "top": 513.0625,
+          "bottom": 539.0625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Comparar",
+          "top": 513.0625,
+          "bottom": 539.0625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        }
+      ]
+    },
+    "390_after_scroll": {
+      "scrollY": 205,
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "scrollHeight": 1338,
+      "status": {
+        "visible": true,
+        "top": 342.109375,
+        "bottom": 395.109375,
+        "height": 53,
+        "position": "static",
+        "overflowWrap": "anywhere",
+        "viewBottom": 342.109375
+      },
+      "buttons": [
+        {
+          "text": "100%",
+          "top": 308.0625,
+          "bottom": 334.0625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Ajustar \u00e0 tela",
+          "top": 308.0625,
+          "bottom": 334.0625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Antes / Depois",
+          "top": 308.0625,
+          "bottom": 334.0625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Comparar",
+          "top": 308.0625,
+          "bottom": 334.0625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        }
+      ]
+    },
+    "touch": {
+      "start": 50.0,
+      "cancel": 59.00000032947453,
+      "after_non_down": 59.00000032947453,
+      "next_drag": 65.99999967052547
+    },
+    "320": {
+      "scrollY": 205,
+      "viewport": [
+        320,
+        720
+      ],
+      "scrollWidth": 367,
+      "scrollHeight": 1340,
+      "status": {
+        "visible": true,
+        "top": 329.59375,
+        "bottom": 397.59375,
+        "height": 68,
+        "position": "static",
+        "overflowWrap": "anywhere",
+        "viewBottom": 329.59375
+      },
+      "buttons": [
+        {
+          "text": "100%",
+          "top": 268.140625,
+          "bottom": 294.140625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Ajustar \u00e0 tela",
+          "top": 268.140625,
+          "bottom": 294.140625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Antes / Depois",
+          "top": 268.140625,
+          "bottom": 294.140625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Comparar",
+          "top": 296.140625,
+          "bottom": 322.140625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        }
+      ]
+    },
+    "430": {
+      "scrollY": 205,
+      "viewport": [
+        430,
+        932
+      ],
+      "scrollWidth": 430,
+      "scrollHeight": 1380,
+      "status": {
+        "visible": true,
+        "top": 384.359375,
+        "bottom": 437.359375,
+        "height": 53,
+        "position": "static",
+        "overflowWrap": "anywhere",
+        "viewBottom": 384.359375
+      },
+      "buttons": [
+        {
+          "text": "100%",
+          "top": 349.890625,
+          "bottom": 375.890625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Ajustar \u00e0 tela",
+          "top": 349.890625,
+          "bottom": 375.890625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Antes / Depois",
+          "top": 349.890625,
+          "bottom": 375.890625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Comparar",
+          "top": 349.890625,
+          "bottom": 375.890625,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        }
+      ]
+    },
+    "800-landscape": {
+      "scrollY": 205,
+      "viewport": [
+        800,
+        390
+      ],
+      "scrollWidth": 800,
+      "scrollHeight": 1218,
+      "status": {
+        "visible": true,
+        "top": 237,
+        "bottom": 275,
+        "height": 38,
+        "position": "static",
+        "overflowWrap": "anywhere",
+        "viewBottom": 237
+      },
+      "buttons": [
+        {
+          "text": "100%",
+          "top": 204,
+          "bottom": 230,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Ajustar \u00e0 tela",
+          "top": 204,
+          "bottom": 230,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Antes / Depois",
+          "top": 204,
+          "bottom": 230,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        },
+        {
+          "text": "Comparar",
+          "top": 204,
+          "bottom": 230,
+          "overlap_px": 0,
+          "center_hit": true,
+          "full_in_view": true
+        }
+      ]
+    }
+  },
+  "input": "Same fresh authorial geometric chart from first desktop session; only mobile continuation",
+  "browser": "own isolated sandboxed Edge headless; emulated touch, not physical phone",
+  "passed": 21,
+  "total": 22,
+  "decision": "visual_hold",
+  "page_errors": 0,
+  "external_attempts_blocked": 1,
+  "no_external_request_continued": true,
+  "resource": {
+    "start_available_gib": 17.64366912841797,
+    "min_available_gib": 17.30518341064453,
+    "elapsed_seconds": 15.589738600014243,
+    "cpu_cores": 1
+  },
+  "setup_executed": false,
+  "visual_review": "pending independent"
+}
