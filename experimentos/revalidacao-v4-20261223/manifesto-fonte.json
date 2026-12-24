@@ -1,0 +1,231 @@
+{
+  "schema": "foton.v4.source-only-reconciliation/1",
+  "base_branch": "revisao/reconstrucao-v2-20261217",
+  "base_commit": "b508d3465faf7673a95a8933803cc597304aabae",
+  "comparison": {
+    "same": 2,
+    "different": 11,
+    "missing": 20
+  },
+  "file_count": 33,
+  "source": [
+    {
+      "path": "app/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "remoteBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "same"
+    },
+    {
+      "path": "app/__main__.py",
+      "blob": "58a9ef838bfadc0217081c8572f25be854f31090",
+      "sha256": "768192dad708a2c7b1e6ed8d352740d96ba9b186aedcb4d8c7cb080260a0b6ea",
+      "remoteBlob": "f0b8a96c289ff6ddfd77e18257ec6b8045302333",
+      "status": "different"
+    },
+    {
+      "path": "app/ajustes.py",
+      "blob": "beb0ba8ca27b4492c02a93963848720271217746",
+      "sha256": "f58c87cdd70ff2e5ebd6a10cb1487e7d072f9cfeac81f4f5ac85a8b28e35acde",
+      "status": "missing"
+    },
+    {
+      "path": "app/camadas.py",
+      "blob": "fa0cb307916dba535fd5563ec84b72c09afe7713",
+      "sha256": "4b4daf425ae989a39dba88d4fc6b422d1bf87f57778896aeed4019e608998d94",
+      "remoteBlob": "8393fc4049e94e07e298cb5a9eae7f0596f3b81d",
+      "status": "different"
+    },
+    {
+      "path": "app/cor_icc.py",
+      "blob": "5807197fec7b250f78e6597e82b26be60b35db85",
+      "sha256": "d4312b8ea6bbfba1a486a51b0facffc507ee049228644a0a5682513d08b01939",
+      "status": "missing"
+    },
+    {
+      "path": "app/effects.py",
+      "blob": "2b2a057d54920399895fba432260c2a621f58dbf",
+      "sha256": "45a02f389fe3c4b27ce1ef7e5b270cfdb67199712525739fc8250f72537ebb66",
+      "remoteBlob": "33e24251c2b41169e714cf4fb90667f9ee87cb66",
+      "status": "different"
+    },
+    {
+      "path": "app/fotografia.py",
+      "blob": "9c9309273235dc1056bcf25694bc29afb9cb6e81",
+      "sha256": "d8a1bef55de4fa1d4bd44c06823e4b71579735c0ed1ffa465b0ba419e0336a00",
+      "status": "missing"
+    },
+    {
+      "path": "app/graph.py",
+      "blob": "d053c967bd6ee4c6bdc3eaede0d0a2ad00f6db38",
+      "sha256": "26d6de15b2f0931ecdb4a6ff0bc0f10076ce45386395e2b42be56f792f82359b",
+      "remoteBlob": "0f55aaeb93980dedf2186fae437411bdab09fa4c",
+      "status": "different"
+    },
+    {
+      "path": "app/imagens_grandes.py",
+      "blob": "7f46eef6966fafeaa3d39b30de7e80a702830833",
+      "sha256": "fb4870f4c55c7493ce097193ea6d4ebf09d77db80493e5e72584bc11feded3e9",
+      "status": "missing"
+    },
+    {
+      "path": "app/mesa_ajustes.py",
+      "blob": "3e1094790d52db73722772f88c1f20f1453b953f",
+      "sha256": "63fe8453e691ab0a7d2419e60d517adb706b8aa6aa71607dabdc731ebc79cbc6",
+      "status": "missing"
+    },
+    {
+      "path": "app/mesa_camadas.py",
+      "blob": "2ed679047c28b59f1deda752157e9e43d21a32ba",
+      "sha256": "83409243a5bb63fec106a80e0aaa4aa5ca6da58252e1d00ccef51ea18e827298",
+      "remoteBlob": "ddf2d2dd726c08149d387cae0e6a661430e8fa40",
+      "status": "different"
+    },
+    {
+      "path": "app/mesa_fotografia.py",
+      "blob": "03683a1f8e64c3c539f964f6437f04fbdc215554",
+      "sha256": "41b957f0c58d5f84b4771e68a7d715f737bbf91c24392efad422aab85eb36552",
+      "status": "missing"
+    },
+    {
+      "path": "app/mesa_visao.py",
+      "blob": "12f0f8d82eeb5b30900d74b46470e18e4b7ebd08",
+      "sha256": "0426edb74efa36198a99da7113bda37462a7f284e6e32e599f685e2cb07cf58a",
+      "status": "missing"
+    },
+    {
+      "path": "app/projeto_arquivo.py",
+      "blob": "d01e60fe60f148aa55150a7388b98c4f5a0334f3",
+      "sha256": "889fdf7a90b66c790d0de94635c62265756c3cd946a1a5d4ac238d1e348bad6f",
+      "status": "missing"
+    },
+    {
+      "path": "app/studio.py",
+      "blob": "2bbfe4f60e22d5922f171c33ad83549b764d4258",
+      "sha256": "298d99ddcc363f2dc6ee05607bc97ec59bfe38fefb97a4a3ae06cb9a9615cf60",
+      "status": "missing"
+    },
+    {
+      "path": "app/studio_web/icone.svg",
+      "blob": "17246377057fcc8431e95578a3b7b459e2ac89a3",
+      "sha256": "8a33b2ac99fb078476e3740100dc45c8b64c5cca0cd780ff74297ff4a68ad2ed",
+      "status": "missing"
+    },
+    {
+      "path": "app/studio_web/index.html",
+      "blob": "bd457e309d8284202f583668daad1af3aba2c15e",
+      "sha256": "8c39a9753b10d36592184226f984a38c492f78349ab64612402629e9a5513109",
+      "status": "missing"
+    },
+    {
+      "path": "app/studio_web/studio.js",
+      "blob": "b898c38b909e2667757e25f17d58df3c1ef51f2f",
+      "sha256": "41756d649b3cc25b66a005d3dbfa43d802b4f048b3f40a9cb8b61c23d008852f",
+      "status": "missing"
+    },
+    {
+      "path": "app/studio_web/style.css",
+      "blob": "9add22e28435f72b978859e42d7bd8b9629e79dc",
+      "sha256": "835f2930c3d026ba14ba9119e4c2b05f466b40edb1b98e4a67a0d36bd7268ae1",
+      "status": "missing"
+    },
+    {
+      "path": "app/tema.py",
+      "blob": "0f1eacd1ecfdff8e4a224e82ddbda4090f4f318d",
+      "sha256": "4cbc373268c0606d9efcbc43e1436638942ab6f6a59df6c37da33630578d9808",
+      "remoteBlob": "e32de9c2f900e37a4bfe53c2f6d0f39123b27779",
+      "status": "different"
+    },
+    {
+      "path": "app/visao.py",
+      "blob": "7d155691e854775de0345910a42503a867867294",
+      "sha256": "edf4a9a2f572e14655850c198a38aad32802f5ba0616e5844b9ac53a4a6c29e9",
+      "status": "missing"
+    },
+    {
+      "path": "app/visao_fallback.py",
+      "blob": "ef05cdd410fb1048d20f6d819b94b2e408978b4a",
+      "sha256": "fe75da7981bcd0c74929fd1a5a3bebc5105838f4ab2ac1a3b230c41edea261c9",
+      "status": "missing"
+    },
+    {
+      "path": "ferramentas/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "remoteBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "same"
+    },
+    {
+      "path": "ferramentas/gerar_identidade.py",
+      "blob": "3b9566a632adaa52065d77bc408106b954338cf2",
+      "sha256": "9574a3b3c2edea76ef12828e7560924ac9de50740ef77c66c4bd0dd6a1d3fe12",
+      "remoteBlob": "f714eb3d358cffbe15a95511fb3d4723009611be",
+      "status": "different"
+    },
+    {
+      "path": "tests/test_ajustes.py",
+      "blob": "2c2e8830a24c552707d97bb4df03ee409e7062be",
+      "sha256": "1df4243a92aaede31818c78b044f98b7070ab5e754cdc140ed86fc7ac8520d69",
+      "status": "missing"
+    },
+    {
+      "path": "tests/test_camadas.py",
+      "blob": "2939b809dd383fa5c1fc334a41ca645bf359cebf",
+      "sha256": "5bf0594875c21547bf2718e0918e26a02db20c86885b1ae8e108fa1dcddafba4",
+      "remoteBlob": "9d21d79b16e6741b555a3b65fc793eb58242a882",
+      "status": "different"
+    },
+    {
+      "path": "tests/test_exportacao_rede.py",
+      "blob": "3dd5dffb070d412bad495f96e9be9a56112922bc",
+      "sha256": "20f412984d9ad49750e0957010e110eee319dbb897a5ee226d319c34451b73ec",
+      "remoteBlob": "0eb155dfb1984097f1ac595e9cabc39d41851bb4",
+      "status": "different"
+    },
+    {
+      "path": "tests/test_fotografia.py",
+      "blob": "ab1b3cfd596ea2e6c8ea67a80a63839f339f491a",
+      "sha256": "8e8b98cc1c619e56a5bd7e31632e70bf09d93967bfc1efe93bcaff7e17343709",
+      "status": "missing"
+    },
+    {
+      "path": "tests/test_foton.py",
+      "blob": "c019bdd17cc4410eec8ad2618f6c1e23bd8cbc45",
+      "sha256": "648d907deea35018321f7c3d61f21daed1f44f4f8f92c1427a638380baecdcfd",
+      "remoteBlob": "c49dc9f1297d85f66175f9dd7a89fc30090fb653",
+      "status": "different"
+    },
+    {
+      "path": "tests/test_projeto_arquivo.py",
+      "blob": "c04e0ba324442489db558969d495c7f78ec7209f",
+      "sha256": "2bca757038111aa5f4c55c28a7ee2bfed54be67ba0e88e896cc3fe3cf0d82dca",
+      "status": "missing"
+    },
+    {
+      "path": "tests/test_validacao.py",
+      "blob": "6e3dfe30e9a4d7df6a966c3e6a004d9a9ea55a8f",
+      "sha256": "a24ac44b1bb5c317382457c1d6f4d5b609a236c1abd504d5ceb0050ce6ee3df9",
+      "remoteBlob": "5d2ec793837dace65bf9ed9af2ed2fda57600379",
+      "status": "different"
+    },
+    {
+      "path": "tests/test_visao.py",
+      "blob": "bd6fb94aeeaa3e4b156fad783cbb4291edc39958",
+      "sha256": "16a2ec980d1784dbb405b3a856dbad3a9d44223128bbcd2b4fadbca446775137",
+      "status": "missing"
+    },
+    {
+      "path": "tests/test_visao_fallback.py",
+      "blob": "e3e9ea7678b873bd9c10fd08b370fbe9a3c7f9d5",
+      "sha256": "daaaa0bc83f21c9a416a37eb8f8b92eb5e0327cea0dcc7a793d246223f0d28c0",
+      "status": "missing"
+    }
+  ],
+  "excluded": [
+    "fonte/app/studio_web/fixture.png",
+    "fonte/app/studio_web/reference.png",
+    "fonte/app/studio_web/artifact.png"
+  ],
+  "distribution": "candidate source only; no binary deploy/install",
+  "proof_already_run": true
+}

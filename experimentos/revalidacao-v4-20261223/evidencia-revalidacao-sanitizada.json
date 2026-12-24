@@ -1,0 +1,164 @@
+{
+  "schema": "foton.v4.historical-qa-reconciliation/1",
+  "scope": "Historical isolated Windows QA; no tests rerun in publication reconciliation. Candidate local path removed from validation.json; all evidence metrics preserved.",
+  "original_package_sha256": "87e810bcddca3431f0e3949be830369abe17351c307b97b9d3015135ba322595",
+  "studio_before_sha256": "0905eb9c5de6462cdb90904b1c15dfbced47bdddb9830a82521c131f914cd5ad",
+  "studio_after_sha256": "41756d649b3cc25b66a005d3dbfa43d802b4f048b3f40a9cb8b61c23d008852f",
+  "evidence": {
+    "validation.json": {
+      "original_sha256": "f766601ffdd92dd13d0cb8f7cf6bf44fed911b89b5acbbd560ea32d1bfb4bf16",
+      "data": {
+        "regression": {
+          "standard": {
+            "total": 36,
+            "pass": 31,
+            "skip": 5,
+            "fail": 0
+          },
+          "fallback_replay_of_skipped_contracts": {
+            "total": 5,
+            "pass": 5,
+            "skip": 0,
+            "fail": 0
+          }
+        },
+        "api": [
+          {
+            "name": "clone LUT/identity/determinism",
+            "result": "PASS",
+            "MAE_before": 25,
+            "MAE_after": 0,
+            "identity_at_zero": true,
+            "deterministic": true
+          },
+          {
+            "name": "mask non-destructive",
+            "result": "PASS",
+            "protected_pixels": 9216,
+            "selected_pixels_changed": 3072
+          },
+          {
+            "name": "authorized synthetic FFT/inpaint",
+            "result": "PASS",
+            "FFT_before": 21469.97030350049,
+            "FFT_after": 1047.7196060055928,
+            "refusal_without_consent": true,
+            "refusal_nonfixture": true,
+            "inpaint_MAE_before": 62.59090909090909,
+            "inpaint_MAE_after": 2.3384740259740258
+          },
+          {
+            "name": "optics fallback and alignment gate",
+            "result": "PASS",
+            "metrics": {
+              "ssim": 0.9685949761194833,
+              "delta_e_2000_medio": 9.558252052576856,
+              "delta_e_2000_p95": 14.164677407038495,
+              "iou_bordas": null,
+              "amostra": [
+                128,
+                96
+              ],
+              "motor": "NumPy/OpenCV fallback",
+              "premissa": "par alinhado, opaco, RGB presumido sRGB; amostra até 1024px"
+            },
+            "alignment_gate": true,
+            "transparent_image_rejected": true
+          }
+        ],
+        "ui": [
+          {
+            "name": "clone/export LUT",
+            "result": "PASS",
+            "LUT_rows": 35937
+          },
+          {
+            "name": "edit/restore",
+            "result": "PASS",
+            "restore_exact": true
+          },
+          {
+            "name": "clean/consent/export",
+            "result": "PASS",
+            "actual_export": true
+          },
+          {
+            "name": "optics metrics",
+            "result": "PASS",
+            "metric": "SSIM 0.8524 · ΔE00 11.577 (par alinhado) · NumPy/OpenCV fallback",
+            "aligned_declared_required": true
+          },
+          {
+            "name": "synthetic project roundtrip",
+            "result": "PASS",
+            "restored_pixels": true,
+            "project_bytes": 6102,
+            "recipe_retained_in_file": true
+          }
+        ],
+        "ui_page_errors": []
+      }
+    },
+    "extended-baseline.json": {
+      "original_sha256": "c1671d0cb043ac23f224cbaa54d71f3c77d8867dbad2e2d9502e7b77fc7c8489",
+      "data": {
+        "patched": false,
+        "recipe_reopen": {
+          "same_LUT": false,
+          "reason": "restore discarded persisted LUT"
+        },
+        "P3_UI": {
+          "embedded_exact": true
+        },
+        "batch_UI": {
+          "count": 2,
+          "dimensions": [
+            128,
+            96
+          ]
+        },
+        "page_errors": []
+      }
+    },
+    "extended-patched.json": {
+      "original_sha256": "8d966281b29046c5e07b19604335092d20bed29cc7ef0d59e162c85a784c8a70",
+      "data": {
+        "patched": true,
+        "recipe_reopen": {
+          "same_LUT": true
+        },
+        "invalid_recipe": {
+          "rejected_no_state_change": true
+        },
+        "history_reopen": {
+          "undo_exact": true,
+          "mode_restored": true,
+          "untrusted_label_ignored": true
+        },
+        "P3_UI": {
+          "embedded_exact": true
+        },
+        "batch_UI": {
+          "count": 2,
+          "dimensions": [
+            128,
+            96
+          ]
+        },
+        "page_errors": []
+      }
+    },
+    "p3-validation.json": {
+      "original_sha256": "a75ba2b673b6c3d8e23bb10b6c5ba20dc3f43cb305afce3278a2440fa2af36c7",
+      "data": {
+        "profile_name": "Display P3 synthetic QA",
+        "profile_bytes": 8780,
+        "p3_white_and_primaries": "D65, (0.68,0.32),(0.265,0.69),(0.15,0.06)",
+        "roundtrip_MAE_srgb": 0.10416666666666667,
+        "embedded_exact": true,
+        "non_p3_rejected": true,
+        "fixture_only": true
+      }
+    }
+  }
+}
