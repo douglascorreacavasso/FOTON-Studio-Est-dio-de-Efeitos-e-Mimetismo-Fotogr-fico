@@ -1,0 +1,6 @@
+# Alternative native-vision environment proposal from existing FOTON installer pins.
+# Do not combine with core-smoke pins; not installed/tested by this round.
+Pillow>=10.4,<13
+numpy==2.2.6
+opencv-python-headless==4.12.0.88
+scikit-image==0.25.2

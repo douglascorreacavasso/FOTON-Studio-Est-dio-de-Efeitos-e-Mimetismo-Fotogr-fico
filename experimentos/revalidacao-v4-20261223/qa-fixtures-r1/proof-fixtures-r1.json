@@ -1,0 +1,127 @@
+{
+  "checks": [
+    "33 exact source hashes, no media inputs",
+    "new generator deterministic in same runtime",
+    "generator refuses overwrite and preserves exact bytes",
+    "synthetic RGB chart fixture.png",
+    "synthetic RGB chart reference.png",
+    "synthetic RGB chart artifact.png",
+    "three distinct assets",
+    "authored interference exactly 12 horizontal cycles",
+    "actual V4 backend imports",
+    "HTTP real /",
+    "HTTP real /index.html",
+    "HTTP real /style.css",
+    "HTTP real /studio.js",
+    "HTTP real /icone.svg",
+    "HTTP real /fixture.png",
+    "HTTP real /reference.png",
+    "HTTP real /artifact.png",
+    "unlisted route denied",
+    "wrong host rejected",
+    "actual status and ephemeral token present",
+    "missing token rejected before processing",
+    "actual basic edit endpoint accepted new chart",
+    "decoded output dimensions preserved and pixels changed",
+    "owned server closed"
+  ],
+  "passed": 24,
+  "generator": {
+    "schema": "foton.synthetic-fixtures/1",
+    "width": 320,
+    "height": 240,
+    "mode": "RGB",
+    "pillow": "13.0.0",
+    "files": {
+      "fixture.png": {
+        "sha256": "7b819b3ad8474272e8a5d7a5011c23bdbac7f6ef03ad3ff9a0ce2afd5f37a6b0",
+        "bytes": 6163
+      },
+      "reference.png": {
+        "sha256": "c3b6c80754fccbdb0868a0ebfbbe130b9e87e885f88633c1b8b62ed3121f9aa1",
+        "bytes": 7765
+      },
+      "artifact.png": {
+        "sha256": "390cdcb859cca5092508e50fcca75ce95b772eda34f177b8e61429502dc89998",
+        "bytes": 9470
+      }
+    },
+    "new_authored_fixture": true,
+    "old_fixture_reconstructed": false
+  },
+  "routes": {
+    "/": {
+      "status": 200,
+      "sha256": "8c39a9753b10d36592184226f984a38c492f78349ab64612402629e9a5513109",
+      "bytes": 1478,
+      "content_type": "text/html"
+    },
+    "/index.html": {
+      "status": 200,
+      "sha256": "8c39a9753b10d36592184226f984a38c492f78349ab64612402629e9a5513109",
+      "bytes": 1478,
+      "content_type": "text/html"
+    },
+    "/style.css": {
+      "status": 200,
+      "sha256": "835f2930c3d026ba14ba9119e4c2b05f466b40edb1b98e4a67a0d36bd7268ae1",
+      "bytes": 8646,
+      "content_type": "text/css"
+    },
+    "/studio.js": {
+      "status": 200,
+      "sha256": "41756d649b3cc25b66a005d3dbfa43d802b4f048b3f40a9cb8b61c23d008852f",
+      "bytes": 16709,
+      "content_type": "text/javascript"
+    },
+    "/icone.svg": {
+      "status": 200,
+      "sha256": "8a33b2ac99fb078476e3740100dc45c8b64c5cca0cd780ff74297ff4a68ad2ed",
+      "bytes": 604,
+      "content_type": "image/svg+xml"
+    },
+    "/fixture.png": {
+      "status": 200,
+      "sha256": "7b819b3ad8474272e8a5d7a5011c23bdbac7f6ef03ad3ff9a0ce2afd5f37a6b0",
+      "bytes": 6163,
+      "content_type": "image/png"
+    },
+    "/reference.png": {
+      "status": 200,
+      "sha256": "c3b6c80754fccbdb0868a0ebfbbe130b9e87e885f88633c1b8b62ed3121f9aa1",
+      "bytes": 7765,
+      "content_type": "image/png"
+    },
+    "/artifact.png": {
+      "status": 200,
+      "sha256": "390cdcb859cca5092508e50fcca75ce95b772eda34f177b8e61429502dc89998",
+      "bytes": 9470,
+      "content_type": "image/png"
+    }
+  },
+  "backend_availability": {
+    "numpy": {
+      "available": true,
+      "version": "2.3.5"
+    },
+    "cv2": {
+      "available": false,
+      "version": null
+    },
+    "skimage": {
+      "available": false,
+      "version": null,
+      "fallback_available": false
+    }
+  },
+  "smoke": {
+    "action": "edit exposure .25, distinct new fixture",
+    "output_sha256": "9424088987043f5ac474c0e5bbb3b59918ee7aa869e1fee97075770aaf493f84",
+    "output_bytes": 10442,
+    "width": 320,
+    "height": 240
+  },
+  "wall_seconds": 1.167026,
+  "cpu_affinity": 1,
+  "scope": "Fresh authored synthetic charts; actual V4 local route and one basic edit smoke; no browser/UI, P3, FFT, optics, native scikit-image or installer test; no photographs, no external calls."
+}

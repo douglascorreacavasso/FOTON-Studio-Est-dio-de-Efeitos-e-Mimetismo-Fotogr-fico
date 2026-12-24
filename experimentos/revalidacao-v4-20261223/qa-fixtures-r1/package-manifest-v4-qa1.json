@@ -1,0 +1,68 @@
+{
+  "schema": "foton.v4.qa-source-package/1",
+  "version_label": "V4-QA-fixtures-r1",
+  "release_semver": null,
+  "production_install": false,
+  "base_candidate_commit": "28d80ff9b7ee3fc7dbbdf8b499e08f99fcf74849",
+  "source_root": "../fonte",
+  "source_manifest": "../manifesto-fonte.json",
+  "source_files": 33,
+  "generator": {
+    "entry": "gerar_fixtures_qa.py --source <fresh-pinned-source>",
+    "sha256": "e0a4128d1436e3a68235c3066e97291bc1b5a7cf309b3d7dfbabb90d4cb5b94b",
+    "new_authored_visuals": true,
+    "original_assets_reconstructed": false,
+    "requires_pinned_source": true,
+    "refuses_overwrite": true,
+    "generated_assets": [
+      "app/studio_web/fixture.png",
+      "app/studio_web/reference.png",
+      "app/studio_web/artifact.png"
+    ]
+  },
+  "runtime": {
+    "entry": "python -B -m app.studio --no-browser",
+    "cwd": "fresh pinned source root",
+    "loopback_only": true,
+    "packaged_ui_data": [
+      "app/studio_web/index.html",
+      "app/studio_web/style.css",
+      "app/studio_web/studio.js",
+      "app/studio_web/icone.svg",
+      "app/studio_web/fixture.png",
+      "app/studio_web/reference.png",
+      "app/studio_web/artifact.png"
+    ],
+    "requirements_core_smoke": "requirements-v4-core-smoke.txt",
+    "requirements_native_proposal": "requirements-v4-native-proposal.txt"
+  },
+  "proof": {
+    "historical_v4_proof": "../evidencia-revalidacao-sanitizada.json",
+    "fresh_proof": "proof-fixtures-r1.json",
+    "fresh_proof_sha256": "0691b483be53d91181c9888f09afb1d5642a1ed0883821b32950461eb3808e5c",
+    "passed": 24,
+    "actual_loopback_routes": 8,
+    "actual_basic_edit": true,
+    "cloud_cpu_count": 1,
+    "optional_native_vision_available": false,
+    "browser_visual_test": false,
+    "installer_verified": false
+  },
+  "installer_proposal": {
+    "state": "not_built_not_dispatched",
+    "separate_app_id_proposal": "FotonStudio.Editor.V4.QA",
+    "separate_version_label": true,
+    "entry_wrapper_pending": "dedicated V4 launcher / local UI shell",
+    "bundled_data_required": "app/studio_web (all seven files after generating authored charts)",
+    "core_and_native_environment_alternatives": true,
+    "windows_candidate_workflow_required": true,
+    "install_update_rollback_tests_required": true,
+    "production_auto_update": false,
+    "license_and_dependencies_review_required": true
+  },
+  "privacy": {
+    "generated_media_not_published": true,
+    "private_content": false,
+    "external_network": false
+  }
+}
