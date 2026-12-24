@@ -1,0 +1,106 @@
+{
+  "schema": "foton.v4.qa3143.overlay/1",
+  "version": "4.0.0-qa.314.3",
+  "application_id": "4387B9A1-6D2B-4D7F-AFF0-31491FB80BA1",
+  "base_source_commit": "064e5c0a713e95a29875364ef281c51104ce3e21",
+  "base_manifest_sha256": "ad0048e8679bf5e81ef037df2c8d66c0e5ece6faef980bc331f4bec9c17620bf",
+  "generator_sha256": "e0a4128d1436e3a68235c3066e97291bc1b5a7cf309b3d7dfbabb90d4cb5b94b",
+  "prior_package_commit": "f5548cfd376f9e85e34b2ea7d884b22bcfef022a",
+  "prior_receipt_sha256": "2e4e9e2fe0f39a84047a87f4c87ba530e114b5045820da2a394b4140fe24e227",
+  "overlay_commit": "0a6797bcc04f215d204e7d22cc93b811acd14583",
+  "replace": {
+    "app/studio_web/index.html": {
+      "replacement": "index.html",
+      "old": {
+        "sha256": "8c39a9753b10d36592184226f984a38c492f78349ab64612402629e9a5513109",
+        "bytes": 1478
+      },
+      "new": {
+        "sha256": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+        "bytes": 1695
+      }
+    },
+    "app/studio_web/studio.js": {
+      "replacement": "studio.js",
+      "old": {
+        "sha256": "41756d649b3cc25b66a005d3dbfa43d802b4f048b3f40a9cb8b61c23d008852f",
+        "bytes": 16709
+      },
+      "new": {
+        "sha256": "e11aa9b2f1a48988d3a498591a7c01b72fd6fa3ac83cf8049c1822da9d64b8b1",
+        "bytes": 18561
+      }
+    },
+    "app/studio_web/style.css": {
+      "replacement": "style.css",
+      "old": {
+        "sha256": "835f2930c3d026ba14ba9119e4c2b05f466b40edb1b98e4a67a0d36bd7268ae1",
+        "bytes": 8646
+      },
+      "new": {
+        "sha256": "d3c62a3e170992bb228ae0aea0ae29e1e6990f2a166433161140a8cd6376a755",
+        "bytes": 9148
+      }
+    }
+  },
+  "reuse_assets": {
+    "app/studio_web/fixture.png": {
+      "sha256": "4ce5bd5f5810c94a5f2e831ffe29212aba81e251092ae64963b366a3da9a7757",
+      "bytes": 6113
+    },
+    "app/studio_web/reference.png": {
+      "sha256": "adaf8ff5d3f0680b8f314478c37d09808c5bd05807e3bf0167c0baa90c383d20",
+      "bytes": 7575
+    },
+    "app/studio_web/artifact.png": {
+      "sha256": "62cfaff16974e9889d187fc6fea3055b7a02ed4e95442864e9768174c1096511",
+      "bytes": 9427
+    },
+    "identidade_visual/logo.png": {
+      "sha256": "05e91b3d5cb611c9e414a146e319d6d9fa211260bed0ab4d068cae2c8b6c2f0a",
+      "bytes": 17454
+    },
+    "identidade_visual/app.ico": {
+      "sha256": "e9608de9b4e6947aaf0974625a3b51057d401d029ac4233a38061d3b5aa5c6e0",
+      "bytes": 38997
+    }
+  },
+  "final_assets": {
+    "app/studio_web/index.html": {
+      "sha256": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+      "bytes": 1695
+    },
+    "app/studio_web/style.css": {
+      "sha256": "d3c62a3e170992bb228ae0aea0ae29e1e6990f2a166433161140a8cd6376a755",
+      "bytes": 9148
+    },
+    "app/studio_web/studio.js": {
+      "sha256": "e11aa9b2f1a48988d3a498591a7c01b72fd6fa3ac83cf8049c1822da9d64b8b1",
+      "bytes": 18561
+    },
+    "app/studio_web/icone.svg": {
+      "sha256": "8a33b2ac99fb078476e3740100dc45c8b64c5cca0cd780ff74297ff4a68ad2ed",
+      "bytes": 604
+    },
+    "app/studio_web/fixture.png": {
+      "sha256": "4ce5bd5f5810c94a5f2e831ffe29212aba81e251092ae64963b366a3da9a7757",
+      "bytes": 6113
+    },
+    "app/studio_web/reference.png": {
+      "sha256": "adaf8ff5d3f0680b8f314478c37d09808c5bd05807e3bf0167c0baa90c383d20",
+      "bytes": 7575
+    },
+    "app/studio_web/artifact.png": {
+      "sha256": "62cfaff16974e9889d187fc6fea3055b7a02ed4e95442864e9768174c1096511",
+      "bytes": 9427
+    },
+    "identidade_visual/logo.png": {
+      "sha256": "05e91b3d5cb611c9e414a146e319d6d9fa211260bed0ab4d068cae2c8b6c2f0a",
+      "bytes": 17454
+    },
+    "identidade_visual/app.ico": {
+      "sha256": "e9608de9b4e6947aaf0974625a3b51057d401d029ac4233a38061d3b5aa5c6e0",
+      "bytes": 38997
+    }
+  }
+}
