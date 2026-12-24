@@ -1,0 +1,3 @@
+# QA314.5 — Windows build/self-check real; GUI pendente nesta etapa
+
+Windows AMD64 CPython3.14.3 exato, 33/3/5 source/overlay/reused assets pinados. Apenas CSS do header mobile difere QA314.4, cinco ativos anteriores reutilizados byte a byte, sem render/gerador. EXE real x64 onedir self-check4.0.0-qa.314.5 9/9 assets PIL/NumPy/cv2. Compilação exit0 CPU1 61,049s RAM mínima17,530GiB, setup PE x86 contêiner separado, nenhum setup executado. Os quatro pares EXE/setup anteriores QA314.1–4 permaneceram hashes e tamanhos idênticos. Recibo sanitized sem paths pessoais, inventário ambiente, mídia/binary. Ainda não homologado GUI nesta prova; verificar gate prereg 6 mobile/2 controle desktop e preservar versão anterior. Sem instalação/produção.
