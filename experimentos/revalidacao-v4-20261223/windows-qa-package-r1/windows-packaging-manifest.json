@@ -1,0 +1,48 @@
+{
+  "schema": "foton.v4.qa-windows-packaging-plan/1",
+  "state": "source_recipe_only_not_compiled",
+  "candidate_source": "064e5c0a713e95a29875364ef281c51104ce3e21",
+  "source_manifest_sha256": "ad0048e8679bf5e81ef037df2c8d66c0e5ece6faef980bc331f4bec9c17620bf",
+  "source_files": 33,
+  "fixture_generator_sha256": "e0a4128d1436e3a68235c3066e97291bc1b5a7cf309b3d7dfbabb90d4cb5b94b",
+  "version": "4.0.0-qa.1",
+  "application_id": "61D3E536-7EB1-45DF-B33A-A9989916F020",
+  "separate_dir": "%LOCALAPPDATA%/Programs/FotonStudioV4QA",
+  "executable": "FotonStudioV4QA.exe",
+  "setup_expected": "FotonStudioV4QA-4.0.0-qa.1-Setup.exe",
+  "profile": "cv2-fallback-qa",
+  "platform": "Windows x64, CPython 3.12 profile choice",
+  "exact_direct_version_proposal": {
+    "Pillow": "12.0.0",
+    "numpy": "2.2.6",
+    "opencv-python-headless": "4.12.0.88",
+    "pyinstaller": "6.16.0"
+  },
+  "transitive_dependencies_verified": false,
+  "optional_excluded": [
+    "skimage",
+    "pyvips",
+    "PySide6"
+  ],
+  "assets": [
+    "app/studio_web/index.html",
+    "app/studio_web/style.css",
+    "app/studio_web/studio.js",
+    "app/studio_web/icone.svg",
+    "app/studio_web/fixture.png",
+    "app/studio_web/reference.png",
+    "app/studio_web/artifact.png",
+    "identidade_visual/logo.png",
+    "identidade_visual/app.ico"
+  ],
+  "native_entry": "launcher.py → app.studio.Handler (loopback ephemeral port)",
+  "compiler": "ISCC executable and expected SHA256 supplied as trusted local build configuration; not fetched",
+  "static_proof_sha256": "b8dbc411fc5d4c138b90c70c1d8baaf0ba7a25060d8e4e4fe40c1477f749413c",
+  "static_checks": 18,
+  "build_performed": false,
+  "installer_executed": false,
+  "windows_selfcheck": false,
+  "gui_homologated": false,
+  "production_auto_update": false,
+  "production_update_pending": true
+}

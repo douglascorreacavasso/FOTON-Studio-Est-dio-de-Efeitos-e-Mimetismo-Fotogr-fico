@@ -1,0 +1,83 @@
+{
+  "schema": "foton.v4.qa-package-static/1",
+  "checks": {
+    "exact_33_candidate_source_files": true,
+    "source_manifest_hash_pinned": true,
+    "fixture_generator_hash_pinned": true,
+    "three_previously_generated_asset_bytes_match": true,
+    "four_static_web_assets_exact_source": true,
+    "missing_bundle_assets_or_brand_refused": true,
+    "wrong_manifest_rejected": true,
+    "wrong_generator_rejected": true,
+    "missing_source_rejected": true,
+    "current_platform_build_blocked": true,
+    "exact_dependency_mismatch_detected": true,
+    "non_pe_refused": true,
+    "actual_build_command_refuses_without_output": true,
+    "installer_config_separate_appid_dir": true,
+    "installer_per_user_desktop_optional": true,
+    "no_updater_run_or_external_download": true,
+    "template_substitutions_complete": true,
+    "no_production_package": true
+  },
+  "elapsed_seconds": 0.12126010299999734,
+  "preflight": {
+    "schema": "foton.v4.qa-packaging-preflight/1",
+    "source_commit": "064e5c0a713e95a29875364ef281c51104ce3e21",
+    "source_verified": 33,
+    "platform": "linux",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "windows_x64_python312": false,
+    "dependencies": {
+      "Pillow": {
+        "expected": "12.0.0",
+        "actual": "13.0.0",
+        "exact": false
+      },
+      "numpy": {
+        "expected": "2.2.6",
+        "actual": "2.3.5",
+        "exact": false
+      },
+      "opencv-python-headless": {
+        "expected": "4.12.0.88",
+        "actual": null,
+        "exact": false
+      },
+      "pyinstaller": {
+        "expected": "6.16.0",
+        "actual": null,
+        "exact": false
+      }
+    },
+    "build_performed": false
+  },
+  "previous_asset_hashes": {
+    "fixture.png": {
+      "sha256": "7b819b3ad8474272e8a5d7a5011c23bdbac7f6ef03ad3ff9a0ce2afd5f37a6b0",
+      "matches_prior_receipt": true
+    },
+    "reference.png": {
+      "sha256": "c3b6c80754fccbdb0868a0ebfbbe130b9e87e885f88633c1b8b62ed3121f9aa1",
+      "matches_prior_receipt": true
+    },
+    "artifact.png": {
+      "sha256": "390cdcb859cca5092508e50fcca75ce95b772eda34f177b8e61429502dc89998",
+      "matches_prior_receipt": true
+    }
+  },
+  "build_blocked_reason": "Build requer Windows x64 e CPython 3.12 por escolha de perfil reproduz\u00edvel.",
+  "sources": {
+    "packaging_contract.py": "a4138690ea660ffea12db665d2388db8b4e39120e197e54b92dc48cd00cd19be",
+    "launcher.py": "76655346b3501c2babce5d48b2811b0472013236483d55e661d61f61a30f7805",
+    "build_windows_qa.py": "4e1adfa6ba52f7a2d2a4037fbceae65f78fde6e018b53c5bdfa6708d6b63e394",
+    "setup.iss.template": "5ab35a4b41c1c68fb3631579dece0aa88a346b8447da88fb40be7bc2f46f527a",
+    "requirements-windows-qa1.txt": "0f9a2f7730a882eadd275b0285be1611da6dd39e0b292a6003a531973b70f6b7"
+  },
+  "build_performed": false,
+  "executables_created": 0,
+  "image_processing_executed": false,
+  "installer_executed": false,
+  "notes": "Static/preflight only. Existing prior authorial assets verified by byte hashes; no generation. Native Windows EXE+ISCC build and selfcheck/install/rollback still pending."
+}
