@@ -1,0 +1,27 @@
+#define AppName "FOTON Studio V4 QA314 (experimental)"
+#define AppVersion "4.0.0-qa.314.1"
+[Setup]
+AppId={{4387B9A1-6D2B-4D7F-AFF0-31491FB80BA1}
+AppName={#AppName}
+AppVersion={#AppVersion}
+VersionInfoVersion=4.0.314.1
+DefaultDirName={localappdata}\Programs\FotonStudioV4QA314
+DefaultGroupName=FOTON Studio V4 QA314
+UninstallDisplayIcon={app}\FotonStudioV4QA314.exe
+PrivilegesRequired=lowest
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+OutputDir="@OUTPUT@"
+OutputBaseFilename=FotonStudioV4QA314-4.0.0-qa.314.1-Setup
+SetupIconFile="@ICON@"
+Compression=lzma2
+SolidCompression=yes
+[Languages]
+Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+[Files]
+Source: "@PAYLOAD@\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+[Tasks]
+Name: "desktopicon"; Description: "Criar atalho na área de trabalho"; Flags: unchecked
+[Icons]
+Name: "{autoprograms}\FOTON Studio V4 QA314"; Filename: "{app}\FotonStudioV4QA314.exe"; WorkingDir: "{app}"
+Name: "{autodesktop}\FOTON Studio V4 QA314"; Filename: "{app}\FotonStudioV4QA314.exe"; WorkingDir: "{app}"; Tasks: desktopicon
