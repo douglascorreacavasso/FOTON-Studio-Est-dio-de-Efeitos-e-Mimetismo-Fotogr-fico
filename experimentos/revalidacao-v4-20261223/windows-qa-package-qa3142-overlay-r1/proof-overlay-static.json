@@ -1,0 +1,84 @@
+{
+  "schema": "foton.qa3142.overlay-static-proof/1",
+  "status": "source_only_waiting_actual_prior_assets_windows_build",
+  "checks": {
+    "base_manifest_and_generator_33_source_exact": true,
+    "three_overlay_source_actual_bytes": true,
+    "historical_receipt_hash": true,
+    "exactly_three_asset_changes": true,
+    "five_prior_generated_assets_pinned": true,
+    "icon_svg_unchanged": true,
+    "same_QA_app_id": true,
+    "new_version": true,
+    "same_effective_runtime_deps": true,
+    "same_dist_versions": true,
+    "inspect_without_assets_is_not_ready": true,
+    "reject_overlay_wrong_bytes": true,
+    "reject_manifest_wrong_bytes": true,
+    "reject_missing_prior_assets": true,
+    "reject_prior_cloud_fixture_profile": true,
+    "stage_fails_before_creation_on_missing_assets": true,
+    "stage_fails_before_creation_on_wrong_overlay": true,
+    "bundle_refuses_incomplete_assets": true,
+    "setup_only_version_fields_change": true,
+    "setup_executable_and_install_dir_preserved": true,
+    "launcher_identical": true,
+    "inno_tokens_expand_and_no_old_setup_name": true,
+    "no_asset_generator_execution": true,
+    "real_build_preserves_new_absolute_output_guard": true,
+    "expected_asset_hashes_bound_in_runtime_manifest": true,
+    "real_build_cli_refuses_linux_no_output": true,
+    "no_stage_or_build_performed": true
+  },
+  "passed": 27,
+  "total": 27,
+  "source_verified": 33,
+  "overlay_verified": 3,
+  "prior_assets_metadata_verified": 5,
+  "prior_assets_bytes_verified": 0,
+  "overlay_manifest_sha256": "5f42abf12d6da450eeedf8f7745dd26ebdaa3e6a57c564c07c4e6d1903c2f9bb",
+  "base_source_commit": "064e5c0a713e95a29875364ef281c51104ce3e21",
+  "overlay_commit": "3a0c25f6e904ff892253739b9d32c2ffd2b7c7d8",
+  "prior_package_commit": "934f2ad90e83ea0efe5f3b7327d97e8ad01c513d",
+  "version": "4.0.0-qa.314.2",
+  "app_id": "4387B9A1-6D2B-4D7F-AFF0-31491FB80BA1",
+  "planned_final_assets": {
+    "app/studio_web/index.html": {
+      "sha256": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+      "bytes": 1695
+    },
+    "app/studio_web/style.css": {
+      "sha256": "a2cecce0288cb0ff075e2b1e2d66d98e5d78eaf7bab741ec0a5644f7d660be9f",
+      "bytes": 9069
+    },
+    "app/studio_web/studio.js": {
+      "sha256": "e11aa9b2f1a48988d3a498591a7c01b72fd6fa3ac83cf8049c1822da9d64b8b1",
+      "bytes": 18561
+    },
+    "app/studio_web/icone.svg": {
+      "sha256": "8a33b2ac99fb078476e3740100dc45c8b64c5cca0cd780ff74297ff4a68ad2ed",
+      "bytes": 604
+    },
+    "app/studio_web/fixture.png": {
+      "sha256": "4ce5bd5f5810c94a5f2e831ffe29212aba81e251092ae64963b366a3da9a7757",
+      "bytes": 6113
+    },
+    "app/studio_web/reference.png": {
+      "sha256": "adaf8ff5d3f0680b8f314478c37d09808c5bd05807e3bf0167c0baa90c383d20",
+      "bytes": 7575
+    },
+    "app/studio_web/artifact.png": {
+      "sha256": "62cfaff16974e9889d187fc6fea3055b7a02ed4e95442864e9768174c1096511",
+      "bytes": 9427
+    },
+    "identidade_visual/logo.png": {
+      "sha256": "05e91b3d5cb611c9e414a146e319d6d9fa211260bed0ab4d068cae2c8b6c2f0a",
+      "bytes": 17454
+    },
+    "identidade_visual/app.ico": {
+      "sha256": "e9608de9b4e6947aaf0974625a3b51057d401d029ac4233a38061d3b5aa5c6e0",
+      "bytes": 38997
+    }
+  },
+  "scope": "Actual source and overlay byte checks; historical receipt not independently authenticated, SHA pin only; prior five byte assets absent on cloud, full stage not executed. No render, Windows build, install, browser or GUI."
+}
