@@ -1,0 +1,82 @@
+{
+  "schema": "foton.qa3142.visual-divider-gate/1",
+  "build_exe_sha256": "27d35bebea1dc120e859c53c041fbe5571c27585bda01c5503b133d83e19f33f",
+  "checks": {
+    "native_preset_processed": true,
+    "drawn_handle_hit_target": true,
+    "desktop_clone_named_ranges": true,
+    "mouse_no_jump": true,
+    "drawn_target_drag_67_percent": true,
+    "aria_value_matches_split": true,
+    "keyboard_home_shift_end": true,
+    "edge_handle_still_inside_compare": true,
+    "touch_cancel_releases_interaction": true,
+    "mobile_actual_emulated_touch_drag": true,
+    "mobile_vertical_scroll_and_no_horizontal_overflow": true,
+    "clean_named_controls": true,
+    "canvas_not_blocked_outside_handle": true,
+    "native_inpaint_mask_created": true,
+    "native_inpaint_output_changed": true,
+    "editor_named_controls": true,
+    "optic_named_controls": true,
+    "image_files_unchanged": true,
+    "no_page_error": true,
+    "no_external_request_continued": true,
+    "app_graceful_exit": true,
+    "owned_pid_exited": true,
+    "owned_edge_profile_closed": true,
+    "owned_port_closed": true
+  },
+  "captures": {
+    "01-desktop-before-drag": "9eaf71d82903ad692f680df22f39cba9a38cfadd12a97f6675eaf913a29e821a",
+    "02-desktop-after-drag": "5609d0a78815cfb15cad2e4cd2968a8df393a0fecd63585e8db14f0cabd236e5",
+    "03-mobile-touch": "5f23b46dec5a4324f13f431c56346e65ef7ae106fa4fcc3af33cc9caca082be1",
+    "04-inpaint-mask": "a9f17a3e8eb7ead594707944290e64cc98dbed5a78ee0bbeee277c9eb78a70a4",
+    "05-inpaint-result": "bf2867a5a2756f1bcc1cc233f98d3f59618bae02088eafebc860ee6068b67eb6"
+  },
+  "measurements": {
+    "desktop": {
+      "start": 50.0,
+      "after_down": 50.0,
+      "after_drag": 67.0000019703302,
+      "expected": 67.0,
+      "compare_width": 867.359375,
+      "layout": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 900,
+        "scrollY": 0
+      }
+    },
+    "mobile": {
+      "start": 50.0,
+      "after_cancel": 61.00000131789811,
+      "after_move_without_down": 61.00000131789811,
+      "after_new_touch": 70.99999802315283,
+      "layout": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 1285,
+        "scrollY": 0
+      },
+      "scroll_after_wheel": 441
+    }
+  },
+  "image_source": "fresh authorial synthetic geometry charts only",
+  "browser": "own isolated Edge headless Chromium sandbox enabled; touch emulation CDP, not physical device",
+  "resource": {
+    "initial_available_gib": 17.877777099609375,
+    "minimum_available_gib": 17.37356185913086,
+    "cpu_cores": 1,
+    "elapsed_seconds": 16.572816300031263
+  },
+  "page_errors_count": 0,
+  "external_blocked_count": 1,
+  "setup_executed": false,
+  "visual_review": "pending independent review",
+  "passed": 24,
+  "total": 24,
+  "decision": "focused_checks_pass"
+}
