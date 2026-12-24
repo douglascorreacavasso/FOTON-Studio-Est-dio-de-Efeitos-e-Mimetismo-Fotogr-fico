@@ -1,0 +1,190 @@
+{
+  "build": {
+    "schema": "foton.v4.qa-windows-build/1",
+    "version": "4.0.0-qa.314.1",
+    "source_commit": "064e5c0a713e95a29875364ef281c51104ce3e21",
+    "app_id": "4387B9A1-6D2B-4D7F-AFF0-31491FB80BA1",
+    "profile": "cv2-fallback-qa314-local",
+    "platform": {
+      "schema": "foton.v4.qa-packaging-preflight/1",
+      "source_commit": "064e5c0a713e95a29875364ef281c51104ce3e21",
+      "source_verified": 33,
+      "platform": "win32",
+      "architecture": "AMD64",
+      "python": "3.14.3",
+      "windows_x64_python314": true,
+      "dependencies": {
+        "Pillow": {
+          "expected": "12.3.0",
+          "actual": "12.3.0",
+          "exact": true
+        },
+        "numpy": {
+          "expected": "2.5.5",
+          "actual": "2.5.5",
+          "exact": true
+        },
+        "opencv-python-headless": {
+          "expected": "4.14.0.94",
+          "actual": "4.14.0.94",
+          "exact": true
+        },
+        "pyinstaller": {
+          "expected": "6.22.3",
+          "actual": "6.22.3",
+          "exact": true
+        },
+        "pyinstaller-hooks-contrib": {
+          "expected": "2026.11",
+          "actual": "2026.11",
+          "exact": true
+        },
+        "altgraph": {
+          "expected": "0.17.5",
+          "actual": "0.17.5",
+          "exact": true
+        },
+        "pefile": {
+          "expected": "2024.8.26",
+          "actual": "2024.8.26",
+          "exact": true
+        },
+        "pywin32-ctypes": {
+          "expected": "0.2.3",
+          "actual": "0.2.3",
+          "exact": true
+        },
+        "packaging": {
+          "expected": "26.3",
+          "actual": "26.3",
+          "exact": true
+        },
+        "setuptools": {
+          "expected": "84.2.1",
+          "actual": "84.2.1",
+          "exact": true
+        }
+      },
+      "build_performed": false
+    },
+    "selfcheck": {
+      "schema": "foton.v4.qa-selfcheck/1",
+      "ok": true,
+      "version": "4.0.0-qa.314.1",
+      "profile": "cv2-fallback-qa314-local",
+      "assets": 9,
+      "dependencies": {
+        "PIL": "12.3.0",
+        "numpy": "2.5.5",
+        "cv2": "4.14.0"
+      },
+      "skimage_optional_available": false,
+      "loopback_only": true,
+      "image_tests_run": false
+    },
+    "bundle": {
+      "schema": "foton.v4.qa-bundle/1",
+      "version": "4.0.0-qa.314.1",
+      "profile": "cv2-fallback-qa314-local",
+      "application_id": "4387B9A1-6D2B-4D7F-AFF0-31491FB80BA1",
+      "source_commit": "064e5c0a713e95a29875364ef281c51104ce3e21",
+      "source_manifest_sha256": "ad0048e8679bf5e81ef037df2c8d66c0e5ece6faef980bc331f4bec9c17620bf",
+      "fixture_generator_sha256": "e0a4128d1436e3a68235c3066e97291bc1b5a7cf309b3d7dfbabb90d4cb5b94b",
+      "dependencies": {
+        "PIL": "12.3.0",
+        "numpy": "2.5.5",
+        "cv2": "4.14.0"
+      },
+      "assets": {
+        "app/studio_web/index.html": {
+          "sha256": "8c39a9753b10d36592184226f984a38c492f78349ab64612402629e9a5513109",
+          "bytes": 1478
+        },
+        "app/studio_web/style.css": {
+          "sha256": "835f2930c3d026ba14ba9119e4c2b05f466b40edb1b98e4a67a0d36bd7268ae1",
+          "bytes": 8646
+        },
+        "app/studio_web/studio.js": {
+          "sha256": "41756d649b3cc25b66a005d3dbfa43d802b4f048b3f40a9cb8b61c23d008852f",
+          "bytes": 16709
+        },
+        "app/studio_web/icone.svg": {
+          "sha256": "8a33b2ac99fb078476e3740100dc45c8b64c5cca0cd780ff74297ff4a68ad2ed",
+          "bytes": 604
+        },
+        "app/studio_web/fixture.png": {
+          "sha256": "4ce5bd5f5810c94a5f2e831ffe29212aba81e251092ae64963b366a3da9a7757",
+          "bytes": 6113
+        },
+        "app/studio_web/reference.png": {
+          "sha256": "adaf8ff5d3f0680b8f314478c37d09808c5bd05807e3bf0167c0baa90c383d20",
+          "bytes": 7575
+        },
+        "app/studio_web/artifact.png": {
+          "sha256": "62cfaff16974e9889d187fc6fea3055b7a02ed4e95442864e9768174c1096511",
+          "bytes": 9427
+        },
+        "identidade_visual/logo.png": {
+          "sha256": "05e91b3d5cb611c9e414a146e319d6d9fa211260bed0ab4d068cae2c8b6c2f0a",
+          "bytes": 17454
+        },
+        "identidade_visual/app.ico": {
+          "sha256": "e9608de9b4e6947aaf0974625a3b51057d401d029ac4233a38061d3b5aa5c6e0",
+          "bytes": 38997
+        }
+      },
+      "production": false
+    },
+    "app_exe": {
+      "sha256": "97cad01b096fa19a2c10cf9ae882e54cd5052e465c64cc79b0aae6c27196295c",
+      "bytes": 5906169,
+      "machine": "x64"
+    },
+    "setup": {
+      "sha256": "5d751f0e6cdf4a6fcccd09beccaafd534d44a7a8491bc1bafb52fdb2edbba107",
+      "bytes": 48899931,
+      "machine": "x86"
+    },
+    "iscc_sha256": "0a8757031b33777e4c9cbffee40f11a5062b36d25cbe144c1db73b6102b80ad7",
+    "installer_executed": false,
+    "production": false
+  },
+  "resource": {
+    "schema": "foton.qa314.resource-monitor/1",
+    "start_available_gib": 12.221778869628906,
+    "min_available_gib": 11.887752532958984,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "elapsed_seconds": 52.178537100029644,
+    "exit_code": 0,
+    "stop_reason": null,
+    "installer_executed": false
+  },
+  "runtime": {
+    "version": "4.0.0-qa.314.1",
+    "launcher_sha256": "97cad01b096fa19a2c10cf9ae882e54cd5052e465c64cc79b0aae6c27196295c",
+    "schema": "foton.qa314.packaged-runtime-smoke/1",
+    "checks": {
+      "owned_loopback_only": true,
+      "status_http_200": true,
+      "cv2_native": true,
+      "numpy_native": true,
+      "skimage_excluded": true,
+      "static_index.html": true,
+      "static_studio.js": true,
+      "static_style.css": true,
+      "clean_shutdown_exit0": true,
+      "owned_pid_exited": true,
+      "port_closed": true
+    },
+    "passed": 11,
+    "total": 11,
+    "exit_code": 0,
+    "no_browser": true,
+    "image_tests_run": false,
+    "installer_executed": false,
+    "production": false
+  }
+}
