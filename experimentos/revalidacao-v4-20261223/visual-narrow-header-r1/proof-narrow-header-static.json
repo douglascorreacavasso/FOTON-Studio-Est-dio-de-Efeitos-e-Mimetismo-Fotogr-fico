@@ -1,0 +1,129 @@
+{
+  "schema": "foton.qa3144.narrow-header-static/1",
+  "decision": "source_candidate_only_browser_pending",
+  "checks": {
+    "exact_one_scoped_css_append": true,
+    "breakpoint_380_only": true,
+    "no_clip_or_hidden_rule_in_patch": true,
+    "header_flow_wrap_and_auto_height": true,
+    "header_controls_minwidth_bounded_wrap": true,
+    "no_change_desktop_390_plus_css": true,
+    "html_same": true,
+    "js_divider_processing_accessibility_same": true,
+    "status_flow_unchanged": true,
+    "toolbar_reserve_76": true,
+    "all_five_header_buttons_retained": true,
+    "actual_causal_proof_pin": true,
+    "actual_cause_320": true,
+    "actual_prior_toolbar_overlap_320": true,
+    "actual_cause_360": true,
+    "actual_prior_toolbar_overlap_360": true,
+    "prior_390_invariant": true,
+    "analytic_nonoverlap_320": true,
+    "analytic_all_header_items_fit_320_measured_min": true,
+    "analytic_all_header_items_fit_320_larger_measured": true,
+    "analytic_nonoverlap_360": true,
+    "analytic_all_header_items_fit_360_measured_min": true,
+    "analytic_all_header_items_fit_360_larger_measured": true,
+    "analytic_nonoverlap_380": true,
+    "analytic_all_header_items_fit_380_measured_min": true,
+    "analytic_all_header_items_fit_380_larger_measured": true
+  },
+  "passed": 26,
+  "total": 26,
+  "geometry_models": [
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "profile": "measured_min",
+      "header_row_widths_model": [
+        287.84375,
+        42.953125
+      ],
+      "usable_width": 304,
+      "view_height": 345.59999999999997,
+      "toolbar_height_measured_two_rows": 62,
+      "image_to_toolbar_gap_analytic": 10.544
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "profile": "larger_measured",
+      "header_row_widths_model": [
+        299.046875,
+        42.953125
+      ],
+      "usable_width": 304,
+      "view_height": 345.59999999999997,
+      "toolbar_height_measured_two_rows": 62,
+      "image_to_toolbar_gap_analytic": 10.544
+    },
+    {
+      "viewport": [
+        360,
+        780
+      ],
+      "profile": "measured_min",
+      "header_row_widths_model": [
+        334.796875
+      ],
+      "usable_width": 344,
+      "view_height": 374.4,
+      "toolbar_height_measured_two_rows": 62,
+      "image_to_toolbar_gap_analytic": 10.256
+    },
+    {
+      "viewport": [
+        360,
+        780
+      ],
+      "profile": "larger_measured",
+      "header_row_widths_model": [
+        299.046875,
+        42.953125
+      ],
+      "usable_width": 344,
+      "view_height": 374.4,
+      "toolbar_height_measured_two_rows": 62,
+      "image_to_toolbar_gap_analytic": 10.256
+    },
+    {
+      "viewport": [
+        380,
+        844
+      ],
+      "profile": "measured_min",
+      "header_row_widths_model": [
+        334.796875
+      ],
+      "usable_width": 364,
+      "view_height": 405.12,
+      "toolbar_height_measured_two_rows": 62,
+      "image_to_toolbar_gap_analytic": 9.9488
+    },
+    {
+      "viewport": [
+        380,
+        844
+      ],
+      "profile": "larger_measured",
+      "header_row_widths_model": [
+        346.0
+      ],
+      "usable_width": 364,
+      "view_height": 405.12,
+      "toolbar_height_measured_two_rows": 62,
+      "image_to_toolbar_gap_analytic": 9.9488
+    }
+  ],
+  "prior_causal_proof_sha256": "877246a2766e1877fac668756cf91373897d2a38c6ddc49737378929e68a1207",
+  "prior_css_sha256": "d3c62a3e170992bb228ae0aea0ae29e1e6990f2a166433161140a8cd6376a755",
+  "new_css_sha256": "24a452295235ba74bc94586d526c8dbf4355dbd6303a31503686b4afd84c845b",
+  "unchanged_js_sha256": "e11aa9b2f1a48988d3a498591a7c01b72fd6fa3ac83cf8049c1822da9d64b8b1",
+  "unchanged_html_sha256": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+  "scope": "Exact CSS source and historic actual DOM measurements plus analytic header packing/toolbar intervals only. Not real hit-test, browser or installer."
+}
