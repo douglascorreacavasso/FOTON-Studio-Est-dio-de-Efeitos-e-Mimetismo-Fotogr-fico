@@ -1,0 +1,15 @@
+--- base/app/studio.py
++++ candidate/app/studio.py
+@@ -67,8 +67,10 @@
+         ref=unpack(d['ref']);out=visao.realce_local(im,max(.1,min(8,float(p.get('clahe',2)))));out=visao.reduzir_ruido(out,max(1,int(strength(p,'noise')*100)));out=fotografia.aplicar_lut(out,fotografia.receita(fotografia.quantis(im,ref),int(strength(p,'lut')*100)));_,edges=visao.analisar(out);ret['edges']=pack(edges);ret['hist']=fotografia.histograma(out)
+         if d.get('aligned') and ref.size==out.size:ret['metrics']=visao.comparar(ref,out)
+     elif action=='p3':
+-        profile=base64.b64decode(d['profile'],validate=True)
+-        if len(profile)>4_000_000 or 'p3' not in ImageCms.getProfileName(ImageCms.ImageCmsProfile(io.BytesIO(profile))).lower():raise ValueError('Perfil Display P3 válido requerido')
++        encoded=d['profile']
++        if not isinstance(encoded,str) or len(encoded)>5_333_336:raise ValueError('Perfil Display P3 acima do limite de 4 MB.')
++        profile=base64.b64decode(encoded,validate=True)
++        cor_icc.validar_p3(profile)
+         out=cor_icc.converter(im,profile);return {'image':pack(out,profile)}
+     else:raise ValueError('Operação não disponível')
+     ret['image']=pack(out);return ret
