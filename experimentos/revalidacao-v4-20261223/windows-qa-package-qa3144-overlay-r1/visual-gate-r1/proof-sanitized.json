@@ -1,0 +1,1426 @@
+{
+  "schema": "foton.qa3144.narrow-header-gui/1",
+  "exe_sha256": "33efc43062be0f3ca72353b3d058e78982991ae49bbf5b7431736fba15f73e7c",
+  "checks": {
+    "320_all_five_header_full_hit": true,
+    "320_header_contains_buttons": true,
+    "320_header_names": true,
+    "320_header_wrap_expected": true,
+    "320_no_horizontal_overflow": true,
+    "320_toolbar_clear_full_hit": true,
+    "320_toolbar_names": true,
+    "320_status_in_flow_wrapped": true,
+    "320_vertical_scroll_toolbar_clear": true,
+    "360_all_five_header_full_hit": true,
+    "360_header_contains_buttons": true,
+    "360_header_names": true,
+    "360_header_wrap_expected": true,
+    "360_no_horizontal_overflow": true,
+    "360_toolbar_clear_full_hit": true,
+    "360_toolbar_names": true,
+    "360_status_in_flow_wrapped": true,
+    "360_vertical_scroll_toolbar_clear": true,
+    "380_all_five_header_full_hit": true,
+    "380_header_contains_buttons": true,
+    "380_header_names": true,
+    "380_header_wrap_expected": true,
+    "380_no_horizontal_overflow": true,
+    "380_toolbar_clear_full_hit": true,
+    "380_toolbar_names": true,
+    "380_status_in_flow_wrapped": true,
+    "380_vertical_scroll_toolbar_clear": true,
+    "390_all_five_header_full_hit": false,
+    "390_header_contains_buttons": false,
+    "390_header_names": true,
+    "390_header_wrap_expected": true,
+    "390_no_horizontal_overflow": true,
+    "390_toolbar_clear_full_hit": true,
+    "390_toolbar_names": true,
+    "390_status_in_flow_wrapped": true,
+    "390_vertical_scroll_toolbar_clear": true,
+    "390_geometry_unchanged": true,
+    "input_unchanged": true,
+    "no_page_errors": true,
+    "owned_app_graceful_exit": true,
+    "owned_edge_closed": true,
+    "owned_port_closed": true
+  },
+  "captures": {
+    "mobile-320-top": "06cfa1ab3aef3739ccfcba8fc7ba3a0cefe05143df17dbc49c00a426a4ef7bc4",
+    "mobile-320-after-scroll": "181e94f19b05c9b9157bf693232ad74faa08b81f48a4e0b90ff17ab7645813a9",
+    "mobile-360-top": "b88961ad5f21bf54db74243dfbe1cac339e8486481419b794254fa7c30b912ff",
+    "mobile-380-top": "0eec28060e2a4a480a4bdc8a53e4cff9cefd23d9adce522395c9196782822591",
+    "mobile-390-top": "7aa7fbeb290348c8aa6e602b506b6c009e78c5d03483d6ee7cb31345a50b2dbe",
+    "mobile-390-after-scroll": "ab7c4352db382aac91c0b9a35543654d41e0e06aebbcd92d044a113975331a79"
+  },
+  "measurements": {
+    "320": {
+      "before_scroll": {
+        "viewport": [
+          320,
+          720
+        ],
+        "scrollWidth": 320,
+        "scrollHeight": 1368,
+        "scrollY": 0,
+        "header": {
+          "left": 0,
+          "right": 320,
+          "top": 0,
+          "bottom": 63,
+          "width": 320,
+          "height": 63,
+          "flexWrap": "wrap",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "headerControls": [
+          {
+            "id": "import",
+            "text": "Importar imagem",
+            "left": 59,
+            "right": 161.75,
+            "top": 4,
+            "bottom": 29,
+            "width": 102.75,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "export",
+            "text": "Exportar PNG",
+            "left": 165.75,
+            "right": 249.203125,
+            "top": 4,
+            "bottom": 29,
+            "width": 83.453125,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "openProject",
+            "text": "Abrir Projeto",
+            "left": 8,
+            "right": 87.921875,
+            "top": 33,
+            "bottom": 58,
+            "width": 79.921875,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "project",
+            "text": "Salvar Projeto",
+            "left": 91.921875,
+            "right": 176.75,
+            "top": 33,
+            "bottom": 58,
+            "width": 84.828125,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "profile",
+            "text": "sRGB",
+            "left": 180.75,
+            "right": 223.703125,
+            "top": 33,
+            "bottom": 58,
+            "width": 42.953125,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          }
+        ],
+        "view": {
+          "left": 0,
+          "right": 320,
+          "top": 217,
+          "bottom": 562.59375,
+          "width": 320,
+          "height": 345.59375
+        },
+        "compare": {
+          "left": 8,
+          "right": 312,
+          "top": 230.8125,
+          "bottom": 486.59375,
+          "width": 304,
+          "height": 255.78125
+        },
+        "toolbar": {
+          "left": 8,
+          "right": 312,
+          "top": 497.140625,
+          "bottom": 559.140625,
+          "width": 304,
+          "height": 62
+        },
+        "status": {
+          "left": 0,
+          "right": 320,
+          "top": 562.59375,
+          "bottom": 630.59375,
+          "width": 320,
+          "height": 68,
+          "position": "static",
+          "overflowWrap": "anywhere"
+        },
+        "toolbarControls": [
+          {
+            "id": "actual",
+            "text": "100%",
+            "left": 27.921875,
+            "right": 85.15625,
+            "top": 501.140625,
+            "bottom": 527.140625,
+            "width": 57.234375,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "fit",
+            "text": "Ajustar \u00e0 tela",
+            "left": 87.15625,
+            "right": 184.0625,
+            "top": 501.140625,
+            "bottom": 527.140625,
+            "width": 96.90625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "compare",
+            "text": "Antes / Depois",
+            "left": 186.0625,
+            "right": 292.0625,
+            "top": 501.140625,
+            "bottom": 527.140625,
+            "width": 106,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "toggle",
+            "text": "Comparar",
+            "left": 119.796875,
+            "right": 200.203125,
+            "top": 529.140625,
+            "bottom": 555.140625,
+            "width": 80.40625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          }
+        ],
+        "compareToolbarOverlap": 0,
+        "statusToolbarOverlap": 0
+      },
+      "after_scroll": {
+        "viewport": [
+          320,
+          720
+        ],
+        "scrollWidth": 320,
+        "scrollHeight": 1368,
+        "scrollY": 205,
+        "header": {
+          "left": 0,
+          "right": 320,
+          "top": -205,
+          "bottom": -142,
+          "width": 320,
+          "height": 63,
+          "flexWrap": "wrap",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "headerControls": [
+          {
+            "id": "import",
+            "text": "Importar imagem",
+            "left": 59,
+            "right": 161.75,
+            "top": -201,
+            "bottom": -176,
+            "width": 102.75,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "export",
+            "text": "Exportar PNG",
+            "left": 165.75,
+            "right": 249.203125,
+            "top": -201,
+            "bottom": -176,
+            "width": 83.453125,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "openProject",
+            "text": "Abrir Projeto",
+            "left": 8,
+            "right": 87.921875,
+            "top": -172,
+            "bottom": -147,
+            "width": 79.921875,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "project",
+            "text": "Salvar Projeto",
+            "left": 91.921875,
+            "right": 176.75,
+            "top": -172,
+            "bottom": -147,
+            "width": 84.828125,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "profile",
+            "text": "sRGB",
+            "left": 180.75,
+            "right": 223.703125,
+            "top": -172,
+            "bottom": -147,
+            "width": 42.953125,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          }
+        ],
+        "view": {
+          "left": 0,
+          "right": 320,
+          "top": 12,
+          "bottom": 357.59375,
+          "width": 320,
+          "height": 345.59375
+        },
+        "compare": {
+          "left": 8,
+          "right": 312,
+          "top": 25.8125,
+          "bottom": 281.59375,
+          "width": 304,
+          "height": 255.78125
+        },
+        "toolbar": {
+          "left": 8,
+          "right": 312,
+          "top": 292.140625,
+          "bottom": 354.140625,
+          "width": 304,
+          "height": 62
+        },
+        "status": {
+          "left": 0,
+          "right": 320,
+          "top": 357.59375,
+          "bottom": 425.59375,
+          "width": 320,
+          "height": 68,
+          "position": "static",
+          "overflowWrap": "anywhere"
+        },
+        "toolbarControls": [
+          {
+            "id": "actual",
+            "text": "100%",
+            "left": 27.921875,
+            "right": 85.15625,
+            "top": 296.140625,
+            "bottom": 322.140625,
+            "width": 57.234375,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "fit",
+            "text": "Ajustar \u00e0 tela",
+            "left": 87.15625,
+            "right": 184.0625,
+            "top": 296.140625,
+            "bottom": 322.140625,
+            "width": 96.90625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "compare",
+            "text": "Antes / Depois",
+            "left": 186.0625,
+            "right": 292.0625,
+            "top": 296.140625,
+            "bottom": 322.140625,
+            "width": 106,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "toggle",
+            "text": "Comparar",
+            "left": 119.796875,
+            "right": 200.203125,
+            "top": 324.140625,
+            "bottom": 350.140625,
+            "width": 80.40625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          }
+        ],
+        "compareToolbarOverlap": 0,
+        "statusToolbarOverlap": 0
+      }
+    },
+    "360": {
+      "before_scroll": {
+        "viewport": [
+          360,
+          780
+        ],
+        "scrollWidth": 360,
+        "scrollHeight": 1382,
+        "scrollY": 0,
+        "header": {
+          "left": 0,
+          "right": 360,
+          "top": 0,
+          "bottom": 63,
+          "width": 360,
+          "height": 63,
+          "flexWrap": "wrap",
+          "scrollWidth": 360,
+          "clientWidth": 360
+        },
+        "headerControls": [
+          {
+            "id": "import",
+            "text": "Importar imagem",
+            "left": 59,
+            "right": 161.75,
+            "top": 4,
+            "bottom": 29,
+            "width": 102.75,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "export",
+            "text": "Exportar PNG",
+            "left": 165.75,
+            "right": 249.203125,
+            "top": 4,
+            "bottom": 29,
+            "width": 83.453125,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "openProject",
+            "text": "Abrir Projeto",
+            "left": 253.203125,
+            "right": 333.125,
+            "top": 4,
+            "bottom": 29,
+            "width": 79.921875,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "project",
+            "text": "Salvar Projeto",
+            "left": 8,
+            "right": 92.828125,
+            "top": 33,
+            "bottom": 58,
+            "width": 84.828125,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "profile",
+            "text": "sRGB",
+            "left": 96.828125,
+            "right": 139.78125,
+            "top": 33,
+            "bottom": 58,
+            "width": 42.953125,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          }
+        ],
+        "view": {
+          "left": 0,
+          "right": 360,
+          "top": 217,
+          "bottom": 591.390625,
+          "width": 360,
+          "height": 374.390625
+        },
+        "compare": {
+          "left": 9,
+          "right": 351,
+          "top": 231.96875,
+          "bottom": 515.390625,
+          "width": 342,
+          "height": 283.421875
+        },
+        "toolbar": {
+          "left": 9,
+          "right": 351,
+          "top": 525.65625,
+          "bottom": 587.65625,
+          "width": 342,
+          "height": 62
+        },
+        "status": {
+          "left": 0,
+          "right": 360,
+          "top": 591.390625,
+          "bottom": 644.390625,
+          "width": 360,
+          "height": 53,
+          "position": "static",
+          "overflowWrap": "anywhere"
+        },
+        "toolbarControls": [
+          {
+            "id": "actual",
+            "text": "100%",
+            "left": 47.921875,
+            "right": 105.15625,
+            "top": 529.65625,
+            "bottom": 555.65625,
+            "width": 57.234375,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "fit",
+            "text": "Ajustar \u00e0 tela",
+            "left": 107.15625,
+            "right": 204.0625,
+            "top": 529.65625,
+            "bottom": 555.65625,
+            "width": 96.90625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "compare",
+            "text": "Antes / Depois",
+            "left": 206.0625,
+            "right": 312.0625,
+            "top": 529.65625,
+            "bottom": 555.65625,
+            "width": 106,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "toggle",
+            "text": "Comparar",
+            "left": 139.796875,
+            "right": 220.203125,
+            "top": 557.65625,
+            "bottom": 583.65625,
+            "width": 80.40625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          }
+        ],
+        "compareToolbarOverlap": 0,
+        "statusToolbarOverlap": 0
+      },
+      "after_scroll": {
+        "viewport": [
+          360,
+          780
+        ],
+        "scrollWidth": 360,
+        "scrollHeight": 1382,
+        "scrollY": 205,
+        "header": {
+          "left": 0,
+          "right": 360,
+          "top": -205,
+          "bottom": -142,
+          "width": 360,
+          "height": 63,
+          "flexWrap": "wrap",
+          "scrollWidth": 360,
+          "clientWidth": 360
+        },
+        "headerControls": [
+          {
+            "id": "import",
+            "text": "Importar imagem",
+            "left": 59,
+            "right": 161.75,
+            "top": -201,
+            "bottom": -176,
+            "width": 102.75,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "export",
+            "text": "Exportar PNG",
+            "left": 165.75,
+            "right": 249.203125,
+            "top": -201,
+            "bottom": -176,
+            "width": 83.453125,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "openProject",
+            "text": "Abrir Projeto",
+            "left": 253.203125,
+            "right": 333.125,
+            "top": -201,
+            "bottom": -176,
+            "width": 79.921875,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "project",
+            "text": "Salvar Projeto",
+            "left": 8,
+            "right": 92.828125,
+            "top": -172,
+            "bottom": -147,
+            "width": 84.828125,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "profile",
+            "text": "sRGB",
+            "left": 96.828125,
+            "right": 139.78125,
+            "top": -172,
+            "bottom": -147,
+            "width": 42.953125,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          }
+        ],
+        "view": {
+          "left": 0,
+          "right": 360,
+          "top": 12,
+          "bottom": 386.390625,
+          "width": 360,
+          "height": 374.390625
+        },
+        "compare": {
+          "left": 9,
+          "right": 351,
+          "top": 26.96875,
+          "bottom": 310.390625,
+          "width": 342,
+          "height": 283.421875
+        },
+        "toolbar": {
+          "left": 9,
+          "right": 351,
+          "top": 320.65625,
+          "bottom": 382.65625,
+          "width": 342,
+          "height": 62
+        },
+        "status": {
+          "left": 0,
+          "right": 360,
+          "top": 386.390625,
+          "bottom": 439.390625,
+          "width": 360,
+          "height": 53,
+          "position": "static",
+          "overflowWrap": "anywhere"
+        },
+        "toolbarControls": [
+          {
+            "id": "actual",
+            "text": "100%",
+            "left": 47.921875,
+            "right": 105.15625,
+            "top": 324.65625,
+            "bottom": 350.65625,
+            "width": 57.234375,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "fit",
+            "text": "Ajustar \u00e0 tela",
+            "left": 107.15625,
+            "right": 204.0625,
+            "top": 324.65625,
+            "bottom": 350.65625,
+            "width": 96.90625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "compare",
+            "text": "Antes / Depois",
+            "left": 206.0625,
+            "right": 312.0625,
+            "top": 324.65625,
+            "bottom": 350.65625,
+            "width": 106,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "toggle",
+            "text": "Comparar",
+            "left": 139.796875,
+            "right": 220.203125,
+            "top": 352.65625,
+            "bottom": 378.65625,
+            "width": 80.40625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          }
+        ],
+        "compareToolbarOverlap": 0,
+        "statusToolbarOverlap": 0
+      }
+    },
+    "380": {
+      "before_scroll": {
+        "viewport": [
+          380,
+          844
+        ],
+        "scrollWidth": 380,
+        "scrollHeight": 1366,
+        "scrollY": 0,
+        "header": {
+          "left": 0,
+          "right": 380,
+          "top": 0,
+          "bottom": 63,
+          "width": 380,
+          "height": 63,
+          "flexWrap": "wrap",
+          "scrollWidth": 380,
+          "clientWidth": 380
+        },
+        "headerControls": [
+          {
+            "id": "import",
+            "text": "Importar imagem",
+            "left": 59,
+            "right": 161.75,
+            "top": 4,
+            "bottom": 29,
+            "width": 102.75,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "export",
+            "text": "Exportar PNG",
+            "left": 165.75,
+            "right": 249.203125,
+            "top": 4,
+            "bottom": 29,
+            "width": 83.453125,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "openProject",
+            "text": "Abrir Projeto",
+            "left": 253.203125,
+            "right": 333.125,
+            "top": 4,
+            "bottom": 29,
+            "width": 79.921875,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "project",
+            "text": "Salvar Projeto",
+            "left": 8,
+            "right": 92.828125,
+            "top": 33,
+            "bottom": 58,
+            "width": 84.828125,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "profile",
+            "text": "sRGB",
+            "left": 96.828125,
+            "right": 139.78125,
+            "top": 33,
+            "bottom": 58,
+            "width": 42.953125,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          }
+        ],
+        "view": {
+          "left": 0,
+          "right": 380,
+          "top": 170,
+          "bottom": 575.109375,
+          "width": 380,
+          "height": 405.109375
+        },
+        "compare": {
+          "left": 9.5,
+          "right": 370.5,
+          "top": 186.203125,
+          "bottom": 499.109375,
+          "width": 361,
+          "height": 312.90625
+        },
+        "toolbar": {
+          "left": 9.5,
+          "right": 370.5,
+          "top": 537.0625,
+          "bottom": 571.0625,
+          "width": 361,
+          "height": 34
+        },
+        "status": {
+          "left": 0,
+          "right": 380,
+          "top": 575.109375,
+          "bottom": 628.109375,
+          "width": 380,
+          "height": 53,
+          "position": "static",
+          "overflowWrap": "anywhere"
+        },
+        "toolbarControls": [
+          {
+            "id": "actual",
+            "text": "100%",
+            "left": 16.71875,
+            "right": 73.953125,
+            "top": 541.0625,
+            "bottom": 567.0625,
+            "width": 57.234375,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "fit",
+            "text": "Ajustar \u00e0 tela",
+            "left": 75.953125,
+            "right": 172.859375,
+            "top": 541.0625,
+            "bottom": 567.0625,
+            "width": 96.90625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "compare",
+            "text": "Antes / Depois",
+            "left": 174.859375,
+            "right": 280.859375,
+            "top": 541.0625,
+            "bottom": 567.0625,
+            "width": 106,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "toggle",
+            "text": "Comparar",
+            "left": 282.859375,
+            "right": 363.265625,
+            "top": 541.0625,
+            "bottom": 567.0625,
+            "width": 80.40625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          }
+        ],
+        "compareToolbarOverlap": 0,
+        "statusToolbarOverlap": 0
+      },
+      "after_scroll": {
+        "viewport": [
+          380,
+          844
+        ],
+        "scrollWidth": 380,
+        "scrollHeight": 1366,
+        "scrollY": 205,
+        "header": {
+          "left": 0,
+          "right": 380,
+          "top": -205,
+          "bottom": -142,
+          "width": 380,
+          "height": 63,
+          "flexWrap": "wrap",
+          "scrollWidth": 380,
+          "clientWidth": 380
+        },
+        "headerControls": [
+          {
+            "id": "import",
+            "text": "Importar imagem",
+            "left": 59,
+            "right": 161.75,
+            "top": -201,
+            "bottom": -176,
+            "width": 102.75,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "export",
+            "text": "Exportar PNG",
+            "left": 165.75,
+            "right": 249.203125,
+            "top": -201,
+            "bottom": -176,
+            "width": 83.453125,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "openProject",
+            "text": "Abrir Projeto",
+            "left": 253.203125,
+            "right": 333.125,
+            "top": -201,
+            "bottom": -176,
+            "width": 79.921875,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "project",
+            "text": "Salvar Projeto",
+            "left": 8,
+            "right": 92.828125,
+            "top": -172,
+            "bottom": -147,
+            "width": 84.828125,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "profile",
+            "text": "sRGB",
+            "left": 96.828125,
+            "right": 139.78125,
+            "top": -172,
+            "bottom": -147,
+            "width": 42.953125,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          }
+        ],
+        "view": {
+          "left": 0,
+          "right": 380,
+          "top": -35,
+          "bottom": 370.109375,
+          "width": 380,
+          "height": 405.109375
+        },
+        "compare": {
+          "left": 9.5,
+          "right": 370.5,
+          "top": -18.796875,
+          "bottom": 294.109375,
+          "width": 361,
+          "height": 312.90625
+        },
+        "toolbar": {
+          "left": 9.5,
+          "right": 370.5,
+          "top": 332.0625,
+          "bottom": 366.0625,
+          "width": 361,
+          "height": 34
+        },
+        "status": {
+          "left": 0,
+          "right": 380,
+          "top": 370.109375,
+          "bottom": 423.109375,
+          "width": 380,
+          "height": 53,
+          "position": "static",
+          "overflowWrap": "anywhere"
+        },
+        "toolbarControls": [
+          {
+            "id": "actual",
+            "text": "100%",
+            "left": 16.71875,
+            "right": 73.953125,
+            "top": 336.0625,
+            "bottom": 362.0625,
+            "width": 57.234375,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "fit",
+            "text": "Ajustar \u00e0 tela",
+            "left": 75.953125,
+            "right": 172.859375,
+            "top": 336.0625,
+            "bottom": 362.0625,
+            "width": 96.90625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "compare",
+            "text": "Antes / Depois",
+            "left": 174.859375,
+            "right": 280.859375,
+            "top": 336.0625,
+            "bottom": 362.0625,
+            "width": 106,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "toggle",
+            "text": "Comparar",
+            "left": 282.859375,
+            "right": 363.265625,
+            "top": 336.0625,
+            "bottom": 362.0625,
+            "width": 80.40625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          }
+        ],
+        "compareToolbarOverlap": 0,
+        "statusToolbarOverlap": 0
+      }
+    },
+    "390": {
+      "before_scroll": {
+        "viewport": [
+          390,
+          844
+        ],
+        "scrollWidth": 390,
+        "scrollHeight": 1338,
+        "scrollY": 0,
+        "header": {
+          "left": 0,
+          "right": 390,
+          "top": 0,
+          "bottom": 35,
+          "width": 390,
+          "height": 35,
+          "flexWrap": "nowrap",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "headerControls": [
+          {
+            "id": "import",
+            "text": "Importar imagem",
+            "left": 67,
+            "right": 134.046875,
+            "top": -3,
+            "bottom": 37,
+            "width": 67.046875,
+            "height": 40,
+            "fullInView": false,
+            "centerHit": true
+          },
+          {
+            "id": "export",
+            "text": "Exportar PNG",
+            "left": 142.046875,
+            "right": 200.546875,
+            "top": -3,
+            "bottom": 37,
+            "width": 58.5,
+            "height": 40,
+            "fullInView": false,
+            "centerHit": true
+          },
+          {
+            "id": "openProject",
+            "text": "Abrir Projeto",
+            "left": 208.546875,
+            "right": 262.375,
+            "top": -3,
+            "bottom": 37,
+            "width": 53.828125,
+            "height": 40,
+            "fullInView": false,
+            "centerHit": true
+          },
+          {
+            "id": "project",
+            "text": "Salvar Projeto",
+            "left": 270.375,
+            "right": 327.046875,
+            "top": -3,
+            "bottom": 37,
+            "width": 56.671875,
+            "height": 40,
+            "fullInView": false,
+            "centerHit": true
+          },
+          {
+            "id": "profile",
+            "text": "sRGB",
+            "left": 335.046875,
+            "right": 378,
+            "top": 4.5,
+            "bottom": 29.5,
+            "width": 42.953125,
+            "height": 25,
+            "fullInView": true,
+            "centerHit": true
+          }
+        ],
+        "view": {
+          "left": 0,
+          "right": 390,
+          "top": 142,
+          "bottom": 547.109375,
+          "width": 390,
+          "height": 405.109375
+        },
+        "compare": {
+          "left": 9.75,
+          "right": 380.25,
+          "top": 158.203125,
+          "bottom": 486.34375,
+          "width": 370.5,
+          "height": 328.140625
+        },
+        "toolbar": {
+          "left": 9.75,
+          "right": 380.25,
+          "top": 509.0625,
+          "bottom": 543.0625,
+          "width": 370.5,
+          "height": 34
+        },
+        "status": {
+          "left": 0,
+          "right": 390,
+          "top": 547.109375,
+          "bottom": 600.109375,
+          "width": 390,
+          "height": 53,
+          "position": "static",
+          "overflowWrap": "anywhere"
+        },
+        "toolbarControls": [
+          {
+            "id": "actual",
+            "text": "100%",
+            "left": 21.71875,
+            "right": 78.953125,
+            "top": 513.0625,
+            "bottom": 539.0625,
+            "width": 57.234375,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "fit",
+            "text": "Ajustar \u00e0 tela",
+            "left": 80.953125,
+            "right": 177.859375,
+            "top": 513.0625,
+            "bottom": 539.0625,
+            "width": 96.90625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "compare",
+            "text": "Antes / Depois",
+            "left": 179.859375,
+            "right": 285.859375,
+            "top": 513.0625,
+            "bottom": 539.0625,
+            "width": 106,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "toggle",
+            "text": "Comparar",
+            "left": 287.859375,
+            "right": 368.265625,
+            "top": 513.0625,
+            "bottom": 539.0625,
+            "width": 80.40625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          }
+        ],
+        "compareToolbarOverlap": 0,
+        "statusToolbarOverlap": 0
+      },
+      "after_scroll": {
+        "viewport": [
+          390,
+          844
+        ],
+        "scrollWidth": 390,
+        "scrollHeight": 1338,
+        "scrollY": 205,
+        "header": {
+          "left": 0,
+          "right": 390,
+          "top": -205,
+          "bottom": -170,
+          "width": 390,
+          "height": 35,
+          "flexWrap": "nowrap",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "headerControls": [
+          {
+            "id": "import",
+            "text": "Importar imagem",
+            "left": 67,
+            "right": 134.046875,
+            "top": -208,
+            "bottom": -168,
+            "width": 67.046875,
+            "height": 40,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "export",
+            "text": "Exportar PNG",
+            "left": 142.046875,
+            "right": 200.546875,
+            "top": -208,
+            "bottom": -168,
+            "width": 58.5,
+            "height": 40,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "openProject",
+            "text": "Abrir Projeto",
+            "left": 208.546875,
+            "right": 262.375,
+            "top": -208,
+            "bottom": -168,
+            "width": 53.828125,
+            "height": 40,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "project",
+            "text": "Salvar Projeto",
+            "left": 270.375,
+            "right": 327.046875,
+            "top": -208,
+            "bottom": -168,
+            "width": 56.671875,
+            "height": 40,
+            "fullInView": false,
+            "centerHit": false
+          },
+          {
+            "id": "profile",
+            "text": "sRGB",
+            "left": 335.046875,
+            "right": 378,
+            "top": -200.5,
+            "bottom": -175.5,
+            "width": 42.953125,
+            "height": 25,
+            "fullInView": false,
+            "centerHit": false
+          }
+        ],
+        "view": {
+          "left": 0,
+          "right": 390,
+          "top": -63,
+          "bottom": 342.109375,
+          "width": 390,
+          "height": 405.109375
+        },
+        "compare": {
+          "left": 9.75,
+          "right": 380.25,
+          "top": -46.796875,
+          "bottom": 281.34375,
+          "width": 370.5,
+          "height": 328.140625
+        },
+        "toolbar": {
+          "left": 9.75,
+          "right": 380.25,
+          "top": 304.0625,
+          "bottom": 338.0625,
+          "width": 370.5,
+          "height": 34
+        },
+        "status": {
+          "left": 0,
+          "right": 390,
+          "top": 342.109375,
+          "bottom": 395.109375,
+          "width": 390,
+          "height": 53,
+          "position": "static",
+          "overflowWrap": "anywhere"
+        },
+        "toolbarControls": [
+          {
+            "id": "actual",
+            "text": "100%",
+            "left": 21.71875,
+            "right": 78.953125,
+            "top": 308.0625,
+            "bottom": 334.0625,
+            "width": 57.234375,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "fit",
+            "text": "Ajustar \u00e0 tela",
+            "left": 80.953125,
+            "right": 177.859375,
+            "top": 308.0625,
+            "bottom": 334.0625,
+            "width": 96.90625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "compare",
+            "text": "Antes / Depois",
+            "left": 179.859375,
+            "right": 285.859375,
+            "top": 308.0625,
+            "bottom": 334.0625,
+            "width": 106,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          },
+          {
+            "id": "toggle",
+            "text": "Comparar",
+            "left": 287.859375,
+            "right": 368.265625,
+            "top": 308.0625,
+            "bottom": 334.0625,
+            "width": 80.40625,
+            "height": 26,
+            "fullInView": true,
+            "centerHit": true
+          }
+        ],
+        "compareToolbarOverlap": 0,
+        "statusToolbarOverlap": 0
+      }
+    }
+  },
+  "input": "Fresh authorial synthetic geometric fixture with long file name; selected once; no other processing",
+  "browser": "own isolated sandboxed Edge headless; emulated touch, not physical phone",
+  "passed": 40,
+  "total": 42,
+  "decision": "visual_hold",
+  "page_errors": 0,
+  "external_attempts_blocked": 1,
+  "no_external_request_continued": true,
+  "resource": {
+    "start_available_gib": 17.884784698486328,
+    "min_available_gib": 17.393394470214844,
+    "elapsed_seconds": 14.35136989998864,
+    "cpu_cores": 1
+  },
+  "setup_executed": false,
+  "visual_review": "pending independent"
+}
