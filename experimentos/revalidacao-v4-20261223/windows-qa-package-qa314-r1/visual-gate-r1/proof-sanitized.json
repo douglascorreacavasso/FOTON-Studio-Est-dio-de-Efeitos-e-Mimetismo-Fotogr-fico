@@ -1,0 +1,73 @@
+{
+  "schema": "foton.qa314.visual-smoke/1",
+  "checks": {
+    "clone_preset_and_divider": false,
+    "lasso_selected": true,
+    "lasso_clear": true,
+    "jpeg_cleanup_changed": true,
+    "alignment_not_assumed": true,
+    "unaligned_metrics_omitted": true,
+    "optics_four_images": true,
+    "all_four_modules_captured": true,
+    "no_page_error": true,
+    "no_external_request_continued": true,
+    "input_file_unchanged": true,
+    "app_graceful_exit": true,
+    "owned_pid_exited": true
+  },
+  "captures": {
+    "01-clone-actual-qa314": "3cef55df5de8197cefabd39d084c76fefde19606f3c0e2f807b430f04e51ea4d",
+    "02-edit-actual-qa314": "a5858deb818dc6bd6120978815866d06032f744b9a3c1d8a13b5b1d942d1647b",
+    "03-clean-actual-qa314": "721c1a6c9c501db88ab9f3a403a60fceeaf834e27c8d405ce8cfc3e237f28708",
+    "04-optic-actual-qa314": "9ecc87f0c886f668a4a844b07a60d35a0986efd132e1b1a3cb337a274941f7c5",
+    "05-optic-mobile-layout": "37f971bd522036e6e31612b92e45f2724513cec5c996198f14611a49d084bfff"
+  },
+  "layout": {
+    "01-clone-actual-qa314": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "missingLabel": 4
+    },
+    "02-edit-actual-qa314": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "missingLabel": 4
+    },
+    "03-clean-actual-qa314": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "missingLabel": 3
+    },
+    "04-optic-actual-qa314": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "missingLabel": 3
+    },
+    "05-optic-mobile-layout": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 1260,
+      "missingLabel": 3
+    }
+  },
+  "runtime": "actual packaged onedir --no-browser",
+  "image_source": "fresh authorial chart/references only",
+  "resource": {
+    "initial_available_gib": 17.91545867919922,
+    "minimum_available_gib": 17.444007873535156,
+    "cpu_cores": 1
+  },
+  "page_errors_count": 0,
+  "external_blocked_count": 1,
+  "setup_executed": false,
+  "visual_review": "pending root; desktop and mobile layout metrics observed, not approved"
+}
