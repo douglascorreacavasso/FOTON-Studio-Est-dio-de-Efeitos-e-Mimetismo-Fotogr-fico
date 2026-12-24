@@ -1,0 +1,115 @@
+{
+  "schema": "foton.qa3145.mobile-header-static/1",
+  "decision": "source_candidate_only_browser_pending",
+  "checks": {
+    "exact_single_block_change": true,
+    "mobile_threshold_matches_existing": true,
+    "compare_reserve_remains_narrow": true,
+    "all_existing_css_prefix_unchanged": true,
+    "desktop_801_1440_unaffected_by_new_media": true,
+    "no_hidden_clipping_added": true,
+    "actual_markup_identical": true,
+    "actual_handler_identical": true,
+    "status_wrap_kept": true,
+    "causal_prior_receipt_exact": true,
+    "prior_real_header_pass_320": true,
+    "prior_real_header_pass_360": true,
+    "prior_real_header_pass_380": true,
+    "prior_390_vertical_clip_confirmed": true,
+    "prereg_fixed_mobile_and_controls": true,
+    "analytic_rows_fit_320": true,
+    "analytic_toolbar_positive_gap_320": true,
+    "analytic_rows_fit_360": true,
+    "analytic_toolbar_positive_gap_360": true,
+    "analytic_rows_fit_380": true,
+    "analytic_toolbar_positive_gap_380": true,
+    "analytic_rows_fit_390": true,
+    "analytic_toolbar_positive_gap_390": true,
+    "analytic_rows_fit_430": true,
+    "analytic_toolbar_positive_gap_430": true,
+    "analytic_rows_fit_800": true,
+    "analytic_toolbar_positive_gap_800": true
+  },
+  "passed": 27,
+  "total": 27,
+  "geometry_models": [
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "header_row_widths": [
+        241.203125,
+        215.703125
+      ],
+      "estimated_header_rows": 2,
+      "computed_model_gap": 10.544
+    },
+    {
+      "viewport": [
+        360,
+        780
+      ],
+      "header_row_widths": [
+        325.125,
+        131.78125
+      ],
+      "estimated_header_rows": 2,
+      "computed_model_gap": 10.256
+    },
+    {
+      "viewport": [
+        380,
+        844
+      ],
+      "header_row_widths": [
+        325.125,
+        131.78125
+      ],
+      "estimated_header_rows": 2,
+      "computed_model_gap": 37.9488
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "header_row_widths": [
+        325.125,
+        131.78125
+      ],
+      "estimated_header_rows": 2,
+      "computed_model_gap": 22.7168
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "header_row_widths": [
+        413.953125,
+        42.953125
+      ],
+      "estimated_header_rows": 2,
+      "computed_model_gap": 28.630399999999987
+    },
+    {
+      "viewport": [
+        800,
+        390
+      ],
+      "header_row_widths": [
+        460.90625
+      ],
+      "estimated_header_rows": 1,
+      "computed_model_gap": 8.0
+    }
+  ],
+  "prior_visual_sha256": "85c45af0b21e379b7eec8a00bc8aeac3da8385d1b848afe050e4fde1968737d6",
+  "prior_css_sha256": "24a452295235ba74bc94586d526c8dbf4355dbd6303a31503686b4afd84c845b",
+  "new_css_sha256": "2d49c55bbe505ce0d1ca03db79f9440c1ed0c51ed0d74970067e23d20e2d0dca",
+  "unchanged_html_sha256": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+  "unchanged_js_sha256": "e11aa9b2f1a48988d3a498591a7c01b72fd6fa3ac83cf8049c1822da9d64b8b1",
+  "prereg_sha256": "4dd9db21246206ad77aa94449f8ffbde086c998f34c6c3ffec13b51d31a26f34",
+  "scope": "Static source, prior real DOM evidence, illustrative interval model, and preregistered future browser gate; no fresh GUI or package build."
+}
