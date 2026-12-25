@@ -1,0 +1,16 @@
+{
+  "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "app/studio.py": "de894cc9cfd328e08733fa16cd416940a0be73e746fa4f39370068622fc4c5a0",
+  "app/cor_icc.py": "6f42ac3571c75bd8b90aa71c5557fd7ee605c6129d42c3cf155b07c0e6aae522",
+  "app/effects.py": "45a02f389fe3c4b27ce1ef7e5b270cfdb67199712525739fc8250f72537ebb66",
+  "app/fotografia.py": "d8a1bef55de4fa1d4bd44c06823e4b71579735c0ed1ffa465b0ba419e0336a00",
+  "app/visao.py": "edf4a9a2f572e14655850c198a38aad32802f5ba0616e5844b9ac53a4a6c29e9",
+  "app/visao_fallback.py": "fe75da7981bcd0c74929fd1a5a3bebc5105838f4ab2ac1a3b230c41edea261c9",
+  "app/studio_web/index.html": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+  "app/studio_web/style.css": "28a3a64c9f2c4bb01d596bfe421b986c72185e20658695dfd988a1cd925072f5",
+  "app/studio_web/icone.svg": "8a33b2ac99fb078476e3740100dc45c8b64c5cca0cd780ff74297ff4a68ad2ed",
+  "app/studio_web/fixture.png": "4ce5bd5f5810c94a5f2e831ffe29212aba81e251092ae64963b366a3da9a7757",
+  "app/studio_web/reference.png": "adaf8ff5d3f0680b8f314478c37d09808c5bd05807e3bf0167c0baa90c383d20",
+  "app/studio_web/artifact.png": "62cfaff16974e9889d187fc6fea3055b7a02ed4e95442864e9768174c1096511",
+  "app/studio_web/studio.js": "f77091146790a0d4a2c3f88ec769ef6ad48baf7213d1d50433262017913017ad"
+}
