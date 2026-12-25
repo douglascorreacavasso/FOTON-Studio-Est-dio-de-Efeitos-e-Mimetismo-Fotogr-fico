@@ -81,7 +81,7 @@ def exact_mask(j):
  try:
   m=dec(j['mask']);a=m.getchannel('A');return m.size==(188,132) and a.crop((0,0,94,132)).getextrema()==(130,130) and a.crop((94,0,188,132)).getextrema()==(0,0)
  except Exception:return False
-fixed_pins={'studio.js':'79f9bf59e5886afae00a76a5b9319106480803a496b5fb9104dbb468726b8741','style.css':'d7b266073cf0df2923632703a4a6c5b2f679d7b8f20e85d8c7d65fcd57fe3959'}
+fixed_pins={'studio.js':'79f9bf59e5886afae00a76a5b9319106480803a496b5fb9104dbb468726b8741','style.css':'b89394bab14cc6d778fb051944cdd5ccbe4ee18d7e5e294ad08f03688f03e3bd'}
 for file,h in fixed_pins.items():assert sha((HERE/'fixed'/file).read_bytes())==h,file
 rows=[]
 def state(p,tool):
@@ -135,7 +135,7 @@ with sync_playwright() as pw:
       # Geometry remains non-interactive on mismatch.
       p.locator('.editcanvas canvas').scroll_into_view_if_needed();x,y=native_at(p,'.editcanvas canvas',.3,.5);p.mouse.click(x,y);z=save_project(p)
       g['mismatch_mask_rejected']=z['mask'] is None and z['original']==mismatch['original'] and z['result']==mismatch['result']
-      import_file(p,small);wait_metric(p,'.editcanvas',188,132,True,True)
+      p.locator('#file').set_input_files({'name':'recovered.png','mimeType':'image/png','buffer':small.read_bytes()});p.wait_for_function("()=>document.querySelector('#message').textContent.includes('Imagem importada localmente: recovered.png')");wait_metric(p,'.editcanvas',188,132,True,True)
       recovered=state(p,'brush')
       g['reenabled']=not any(recovered['disabled']) and not recovered['layerDisabled']
       g['final_original_and_export']=export_png(p)==((188,132),pix(Image.open(small)))
