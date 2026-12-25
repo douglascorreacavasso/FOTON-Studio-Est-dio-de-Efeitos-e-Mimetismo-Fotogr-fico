@@ -1,0 +1,1873 @@
+{
+  "browser": "159.0.4402.55",
+  "os": "Windows-2022Server-10.0.20348-SP0",
+  "pins": {
+    "original/index.html": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+    "original/studio.js": "e11aa9b2f1a48988d3a498591a7c01b72fd6fa3ac83cf8049c1822da9d64b8b1",
+    "original/style.css": "2d49c55bbe505ce0d1ca03db79f9440c1ed0c51ed0d74970067e23d20e2d0dca",
+    "candidate/index.html": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+    "candidate/studio.js": "4a80b4fe3961f546c084f842d52187c3ee4f5a684b258b3e79135997ae65a42c",
+    "candidate/style.css": "28a3a64c9f2c4bb01d596bfe421b986c72185e20658695dfd988a1cd925072f5",
+    "assets/icone.svg": "8a33b2ac99fb078476e3740100dc45c8b64c5cca0cd780ff74297ff4a68ad2ed",
+    "assets/fixture.png": "4ce5bd5f5810c94a5f2e831ffe29212aba81e251092ae64963b366a3da9a7757",
+    "assets/reference.png": "adaf8ff5d3f0680b8f314478c37d09808c5bd05807e3bf0167c0baa90c383d20",
+    "assets/artifact.png": "62cfaff16974e9889d187fc6fea3055b7a02ed4e95442864e9768174c1096511"
+  },
+  "rows": [
+    {
+      "arm": "original",
+      "case": "fit-zoom-mask",
+      "width": 320,
+      "height": 720,
+      "gates": {
+        "comparison_proportional": false,
+        "no_js_errors": true,
+        "edit_proportional": false,
+        "mask_native_size": false,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 8,
+            "y": 230.8125,
+            "w": 304,
+            "h": 255.78125
+          },
+          "image": {
+            "x": 8,
+            "y": 230.8125,
+            "w": 304,
+            "h": 255.78125
+          },
+          "fit": "fill",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            304,
+            256
+          ],
+          "view": [
+            320,
+            346
+          ],
+          "scroll": [
+            320,
+            346
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 24.625,
+            "y": 293.015625,
+            "w": 270.75,
+            "h": 224.625
+          },
+          "image": {
+            "x": 24.625,
+            "y": 293.015625,
+            "w": 270.75,
+            "h": 224.625
+          },
+          "fit": "fill",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            271,
+            225
+          ],
+          "view": [
+            320,
+            346
+          ],
+          "scroll": [
+            320,
+            346
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": false,
+          "unaligned": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "original",
+      "case": "fit-zoom-mask",
+      "width": 360,
+      "height": 780,
+      "gates": {
+        "comparison_proportional": false,
+        "no_js_errors": true,
+        "edit_proportional": false,
+        "mask_native_size": false,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 9,
+            "y": 231.96875,
+            "w": 342,
+            "h": 283.421875
+          },
+          "image": {
+            "x": 9,
+            "y": 231.96875,
+            "w": 342,
+            "h": 283.421875
+          },
+          "fit": "fill",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            342,
+            283
+          ],
+          "view": [
+            360,
+            374
+          ],
+          "scroll": [
+            360,
+            374
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 27.71875,
+            "y": 299.359375,
+            "w": 304.5625,
+            "h": 243.34375
+          },
+          "image": {
+            "x": 27.71875,
+            "y": 299.359375,
+            "w": 304.5625,
+            "h": 243.34375
+          },
+          "fit": "fill",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            305,
+            243
+          ],
+          "view": [
+            360,
+            374
+          ],
+          "scroll": [
+            360,
+            374
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": false,
+          "unaligned": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "original",
+      "case": "fit-zoom-mask",
+      "width": 380,
+      "height": 844,
+      "gates": {
+        "comparison_proportional": false,
+        "no_js_errors": true,
+        "edit_proportional": false,
+        "mask_native_size": false,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 9.5,
+            "y": 186.203125,
+            "w": 361,
+            "h": 312.90625
+          },
+          "image": {
+            "x": 9.5,
+            "y": 186.203125,
+            "w": 361,
+            "h": 312.90625
+          },
+          "fit": "fill",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            361,
+            313
+          ],
+          "view": [
+            380,
+            405
+          ],
+          "scroll": [
+            380,
+            405
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 29.25,
+            "y": 259.109375,
+            "w": 321.5,
+            "h": 263.3125
+          },
+          "image": {
+            "x": 29.25,
+            "y": 259.109375,
+            "w": 321.5,
+            "h": 263.3125
+          },
+          "fit": "fill",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            322,
+            263
+          ],
+          "view": [
+            380,
+            405
+          ],
+          "scroll": [
+            380,
+            405
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": false,
+          "unaligned": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "original",
+      "case": "fit-zoom-mask",
+      "width": 390,
+      "height": 844,
+      "gates": {
+        "comparison_proportional": false,
+        "no_js_errors": true,
+        "edit_proportional": false,
+        "mask_native_size": false,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 9.75,
+            "y": 186.203125,
+            "w": 370.5,
+            "h": 328.140625
+          },
+          "image": {
+            "x": 9.75,
+            "y": 186.203125,
+            "w": 370.5,
+            "h": 328.140625
+          },
+          "fit": "fill",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            371,
+            328
+          ],
+          "view": [
+            390,
+            405
+          ],
+          "scroll": [
+            390,
+            405
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 30.015625,
+            "y": 259.109375,
+            "w": 329.96875,
+            "h": 263.3125
+          },
+          "image": {
+            "x": 30.015625,
+            "y": 259.109375,
+            "w": 329.96875,
+            "h": 263.3125
+          },
+          "fit": "fill",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            330,
+            263
+          ],
+          "view": [
+            390,
+            405
+          ],
+          "scroll": [
+            390,
+            405
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": false,
+          "unaligned": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "original",
+      "case": "fit-zoom-mask",
+      "width": 430,
+      "height": 932,
+      "gates": {
+        "comparison_proportional": false,
+        "no_js_errors": true,
+        "edit_proportional": false,
+        "mask_native_size": false,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 10.75,
+            "y": 187.890625,
+            "w": 408.5,
+            "h": 362.375
+          },
+          "image": {
+            "x": 10.75,
+            "y": 187.890625,
+            "w": 408.5,
+            "h": 362.375
+          },
+          "fit": "fill",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            409,
+            362
+          ],
+          "view": [
+            430,
+            447
+          ],
+          "scroll": [
+            430,
+            447
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 33.109375,
+            "y": 268.40625,
+            "w": 363.78125,
+            "h": 290.78125
+          },
+          "image": {
+            "x": 33.109375,
+            "y": 268.40625,
+            "w": 363.78125,
+            "h": 290.78125
+          },
+          "fit": "fill",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            364,
+            291
+          ],
+          "view": [
+            430,
+            447
+          ],
+          "scroll": [
+            430,
+            447
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": false,
+          "unaligned": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "original",
+      "case": "fit-zoom-mask",
+      "width": 800,
+      "height": 390,
+      "gates": {
+        "comparison_proportional": false,
+        "no_js_errors": true,
+        "edit_proportional": false,
+        "mask_native_size": false,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 20,
+            "y": 154,
+            "w": 760,
+            "h": 243
+          },
+          "image": {
+            "x": 20,
+            "y": 154,
+            "w": 760,
+            "h": 243
+          },
+          "fit": "fill",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            760,
+            243
+          ],
+          "view": [
+            800,
+            300
+          ],
+          "scroll": [
+            800,
+            300
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 61.59375,
+            "y": 208,
+            "w": 676.8125,
+            "h": 195
+          },
+          "image": {
+            "x": 61.59375,
+            "y": 208,
+            "w": 676.8125,
+            "h": 195
+          },
+          "fit": "fill",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            677,
+            195
+          ],
+          "view": [
+            800,
+            300
+          ],
+          "scroll": [
+            800,
+            300
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": false,
+          "unaligned": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "original",
+      "case": "fit-zoom-mask",
+      "width": 801,
+      "height": 900,
+      "gates": {
+        "comparison_proportional": false,
+        "no_js_errors": true,
+        "edit_proportional": false,
+        "mask_native_size": false,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 131.234375,
+            "y": 119.765625,
+            "w": 482.46875,
+            "h": 676.4375
+          },
+          "image": {
+            "x": 131.234375,
+            "y": 119.765625,
+            "w": 482.46875,
+            "h": 676.4375
+          },
+          "fit": "fill",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            482,
+            676
+          ],
+          "view": [
+            508,
+            865
+          ],
+          "scroll": [
+            508,
+            865
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 140.640625,
+            "y": 216.640625,
+            "w": 445.234375,
+            "h": 501.6875
+          },
+          "image": {
+            "x": 140.640625,
+            "y": 216.640625,
+            "w": 445.234375,
+            "h": 501.6875
+          },
+          "fit": "fill",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            445,
+            502
+          ],
+          "view": [
+            526,
+            865
+          ],
+          "scroll": [
+            526,
+            865
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": false,
+          "unaligned": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "original",
+      "case": "fit-zoom-mask",
+      "width": 1440,
+      "height": 900,
+      "gates": {
+        "comparison_proportional": false,
+        "no_js_errors": true,
+        "edit_proportional": false,
+        "mask_native_size": false,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 235.921875,
+            "y": 119.765625,
+            "w": 867.359375,
+            "h": 676.4375
+          },
+          "image": {
+            "x": 235.921875,
+            "y": 119.765625,
+            "w": 867.359375,
+            "h": 676.4375
+          },
+          "fit": "fill",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            867,
+            676
+          ],
+          "view": [
+            913,
+            865
+          ],
+          "scroll": [
+            913,
+            865
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 252.84375,
+            "y": 216.640625,
+            "w": 800.40625,
+            "h": 501.6875
+          },
+          "image": {
+            "x": 252.84375,
+            "y": 216.640625,
+            "w": 800.40625,
+            "h": 501.6875
+          },
+          "fit": "fill",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            800,
+            502
+          ],
+          "view": [
+            946,
+            865
+          ],
+          "scroll": [
+            946,
+            865
+          ],
+          "inline": [
+            "",
+            ""
+          ],
+          "before": false,
+          "unaligned": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "candidate",
+      "case": "fit-zoom-mask",
+      "width": 320,
+      "height": 720,
+      "gates": {
+        "comparison_proportional": true,
+        "no_js_errors": true,
+        "fit_uniform": true,
+        "actual_native_size": true,
+        "scroll_extent": true,
+        "zoom_persists": true,
+        "keyboard_split": true,
+        "edit_proportional": true,
+        "mask_native_size": true,
+        "wand_pixel_exact": true,
+        "original_and_export_unchanged": true,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 8,
+            "y": 282.8125,
+            "w": 304,
+            "h": 152
+          },
+          "image": {
+            "x": 8,
+            "y": 282.8125,
+            "w": 304,
+            "h": 152
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            304,
+            256
+          ],
+          "scroll": [
+            304,
+            256
+          ],
+          "inline": [
+            "304px",
+            "152px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "comparison_100": {
+          "plane": {
+            "x": 8,
+            "y": 230.8125,
+            "w": 1000,
+            "h": 500
+          },
+          "image": {
+            "x": 8,
+            "y": 230.8125,
+            "w": 1000,
+            "h": 500
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            304,
+            256
+          ],
+          "scroll": [
+            1000,
+            500
+          ],
+          "inline": [
+            "1000px",
+            "500px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 24.625,
+            "y": 310.375,
+            "w": 271,
+            "h": 190.265625
+          },
+          "image": {
+            "x": 24.625,
+            "y": 310.375,
+            "w": 271,
+            "h": 190.265625
+          },
+          "fit": "contain",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            188,
+            132
+          ],
+          "view": [
+            271,
+            225
+          ],
+          "scroll": [
+            271,
+            225
+          ],
+          "inline": [
+            "271px",
+            "190.277px"
+          ],
+          "before": false,
+          "unaligned": false
+        },
+        "mask_sha": "1df2e7516faaae80236a21cd6b208362413431f21b8df4ba407f285ed9dbbacd"
+      },
+      "errors": []
+    },
+    {
+      "arm": "candidate",
+      "case": "fit-zoom-mask",
+      "width": 360,
+      "height": 780,
+      "gates": {
+        "comparison_proportional": true,
+        "no_js_errors": true,
+        "fit_uniform": true,
+        "actual_native_size": true,
+        "scroll_extent": true,
+        "zoom_persists": true,
+        "keyboard_split": true,
+        "edit_proportional": true,
+        "mask_native_size": true,
+        "wand_pixel_exact": true,
+        "original_and_export_unchanged": true,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 9,
+            "y": 287.96875,
+            "w": 342,
+            "h": 171
+          },
+          "image": {
+            "x": 9,
+            "y": 287.96875,
+            "w": 342,
+            "h": 171
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            342,
+            283
+          ],
+          "scroll": [
+            342,
+            283
+          ],
+          "inline": [
+            "342px",
+            "171px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "comparison_100": {
+          "plane": {
+            "x": 9,
+            "y": 231.96875,
+            "w": 1000,
+            "h": 500
+          },
+          "image": {
+            "x": 9,
+            "y": 231.96875,
+            "w": 1000,
+            "h": 500
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            342,
+            283
+          ],
+          "scroll": [
+            1000,
+            500
+          ],
+          "inline": [
+            "1000px",
+            "500px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 27.71875,
+            "y": 313.78125,
+            "w": 305,
+            "h": 214.140625
+          },
+          "image": {
+            "x": 27.71875,
+            "y": 313.78125,
+            "w": 305,
+            "h": 214.140625
+          },
+          "fit": "contain",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            188,
+            132
+          ],
+          "view": [
+            305,
+            243
+          ],
+          "scroll": [
+            305,
+            243
+          ],
+          "inline": [
+            "305px",
+            "214.149px"
+          ],
+          "before": false,
+          "unaligned": false
+        },
+        "mask_sha": "1df2e7516faaae80236a21cd6b208362413431f21b8df4ba407f285ed9dbbacd"
+      },
+      "errors": []
+    },
+    {
+      "arm": "candidate",
+      "case": "fit-zoom-mask",
+      "width": 380,
+      "height": 844,
+      "gates": {
+        "comparison_proportional": true,
+        "no_js_errors": true,
+        "fit_uniform": true,
+        "actual_native_size": true,
+        "scroll_extent": true,
+        "zoom_persists": true,
+        "keyboard_split": true,
+        "edit_proportional": true,
+        "mask_native_size": true,
+        "wand_pixel_exact": true,
+        "original_and_export_unchanged": true,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 9.5,
+            "y": 252.453125,
+            "w": 361,
+            "h": 180.5
+          },
+          "image": {
+            "x": 9.5,
+            "y": 252.453125,
+            "w": 361,
+            "h": 180.5
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            361,
+            313
+          ],
+          "scroll": [
+            361,
+            313
+          ],
+          "inline": [
+            "361px",
+            "180.5px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "comparison_100": {
+          "plane": {
+            "x": 9.5,
+            "y": 186.203125,
+            "w": 1000,
+            "h": 500
+          },
+          "image": {
+            "x": 9.5,
+            "y": 186.203125,
+            "w": 1000,
+            "h": 500
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            361,
+            313
+          ],
+          "scroll": [
+            1000,
+            500
+          ],
+          "inline": [
+            "1000px",
+            "500px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 29.25,
+            "y": 277.5625,
+            "w": 322,
+            "h": 226.078125
+          },
+          "image": {
+            "x": 29.25,
+            "y": 277.5625,
+            "w": 322,
+            "h": 226.078125
+          },
+          "fit": "contain",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            188,
+            132
+          ],
+          "view": [
+            322,
+            263
+          ],
+          "scroll": [
+            322,
+            263
+          ],
+          "inline": [
+            "322px",
+            "226.085px"
+          ],
+          "before": false,
+          "unaligned": false
+        },
+        "mask_sha": "1df2e7516faaae80236a21cd6b208362413431f21b8df4ba407f285ed9dbbacd"
+      },
+      "errors": []
+    },
+    {
+      "arm": "candidate",
+      "case": "fit-zoom-mask",
+      "width": 390,
+      "height": 844,
+      "gates": {
+        "comparison_proportional": true,
+        "no_js_errors": true,
+        "fit_uniform": true,
+        "actual_native_size": true,
+        "scroll_extent": true,
+        "zoom_persists": true,
+        "keyboard_split": true,
+        "edit_proportional": true,
+        "mask_native_size": true,
+        "wand_pixel_exact": true,
+        "original_and_export_unchanged": true,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 9.75,
+            "y": 257.453125,
+            "w": 371,
+            "h": 185.5
+          },
+          "image": {
+            "x": 9.75,
+            "y": 257.453125,
+            "w": 371,
+            "h": 185.5
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            371,
+            328
+          ],
+          "scroll": [
+            371,
+            328
+          ],
+          "inline": [
+            "371px",
+            "185.5px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "comparison_100": {
+          "plane": {
+            "x": 9.75,
+            "y": 186.203125,
+            "w": 1000,
+            "h": 500
+          },
+          "image": {
+            "x": 9.75,
+            "y": 186.203125,
+            "w": 1000,
+            "h": 500
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            371,
+            328
+          ],
+          "scroll": [
+            1000,
+            500
+          ],
+          "inline": [
+            "1000px",
+            "500px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 30.015625,
+            "y": 274.75,
+            "w": 330,
+            "h": 231.6875
+          },
+          "image": {
+            "x": 30.015625,
+            "y": 274.75,
+            "w": 330,
+            "h": 231.6875
+          },
+          "fit": "contain",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            188,
+            132
+          ],
+          "view": [
+            330,
+            263
+          ],
+          "scroll": [
+            330,
+            263
+          ],
+          "inline": [
+            "330px",
+            "231.702px"
+          ],
+          "before": false,
+          "unaligned": false
+        },
+        "mask_sha": "1df2e7516faaae80236a21cd6b208362413431f21b8df4ba407f285ed9dbbacd"
+      },
+      "errors": []
+    },
+    {
+      "arm": "candidate",
+      "case": "fit-zoom-mask",
+      "width": 430,
+      "height": 932,
+      "gates": {
+        "comparison_proportional": true,
+        "no_js_errors": true,
+        "fit_uniform": true,
+        "actual_native_size": true,
+        "scroll_extent": true,
+        "zoom_persists": true,
+        "keyboard_split": true,
+        "edit_proportional": true,
+        "mask_native_size": true,
+        "wand_pixel_exact": true,
+        "original_and_export_unchanged": true,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 10.75,
+            "y": 266.640625,
+            "w": 409,
+            "h": 204.5
+          },
+          "image": {
+            "x": 10.75,
+            "y": 266.640625,
+            "w": 409,
+            "h": 204.5
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            409,
+            362
+          ],
+          "scroll": [
+            409,
+            362
+          ],
+          "inline": [
+            "409px",
+            "204.5px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "comparison_100": {
+          "plane": {
+            "x": 10.75,
+            "y": 187.890625,
+            "w": 1000,
+            "h": 500
+          },
+          "image": {
+            "x": 10.75,
+            "y": 187.890625,
+            "w": 1000,
+            "h": 500
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            409,
+            362
+          ],
+          "scroll": [
+            1000,
+            500
+          ],
+          "inline": [
+            "1000px",
+            "500px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 33.109375,
+            "y": 286.109375,
+            "w": 364,
+            "h": 255.5625
+          },
+          "image": {
+            "x": 33.109375,
+            "y": 286.109375,
+            "w": 364,
+            "h": 255.5625
+          },
+          "fit": "contain",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            188,
+            132
+          ],
+          "view": [
+            364,
+            291
+          ],
+          "scroll": [
+            364,
+            291
+          ],
+          "inline": [
+            "364px",
+            "255.574px"
+          ],
+          "before": false,
+          "unaligned": false
+        },
+        "mask_sha": "1df2e7516faaae80236a21cd6b208362413431f21b8df4ba407f285ed9dbbacd"
+      },
+      "errors": []
+    },
+    {
+      "arm": "candidate",
+      "case": "fit-zoom-mask",
+      "width": 800,
+      "height": 390,
+      "gates": {
+        "comparison_proportional": true,
+        "no_js_errors": true,
+        "fit_uniform": true,
+        "actual_native_size": true,
+        "scroll_extent": true,
+        "zoom_persists": true,
+        "keyboard_split": true,
+        "edit_proportional": true,
+        "mask_native_size": true,
+        "wand_pixel_exact": true,
+        "original_and_export_unchanged": true,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 157,
+            "y": 154,
+            "w": 486,
+            "h": 243
+          },
+          "image": {
+            "x": 157,
+            "y": 154,
+            "w": 486,
+            "h": 243
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            760,
+            243
+          ],
+          "scroll": [
+            760,
+            243
+          ],
+          "inline": [
+            "486px",
+            "243px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "comparison_100": {
+          "plane": {
+            "x": 20,
+            "y": -73,
+            "w": 1000,
+            "h": 500
+          },
+          "image": {
+            "x": 20,
+            "y": -73,
+            "w": 1000,
+            "h": 500
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            760,
+            243
+          ],
+          "scroll": [
+            1000,
+            500
+          ],
+          "inline": [
+            "1000px",
+            "500px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 261.21875,
+            "y": 208,
+            "w": 277.71875,
+            "h": 195
+          },
+          "image": {
+            "x": 261.21875,
+            "y": 208,
+            "w": 277.71875,
+            "h": 195
+          },
+          "fit": "contain",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            188,
+            132
+          ],
+          "view": [
+            677,
+            195
+          ],
+          "scroll": [
+            677,
+            195
+          ],
+          "inline": [
+            "277.727px",
+            "195px"
+          ],
+          "before": false,
+          "unaligned": false
+        },
+        "mask_sha": "1df2e7516faaae80236a21cd6b208362413431f21b8df4ba407f285ed9dbbacd"
+      },
+      "errors": []
+    },
+    {
+      "arm": "candidate",
+      "case": "fit-zoom-mask",
+      "width": 801,
+      "height": 900,
+      "gates": {
+        "comparison_proportional": true,
+        "no_js_errors": true,
+        "fit_uniform": true,
+        "actual_native_size": true,
+        "scroll_extent": true,
+        "zoom_persists": true,
+        "keyboard_split": true,
+        "edit_proportional": true,
+        "mask_native_size": true,
+        "wand_pixel_exact": true,
+        "original_and_export_unchanged": true,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 131.234375,
+            "y": 337.265625,
+            "w": 482,
+            "h": 241
+          },
+          "image": {
+            "x": 131.234375,
+            "y": 337.265625,
+            "w": 482,
+            "h": 241
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            482,
+            676
+          ],
+          "scroll": [
+            482,
+            676
+          ],
+          "inline": [
+            "482px",
+            "241px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "comparison_100": {
+          "plane": {
+            "x": 131.234375,
+            "y": 207.765625,
+            "w": 1000,
+            "h": 500
+          },
+          "image": {
+            "x": 131.234375,
+            "y": 207.765625,
+            "w": 1000,
+            "h": 500
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            482,
+            676
+          ],
+          "scroll": [
+            1000,
+            676
+          ],
+          "inline": [
+            "1000px",
+            "500px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 140.640625,
+            "y": 311.40625,
+            "w": 445,
+            "h": 312.4375
+          },
+          "image": {
+            "x": 140.640625,
+            "y": 311.40625,
+            "w": 445,
+            "h": 312.4375
+          },
+          "fit": "contain",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            188,
+            132
+          ],
+          "view": [
+            445,
+            502
+          ],
+          "scroll": [
+            445,
+            502
+          ],
+          "inline": [
+            "445px",
+            "312.447px"
+          ],
+          "before": false,
+          "unaligned": false
+        },
+        "mask_sha": "1df2e7516faaae80236a21cd6b208362413431f21b8df4ba407f285ed9dbbacd"
+      },
+      "errors": []
+    },
+    {
+      "arm": "candidate",
+      "case": "fit-zoom-mask",
+      "width": 1440,
+      "height": 900,
+      "gates": {
+        "comparison_proportional": true,
+        "no_js_errors": true,
+        "fit_uniform": true,
+        "actual_native_size": true,
+        "scroll_extent": true,
+        "zoom_persists": true,
+        "keyboard_split": true,
+        "edit_proportional": true,
+        "mask_native_size": true,
+        "wand_pixel_exact": true,
+        "original_and_export_unchanged": true,
+        "no_external": true
+      },
+      "measurements": {
+        "comparison_fit": {
+          "plane": {
+            "x": 235.921875,
+            "y": 241.015625,
+            "w": 867,
+            "h": 433.5
+          },
+          "image": {
+            "x": 235.921875,
+            "y": 241.015625,
+            "w": 867,
+            "h": 433.5
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            867,
+            676
+          ],
+          "scroll": [
+            867,
+            676
+          ],
+          "inline": [
+            "867px",
+            "433.5px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "comparison_100": {
+          "plane": {
+            "x": 235.921875,
+            "y": 207.765625,
+            "w": 1000,
+            "h": 500
+          },
+          "image": {
+            "x": 235.921875,
+            "y": 207.765625,
+            "w": 1000,
+            "h": 500
+          },
+          "fit": "contain",
+          "native": [
+            1000,
+            500
+          ],
+          "canvas": [
+            1000,
+            500
+          ],
+          "view": [
+            867,
+            676
+          ],
+          "scroll": [
+            1000,
+            676
+          ],
+          "inline": [
+            "1000px",
+            "500px"
+          ],
+          "before": true,
+          "unaligned": false
+        },
+        "edit_fit": {
+          "plane": {
+            "x": 295.34375,
+            "y": 216.640625,
+            "w": 714.96875,
+            "h": 502
+          },
+          "image": {
+            "x": 295.34375,
+            "y": 216.640625,
+            "w": 714.96875,
+            "h": 502
+          },
+          "fit": "contain",
+          "native": [
+            188,
+            132
+          ],
+          "canvas": [
+            188,
+            132
+          ],
+          "view": [
+            800,
+            502
+          ],
+          "scroll": [
+            800,
+            502
+          ],
+          "inline": [
+            "714.97px",
+            "502px"
+          ],
+          "before": false,
+          "unaligned": false
+        },
+        "mask_sha": "1df2e7516faaae80236a21cd6b208362413431f21b8df4ba407f285ed9dbbacd"
+      },
+      "errors": []
+    },
+    {
+      "arm": "candidate",
+      "case": "portrait-padding-mismatch",
+      "width": 390,
+      "height": 844,
+      "gates": {
+        "portrait_fit_uniform": true,
+        "padding_click_no_mutation": true,
+        "mask_project_roundtrip": true,
+        "mismatch_compare_disabled": true,
+        "mismatch_result_proportional": true,
+        "mismatch_export_unchanged": true,
+        "mismatch_pointer_rejected": true,
+        "no_js_errors": true,
+        "no_external": true
+      },
+      "gap": [
+        34.015625,
+        263.109375
+      ],
+      "errors": []
+    },
+    {
+      "arm": "candidate",
+      "case": "portrait-padding-mismatch",
+      "width": 1440,
+      "height": 900,
+      "gates": {
+        "portrait_fit_uniform": true,
+        "padding_click_no_mutation": true,
+        "mask_project_roundtrip": true,
+        "mismatch_compare_disabled": true,
+        "mismatch_result_proportional": true,
+        "mismatch_export_unchanged": true,
+        "mismatch_pointer_rejected": true,
+        "no_js_errors": true,
+        "no_external": true
+      },
+      "gap": [
+        256.84375,
+        220.640625
+      ],
+      "errors": []
+    }
+  ],
+  "summary": {
+    "original": {
+      "pass": 16,
+      "total": 40
+    },
+    "candidate": {
+      "pass": 114,
+      "total": 114
+    }
+  },
+  "scope": "Real Edge GUI and actual project/PNG downloads, exact QA3145 vs archived QA3146 UI overlay. Loopback synthetic status server only; no product processing/backend/EXE, no physical PC."
+}
