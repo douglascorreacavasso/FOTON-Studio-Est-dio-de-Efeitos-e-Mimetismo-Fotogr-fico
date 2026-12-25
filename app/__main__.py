@@ -6,6 +6,87 @@ from PIL import Image, ImageTk
 from .effects import abrir, aplicar, calibrar
 from .graph import Grafo
 
+def _integrar_janela(root, barra, titulo, tk, ttk):
+    """Moldura própria do FOTON Windows; mantém o gerenciador de janela nativo."""
+    if os.name != "nt":
+        return
+    import ctypes
+    class RECT(ctypes.Structure):
+        _fields_=[("left",ctypes.c_long),("top",ctypes.c_long),("right",ctypes.c_long),("bottom",ctypes.c_long)]
+    class w:
+        HWND=HANDLE=ctypes.c_void_p
+        UINT=ctypes.c_uint
+        DWORD=ctypes.c_ulong
+        BOOL=ctypes.c_int
+        WPARAM=ctypes.c_size_t
+        LPARAM=ctypes.c_ssize_t
+    w.RECT=RECT
+    u=ctypes.WinDLL("user32",use_last_error=True);g=ctypes.WinDLL("gdi32",use_last_error=True)
+    u.GetAncestor.argtypes=[w.HWND,w.UINT];u.GetAncestor.restype=w.HWND
+    u.GetWindowThreadProcessId.argtypes=[w.HWND,ctypes.POINTER(w.DWORD)]
+    u.GetWindowLongW.argtypes=[w.HWND,ctypes.c_int];u.GetWindowLongW.restype=ctypes.c_long
+    u.SetWindowLongW.argtypes=[w.HWND,ctypes.c_int,ctypes.c_long];u.SetWindowLongW.restype=ctypes.c_long
+    u.SetWindowPos.argtypes=[w.HWND,w.HWND,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_int,w.UINT];u.SetWindowPos.restype=w.BOOL
+    u.GetWindowRect.argtypes=[w.HWND,ctypes.POINTER(w.RECT)];u.GetWindowRect.restype=w.BOOL
+    u.SetWindowRgn.argtypes=[w.HWND,w.HANDLE,w.BOOL];u.SetWindowRgn.restype=ctypes.c_int
+    u.SendMessageW.argtypes=[w.HWND,w.UINT,w.WPARAM,w.LPARAM]
+    g.CreateRoundRectRgn.argtypes=[ctypes.c_int]*6;g.CreateRoundRectRgn.restype=w.HANDLE
+    g.DeleteObject.argtypes=[w.HANDLE]
+    root.update_idletasks()
+    hwnd=u.GetAncestor(w.HWND(root.winfo_id()),2)
+    pid=w.DWORD()
+    if not hwnd or not u.GetWindowThreadProcessId(hwnd,ctypes.byref(pid)) or pid.value!=os.getpid():
+        return
+    # Remove caption only; retain native taskbar, minimize and maximize; own grip replaces resize frame.
+    style=u.GetWindowLongW(hwnd,-16)
+    u.SetWindowLongW(hwnd,-16,style & ~0x00c40000)
+    u.SetWindowPos(hwnd,None,0,0,0,0,0x0027)
+    if u.GetWindowLongW(hwnd,-16)&0x00c00000:
+        return
+    last=[None]
+    def forma(event=None):
+        if event is not None and event.widget is not root:return
+        if root.state()=="iconic":return
+        rc=w.RECT()
+        if not u.GetWindowRect(hwnd,ctypes.byref(rc)):return
+        key=(rc.right-rc.left,rc.bottom-rc.top,root.state())
+        if key==last[0]:return
+        last[0]=key
+        if key[2]=="zoomed":
+            u.SetWindowRgn(hwnd,None,True);return
+        if min(key[:2])<32:return
+        region=g.CreateRoundRectRgn(0,0,key[0]+1,key[1]+1,28,28)
+        if region and not u.SetWindowRgn(hwnd,region,True):g.DeleteObject(region)
+    def maximizar():
+        root.state("normal" if root.state()=="zoomed" else "zoomed")
+        root.after_idle(forma)
+    def arrastar(event):
+        u.ReleaseCapture()
+        u.SendMessageW(hwnd,0x00A1,2,0)
+    titulo.configure(cursor="fleur")
+    titulo.bind("<ButtonPress-1>",arrastar,add="+")
+    # Labels remain part of the existing toolbar; no extra title row.
+    for name,text,cmd in (("Fechar","×",root.destroy),("Maximizar","□",maximizar),("Minimizar","−",root.iconify)):
+        b=ttk.Button(barra,text=text,width=3,command=cmd,takefocus=True)
+        b.pack(side="right",padx=2)
+    grip=tk.Label(root,text="◢",fg="#22D3EE",bg="#0A1428",cursor="size_nw_se",font=("Segoe UI",10))
+    grip.place(relx=1,rely=1,anchor="se")
+    resize_start=[None]
+    def iniciar_resize(event):
+        if root.state()!="zoomed":resize_start[0]=(event.x_root,event.y_root,root.winfo_width(),root.winfo_height())
+    def mover_resize(event):
+        if resize_start[0] is None:return
+        x,y,ww,hh=resize_start[0];mw,mh=root.minsize()
+        root.geometry(f"{max(mw,ww+event.x_root-x)}x{max(mh,hh+event.y_root-y)}")
+    def terminar_resize(event):resize_start[0]=None
+    grip.bind("<ButtonPress-1>",iniciar_resize)
+    grip.bind("<B1-Motion>",mover_resize)
+    grip.bind("<ButtonRelease-1>",terminar_resize)
+    root.bind("<Configure>",forma,add="+")
+    root.bind("<Map>",forma,add="+")
+    forma()
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--autoteste",action="store_true")
@@ -61,7 +142,8 @@ def main():
     rede=Grafo(pasta/"experiencias.sqlite")
     estado={"original":None,"saida":None,"alvo":None,"receita":[],"fotos":[],"origem":None}
     barra=ttk.Frame(root);barra.pack(fill="x",padx=14,pady=10)
-    tk.Label(barra,text="FOTON Studio",font=("Segoe UI",18,"bold"),fg="#22D3EE",bg="#0A1428").pack(side="left",padx=12)
+    titulo=tk.Label(barra,text="FOTON Studio",font=("Segoe UI",18,"bold"),fg="#22D3EE",bg="#0A1428")
+    titulo.pack(side="left",padx=12)
     status=tk.StringVar(value="Abra uma imagem para começar.")
     centro=ttk.Frame(root);centro.pack(fill="both",expand=True,padx=14)
     controles=ttk.Frame(centro,width=220);controles.pack(side="right",fill="y",padx=(12,0))
@@ -236,5 +318,6 @@ def main():
         from .mesa_ajustes import abrir_mesa
         abrir_mesa(root,estado["saida"])
     ttk.Button(controles,text="Editor não destrutivo",command=ajustes).pack(fill="x",pady=6)
+    _integrar_janela(root,barra,titulo,tk,ttk)
     root.mainloop()
 if __name__=="__main__":main()
