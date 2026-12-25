@@ -1,0 +1,2003 @@
+{
+  "browser": "159.0.4402.55",
+  "os": "Windows-2022Server-10.0.20348-SP0",
+  "pins": {
+    "original/index.html": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+    "original/studio.js": "e11aa9b2f1a48988d3a498591a7c01b72fd6fa3ac83cf8049c1822da9d64b8b1",
+    "original/style.css": "2d49c55bbe505ce0d1ca03db79f9440c1ed0c51ed0d74970067e23d20e2d0dca",
+    "candidate/index.html": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+    "candidate/studio.js": "4a80b4fe3961f546c084f842d52187c3ee4f5a684b258b3e79135997ae65a42c",
+    "candidate/style.css": "28a3a64c9f2c4bb01d596bfe421b986c72185e20658695dfd988a1cd925072f5",
+    "assets/icone.svg": "8a33b2ac99fb078476e3740100dc45c8b64c5cca0cd780ff74297ff4a68ad2ed",
+    "assets/fixture.png": "4ce5bd5f5810c94a5f2e831ffe29212aba81e251092ae64963b366a3da9a7757",
+    "assets/reference.png": "adaf8ff5d3f0680b8f314478c37d09808c5bd05807e3bf0167c0baa90c383d20",
+    "assets/artifact.png": "62cfaff16974e9889d187fc6fea3055b7a02ed4e95442864e9768174c1096511"
+  },
+  "fixed_pins": {
+    "studio.js": "79f9bf59e5886afae00a76a5b9319106480803a496b5fb9104dbb468726b8741",
+    "style.css": "b89394bab14cc6d778fb051944cdd5ccbe4ee18d7e5e294ad08f03688f03e3bd"
+  },
+  "rows": [
+    {
+      "arm": "baseline",
+      "width": 320,
+      "height": 720,
+      "gates": {
+        "brush_state": false,
+        "wand_state": false,
+        "rows_nonoverlap": false,
+        "actual_geometry": true,
+        "wand_exact_mask": true,
+        "status_after_mask": false,
+        "lasso_keyboard_state": false,
+        "lasso_focus_preserved": false,
+        "brush_keyboard_state": false,
+        "brush_focus_preserved": false,
+        "selection_mask_preserved": true,
+        "actual_native_size": true,
+        "state_persists_zoom": false,
+        "disabled_declared": false,
+        "disabled_click_not_switch": false,
+        "mismatch_mask_rejected": true,
+        "reenabled": true,
+        "final_original_and_export": true,
+        "no_js_errors": true,
+        "no_external": true
+      },
+      "state": {
+        "first": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "wand": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "lasso": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: lasso \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "brush": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "disabled": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "recovered": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        }
+      },
+      "layout": {
+        ".toolbar": {
+          "top": 225.28125,
+          "bottom": 273.28125,
+          "left": 100.484375,
+          "right": 219.515625,
+          "width": 119.03125,
+          "height": 48,
+          "display": "flex"
+        },
+        ".editcanvas-viewport": {
+          "top": 293.015625,
+          "bottom": 517.640625,
+          "left": 24.625,
+          "right": 295.375,
+          "width": 270.75,
+          "height": 224.625,
+          "display": "block"
+        },
+        ".editor-zoom": {
+          "top": 504.40625,
+          "bottom": 538.40625,
+          "left": 8,
+          "right": 312,
+          "width": 304,
+          "height": 34,
+          "display": "flex"
+        },
+        ".status": {
+          "top": 530.59375,
+          "bottom": 562.59375,
+          "left": 0,
+          "right": 320,
+          "width": 320,
+          "height": 32,
+          "display": "block"
+        },
+        "#message": {
+          "top": 562.59375,
+          "bottom": 585.59375,
+          "left": 0,
+          "right": 320,
+          "width": 320,
+          "height": 23,
+          "display": "block"
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "baseline",
+      "width": 390,
+      "height": 844,
+      "gates": {
+        "brush_state": false,
+        "wand_state": false,
+        "rows_nonoverlap": false,
+        "actual_geometry": true,
+        "wand_exact_mask": true,
+        "status_after_mask": false,
+        "lasso_keyboard_state": false,
+        "lasso_focus_preserved": false,
+        "brush_keyboard_state": false,
+        "brush_focus_preserved": false,
+        "selection_mask_preserved": true,
+        "actual_native_size": true,
+        "state_persists_zoom": false,
+        "disabled_declared": false,
+        "disabled_click_not_switch": false,
+        "mismatch_mask_rejected": true,
+        "reenabled": true,
+        "final_original_and_export": true,
+        "no_js_errors": true,
+        "no_external": true
+      },
+      "state": {
+        "first": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "wand": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "lasso": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: lasso \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "brush": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "disabled": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "recovered": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        }
+      },
+      "layout": {
+        ".toolbar": {
+          "top": 179.71875,
+          "bottom": 227.71875,
+          "left": 135.484375,
+          "right": 254.515625,
+          "width": 119.03125,
+          "height": 48,
+          "display": "flex"
+        },
+        ".editcanvas-viewport": {
+          "top": 259.109375,
+          "bottom": 522.421875,
+          "left": 30.015625,
+          "right": 359.984375,
+          "width": 329.96875,
+          "height": 263.3125,
+          "display": "block"
+        },
+        ".editor-zoom": {
+          "top": 512.765625,
+          "bottom": 546.765625,
+          "left": 9.75,
+          "right": 380.25,
+          "width": 370.5,
+          "height": 34,
+          "display": "flex"
+        },
+        ".status": {
+          "top": 543.109375,
+          "bottom": 575.109375,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 32,
+          "display": "block"
+        },
+        "#message": {
+          "top": 575.109375,
+          "bottom": 598.109375,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 23,
+          "display": "block"
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "baseline",
+      "width": 800,
+      "height": 390,
+      "gates": {
+        "brush_state": false,
+        "wand_state": false,
+        "rows_nonoverlap": false,
+        "actual_geometry": true,
+        "wand_exact_mask": true,
+        "status_after_mask": false,
+        "lasso_keyboard_state": false,
+        "lasso_focus_preserved": false,
+        "brush_keyboard_state": false,
+        "brush_focus_preserved": false,
+        "selection_mask_preserved": true,
+        "actual_native_size": true,
+        "state_persists_zoom": false,
+        "disabled_declared": false,
+        "disabled_click_not_switch": false,
+        "mismatch_mask_rejected": true,
+        "reenabled": true,
+        "final_original_and_export": true,
+        "no_js_errors": true,
+        "no_external": true
+      },
+      "state": {
+        "first": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "wand": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "lasso": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: lasso \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "brush": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "disabled": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "recovered": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        }
+      },
+      "layout": {
+        ".toolbar": {
+          "top": 149.1875,
+          "bottom": 197.1875,
+          "left": 340.484375,
+          "right": 459.515625,
+          "width": 119.03125,
+          "height": 48,
+          "display": "flex"
+        },
+        ".editcanvas-viewport": {
+          "top": 208,
+          "bottom": 403,
+          "left": 61.59375,
+          "right": 738.40625,
+          "width": 676.8125,
+          "height": 195,
+          "display": "block"
+        },
+        ".editor-zoom": {
+          "top": 387,
+          "bottom": 421,
+          "left": 209,
+          "right": 591,
+          "width": 382,
+          "height": 34,
+          "display": "flex"
+        },
+        ".status": {
+          "top": 410,
+          "bottom": 442,
+          "left": 0,
+          "right": 800,
+          "width": 800,
+          "height": 32,
+          "display": "block"
+        },
+        "#message": {
+          "top": 442,
+          "bottom": 465,
+          "left": 0,
+          "right": 800,
+          "width": 800,
+          "height": 23,
+          "display": "block"
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "baseline",
+      "width": 801,
+      "height": 900,
+      "gates": {
+        "brush_state": false,
+        "wand_state": false,
+        "rows_nonoverlap": false,
+        "actual_geometry": true,
+        "wand_exact_mask": true,
+        "status_after_mask": false,
+        "lasso_keyboard_state": false,
+        "lasso_focus_preserved": false,
+        "brush_keyboard_state": false,
+        "brush_focus_preserved": false,
+        "selection_mask_preserved": true,
+        "actual_native_size": true,
+        "state_persists_zoom": false,
+        "disabled_declared": false,
+        "disabled_click_not_switch": false,
+        "mismatch_mask_rejected": true,
+        "reenabled": true,
+        "final_original_and_export": true,
+        "no_js_errors": true,
+        "no_external": true
+      },
+      "state": {
+        "first": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "wand": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "lasso": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: lasso \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "brush": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "disabled": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "recovered": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        }
+      },
+      "layout": {
+        ".toolbar": {
+          "top": 55.75,
+          "bottom": 103.75,
+          "left": 303.734375,
+          "right": 422.765625,
+          "width": 119.03125,
+          "height": 48,
+          "display": "flex"
+        },
+        ".editcanvas-viewport": {
+          "top": 216.640625,
+          "bottom": 718.328125,
+          "left": 140.640625,
+          "right": 585.875,
+          "width": 445.234375,
+          "height": 501.6875,
+          "display": "block"
+        },
+        ".editor-zoom": {
+          "top": 795.453125,
+          "bottom": 839.453125,
+          "left": 172.25,
+          "right": 554.25,
+          "width": 382,
+          "height": 44,
+          "display": "flex"
+        },
+        ".status": {
+          "top": 868,
+          "bottom": 900,
+          "left": 100.125,
+          "right": 626.390625,
+          "width": 526.265625,
+          "height": 32,
+          "display": "block"
+        },
+        "#message": {
+          "top": 877,
+          "bottom": 900,
+          "left": 100.125,
+          "right": 626.390625,
+          "width": 526.265625,
+          "height": 23,
+          "display": "block"
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "baseline",
+      "width": 1440,
+      "height": 900,
+      "gates": {
+        "brush_state": false,
+        "wand_state": false,
+        "rows_nonoverlap": false,
+        "actual_geometry": true,
+        "wand_exact_mask": true,
+        "status_after_mask": false,
+        "lasso_keyboard_state": false,
+        "lasso_focus_preserved": false,
+        "brush_keyboard_state": false,
+        "brush_focus_preserved": false,
+        "selection_mask_preserved": true,
+        "actual_native_size": true,
+        "state_persists_zoom": false,
+        "disabled_declared": false,
+        "disabled_click_not_switch": false,
+        "mismatch_mask_rejected": true,
+        "reenabled": true,
+        "final_original_and_export": true,
+        "no_js_errors": true,
+        "no_external": true
+      },
+      "state": {
+        "first": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "wand": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "lasso": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: lasso \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "brush": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "disabled": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "recovered": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        }
+      },
+      "layout": {
+        ".toolbar": {
+          "top": 55.75,
+          "bottom": 103.75,
+          "left": 593.53125,
+          "right": 712.5625,
+          "width": 119.03125,
+          "height": 48,
+          "display": "flex"
+        },
+        ".editcanvas-viewport": {
+          "top": 216.640625,
+          "bottom": 718.328125,
+          "left": 252.84375,
+          "right": 1053.25,
+          "width": 800.40625,
+          "height": 501.6875,
+          "display": "block"
+        },
+        ".editor-zoom": {
+          "top": 795.453125,
+          "bottom": 839.453125,
+          "left": 462.046875,
+          "right": 844.046875,
+          "width": 382,
+          "height": 44,
+          "display": "flex"
+        },
+        ".status": {
+          "top": 868,
+          "bottom": 900,
+          "left": 180,
+          "right": 1126.09375,
+          "width": 946.09375,
+          "height": 32,
+          "display": "block"
+        },
+        "#message": {
+          "top": 877,
+          "bottom": 900,
+          "left": 180,
+          "right": 1126.09375,
+          "width": 946.09375,
+          "height": 23,
+          "display": "block"
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "fixed",
+      "width": 320,
+      "height": 720,
+      "gates": {
+        "brush_state": true,
+        "wand_state": true,
+        "rows_nonoverlap": true,
+        "actual_geometry": true,
+        "wand_exact_mask": true,
+        "status_after_mask": true,
+        "lasso_keyboard_state": true,
+        "lasso_focus_preserved": true,
+        "brush_keyboard_state": true,
+        "brush_focus_preserved": true,
+        "selection_mask_preserved": true,
+        "actual_native_size": true,
+        "state_persists_zoom": true,
+        "disabled_declared": true,
+        "disabled_click_not_switch": true,
+        "mismatch_mask_rejected": true,
+        "reenabled": true,
+        "final_original_and_export": true,
+        "no_js_errors": true,
+        "no_external": true
+      },
+      "state": {
+        "first": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "wand": {
+          "active": [
+            "wand"
+          ],
+          "pressed": [
+            "wand"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgb(60, 77, 98)",
+            "brush": "rgba(0, 0, 0, 0)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "wand",
+          "layerDisabled": false
+        },
+        "lasso": {
+          "active": [
+            "lasso"
+          ],
+          "pressed": [
+            "lasso"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: lasso \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgb(60, 77, 98)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgba(0, 0, 0, 0)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "lasso",
+          "layerDisabled": false
+        },
+        "brush": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "brush",
+          "layerDisabled": false
+        },
+        "disabled": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado \u00b7 M\u00e1scara indispon\u00edvel",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            true,
+            true,
+            true
+          ],
+          "focus": null,
+          "layerDisabled": true
+        },
+        "recovered": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        }
+      },
+      "layout": {
+        ".toolbar": {
+          "top": 225,
+          "bottom": 273,
+          "left": 100.484375,
+          "right": 219.515625,
+          "width": 119.03125,
+          "height": 48,
+          "display": "flex"
+        },
+        ".editcanvas-viewport": {
+          "top": 281,
+          "bottom": 480.59375,
+          "left": 24.625,
+          "right": 295.375,
+          "width": 270.75,
+          "height": 199.59375,
+          "display": "block"
+        },
+        ".editor-zoom": {
+          "top": 488.59375,
+          "bottom": 522.59375,
+          "left": 77.921875,
+          "right": 242.0625,
+          "width": 164.140625,
+          "height": 34,
+          "display": "flex"
+        },
+        ".status": {
+          "top": 530.59375,
+          "bottom": 562.59375,
+          "left": 0,
+          "right": 320,
+          "width": 320,
+          "height": 32,
+          "display": "block"
+        },
+        "#message": {
+          "top": 562.59375,
+          "bottom": 585.59375,
+          "left": 0,
+          "right": 320,
+          "width": 320,
+          "height": 23,
+          "display": "block"
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "fixed",
+      "width": 390,
+      "height": 844,
+      "gates": {
+        "brush_state": true,
+        "wand_state": true,
+        "rows_nonoverlap": true,
+        "actual_geometry": true,
+        "wand_exact_mask": true,
+        "status_after_mask": true,
+        "lasso_keyboard_state": true,
+        "lasso_focus_preserved": true,
+        "brush_keyboard_state": true,
+        "brush_focus_preserved": true,
+        "selection_mask_preserved": true,
+        "actual_native_size": true,
+        "state_persists_zoom": true,
+        "disabled_declared": true,
+        "disabled_click_not_switch": true,
+        "mismatch_mask_rejected": true,
+        "reenabled": true,
+        "final_original_and_export": true,
+        "no_js_errors": true,
+        "no_external": true
+      },
+      "state": {
+        "first": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "wand": {
+          "active": [
+            "wand"
+          ],
+          "pressed": [
+            "wand"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgb(60, 77, 98)",
+            "brush": "rgba(0, 0, 0, 0)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "wand",
+          "layerDisabled": false
+        },
+        "lasso": {
+          "active": [
+            "lasso"
+          ],
+          "pressed": [
+            "lasso"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: lasso \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgb(60, 77, 98)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgba(0, 0, 0, 0)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "lasso",
+          "layerDisabled": false
+        },
+        "brush": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "brush",
+          "layerDisabled": false
+        },
+        "disabled": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado \u00b7 M\u00e1scara indispon\u00edvel",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            true,
+            true,
+            true
+          ],
+          "focus": null,
+          "layerDisabled": true
+        },
+        "recovered": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        }
+      },
+      "layout": {
+        ".toolbar": {
+          "top": 178,
+          "bottom": 226,
+          "left": 135.484375,
+          "right": 254.515625,
+          "width": 119.03125,
+          "height": 48,
+          "display": "flex"
+        },
+        ".editcanvas-viewport": {
+          "top": 234,
+          "bottom": 493.109375,
+          "left": 30.015625,
+          "right": 359.984375,
+          "width": 329.96875,
+          "height": 259.109375,
+          "display": "block"
+        },
+        ".editor-zoom": {
+          "top": 501.109375,
+          "bottom": 535.109375,
+          "left": 112.921875,
+          "right": 277.0625,
+          "width": 164.140625,
+          "height": 34,
+          "display": "flex"
+        },
+        ".status": {
+          "top": 543.109375,
+          "bottom": 575.109375,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 32,
+          "display": "block"
+        },
+        "#message": {
+          "top": 575.109375,
+          "bottom": 598.109375,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 23,
+          "display": "block"
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "fixed",
+      "width": 800,
+      "height": 390,
+      "gates": {
+        "brush_state": true,
+        "wand_state": true,
+        "rows_nonoverlap": true,
+        "actual_geometry": true,
+        "wand_exact_mask": true,
+        "status_after_mask": true,
+        "lasso_keyboard_state": true,
+        "lasso_focus_preserved": true,
+        "brush_keyboard_state": true,
+        "brush_focus_preserved": true,
+        "selection_mask_preserved": true,
+        "actual_native_size": true,
+        "state_persists_zoom": true,
+        "disabled_declared": true,
+        "disabled_click_not_switch": true,
+        "mismatch_mask_rejected": true,
+        "reenabled": true,
+        "final_original_and_export": true,
+        "no_js_errors": true,
+        "no_external": true
+      },
+      "state": {
+        "first": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "wand": {
+          "active": [
+            "wand"
+          ],
+          "pressed": [
+            "wand"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgb(60, 77, 98)",
+            "brush": "rgba(0, 0, 0, 0)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "wand",
+          "layerDisabled": false
+        },
+        "lasso": {
+          "active": [
+            "lasso"
+          ],
+          "pressed": [
+            "lasso"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: lasso \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgb(60, 77, 98)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgba(0, 0, 0, 0)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "lasso",
+          "layerDisabled": false
+        },
+        "brush": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "brush",
+          "layerDisabled": false
+        },
+        "disabled": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado \u00b7 M\u00e1scara indispon\u00edvel",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            true,
+            true,
+            true
+          ],
+          "focus": null,
+          "layerDisabled": true
+        },
+        "recovered": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        }
+      },
+      "layout": {
+        ".toolbar": {
+          "top": 150,
+          "bottom": 198,
+          "left": 340.484375,
+          "right": 459.515625,
+          "width": 119.03125,
+          "height": 48,
+          "display": "flex"
+        },
+        ".editcanvas-viewport": {
+          "top": 206,
+          "bottom": 360,
+          "left": 61.59375,
+          "right": 738.40625,
+          "width": 676.8125,
+          "height": 154,
+          "display": "block"
+        },
+        ".editor-zoom": {
+          "top": 368,
+          "bottom": 402,
+          "left": 317.921875,
+          "right": 482.0625,
+          "width": 164.140625,
+          "height": 34,
+          "display": "flex"
+        },
+        ".status": {
+          "top": 410,
+          "bottom": 442,
+          "left": 0,
+          "right": 800,
+          "width": 800,
+          "height": 32,
+          "display": "block"
+        },
+        "#message": {
+          "top": 442,
+          "bottom": 465,
+          "left": 0,
+          "right": 800,
+          "width": 800,
+          "height": 23,
+          "display": "block"
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "fixed",
+      "width": 801,
+      "height": 900,
+      "gates": {
+        "brush_state": true,
+        "wand_state": true,
+        "rows_nonoverlap": true,
+        "actual_geometry": true,
+        "wand_exact_mask": true,
+        "status_after_mask": true,
+        "lasso_keyboard_state": true,
+        "lasso_focus_preserved": true,
+        "brush_keyboard_state": true,
+        "brush_focus_preserved": true,
+        "selection_mask_preserved": true,
+        "actual_native_size": true,
+        "state_persists_zoom": true,
+        "disabled_declared": true,
+        "disabled_click_not_switch": true,
+        "mismatch_mask_rejected": true,
+        "reenabled": true,
+        "final_original_and_export": true,
+        "no_js_errors": true,
+        "no_external": true
+      },
+      "state": {
+        "first": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "wand": {
+          "active": [
+            "wand"
+          ],
+          "pressed": [
+            "wand"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgb(60, 77, 98)",
+            "brush": "rgba(0, 0, 0, 0)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "wand",
+          "layerDisabled": false
+        },
+        "lasso": {
+          "active": [
+            "lasso"
+          ],
+          "pressed": [
+            "lasso"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: lasso \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgb(60, 77, 98)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgba(0, 0, 0, 0)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "lasso",
+          "layerDisabled": false
+        },
+        "brush": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "brush",
+          "layerDisabled": false
+        },
+        "disabled": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado \u00b7 M\u00e1scara indispon\u00edvel",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            true,
+            true,
+            true
+          ],
+          "focus": null,
+          "layerDisabled": true
+        },
+        "recovered": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        }
+      },
+      "layout": {
+        ".toolbar": {
+          "top": 43,
+          "bottom": 91,
+          "left": 303.734375,
+          "right": 422.765625,
+          "width": 119.03125,
+          "height": 48,
+          "display": "flex"
+        },
+        ".editcanvas-viewport": {
+          "top": 99,
+          "bottom": 785,
+          "left": 140.640625,
+          "right": 585.875,
+          "width": 445.234375,
+          "height": 686,
+          "display": "block"
+        },
+        ".editor-zoom": {
+          "top": 793,
+          "bottom": 837,
+          "left": 277.6875,
+          "right": 448.828125,
+          "width": 171.140625,
+          "height": 44,
+          "display": "flex"
+        },
+        ".status": {
+          "top": 845,
+          "bottom": 877,
+          "left": 100.125,
+          "right": 626.390625,
+          "width": 526.265625,
+          "height": 32,
+          "display": "block"
+        },
+        "#message": {
+          "top": 877,
+          "bottom": 900,
+          "left": 100.125,
+          "right": 626.390625,
+          "width": 526.265625,
+          "height": 23,
+          "display": "block"
+        }
+      },
+      "errors": []
+    },
+    {
+      "arm": "fixed",
+      "width": 1440,
+      "height": 900,
+      "gates": {
+        "brush_state": true,
+        "wand_state": true,
+        "rows_nonoverlap": true,
+        "actual_geometry": true,
+        "wand_exact_mask": true,
+        "status_after_mask": true,
+        "lasso_keyboard_state": true,
+        "lasso_focus_preserved": true,
+        "brush_keyboard_state": true,
+        "brush_focus_preserved": true,
+        "selection_mask_preserved": true,
+        "actual_native_size": true,
+        "state_persists_zoom": true,
+        "disabled_declared": true,
+        "disabled_click_not_switch": true,
+        "mismatch_mask_rejected": true,
+        "reenabled": true,
+        "final_original_and_export": true,
+        "no_js_errors": true,
+        "no_external": true
+      },
+      "state": {
+        "first": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        },
+        "wand": {
+          "active": [
+            "wand"
+          ],
+          "pressed": [
+            "wand"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: wand \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgb(60, 77, 98)",
+            "brush": "rgba(0, 0, 0, 0)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "wand",
+          "layerDisabled": false
+        },
+        "lasso": {
+          "active": [
+            "lasso"
+          ],
+          "pressed": [
+            "lasso"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: lasso \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgb(60, 77, 98)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgba(0, 0, 0, 0)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "lasso",
+          "layerDisabled": false
+        },
+        "brush": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": "brush",
+          "layerDisabled": false
+        },
+        "disabled": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado \u00b7 M\u00e1scara indispon\u00edvel",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            true,
+            true,
+            true
+          ],
+          "focus": null,
+          "layerDisabled": true
+        },
+        "recovered": {
+          "active": [
+            "brush"
+          ],
+          "pressed": [
+            "brush"
+          ],
+          "status": "8-bit RGB \u00b7 Sele\u00e7\u00e3o: brush \u00b7 Original preservado",
+          "colors": {
+            "lasso": "rgba(0, 0, 0, 0)",
+            "wand": "rgba(0, 0, 0, 0)",
+            "brush": "rgb(60, 77, 98)"
+          },
+          "disabled": [
+            false,
+            false,
+            false
+          ],
+          "focus": null,
+          "layerDisabled": false
+        }
+      },
+      "layout": {
+        ".toolbar": {
+          "top": 43,
+          "bottom": 91,
+          "left": 593.53125,
+          "right": 712.5625,
+          "width": 119.03125,
+          "height": 48,
+          "display": "flex"
+        },
+        ".editcanvas-viewport": {
+          "top": 99,
+          "bottom": 785,
+          "left": 252.84375,
+          "right": 1053.25,
+          "width": 800.40625,
+          "height": 686,
+          "display": "block"
+        },
+        ".editor-zoom": {
+          "top": 793,
+          "bottom": 837,
+          "left": 567.46875,
+          "right": 738.609375,
+          "width": 171.140625,
+          "height": 44,
+          "display": "flex"
+        },
+        ".status": {
+          "top": 845,
+          "bottom": 877,
+          "left": 180,
+          "right": 1126.09375,
+          "width": 946.09375,
+          "height": 32,
+          "display": "block"
+        },
+        "#message": {
+          "top": 877,
+          "bottom": 900,
+          "left": 180,
+          "right": 1126.09375,
+          "width": 946.09375,
+          "height": 23,
+          "display": "block"
+        }
+      },
+      "errors": []
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "pass": 45,
+      "total": 100
+    },
+    "fixed": {
+      "pass": 100,
+      "total": 100
+    }
+  },
+  "scope": "Real Edge UI against loopback fixture only, no product processing, source QA3146 archived."
+}

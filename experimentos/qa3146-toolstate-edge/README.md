@@ -1,0 +1,16 @@
+# FOTON QA3146 — estado de ferramentas e layout do editor (candidata separada)
+
+## Diagnóstico e correção
+A fonte arquivada QA3146, commit `29153231b6dfc79798454d10f6102ef2af3334b0`, preserva os resultados de geometria anteriores. A marca `active` estava codificada no botão Pincel mesmo quando `tool` já era Wand ou Lasso. A reconstrução do DOM a cada seleção também removia o foco. As barras absolutas de zoom e status se sobrepunham ao viewport; a mensagem podia cobrir o status.
+
+O par de arquivos em `fixed/` é uma sobreposição isolada do HTML e ativos QA3146 existentes. A seleção deriva classe, `aria-pressed` e status do estado único; a troca não destrói a geometria nem o foco. Os controles de máscara ficam desabilitados enquanto a imagem não está pronta ou as dimensões são incompatíveis; reabilitam na geometria alinhada. A área do editor agora usa linhas Grid separadas para ferramentas, viewport, zoom, status e mensagem; a altura mínima móvel anterior permanece.
+
+## Prova real
+- [CI Windows Edge](https://github.com/douglascorreacavasso/FOTON-Studio-Est-dio-de-Efeitos-e-Mimetismo-Fotogr-fico/actions/runs/51788707571), execução no commit `55b00160c707da7c78912849e682444d29f8a387`, Edge 159.0.4402.55, Windows Server 2022, Python 3.12.10. Dez pins da fonte/ativos arquivados e dois hashes da sobreposição conferidos. Artefato 17849509556, SHA-256 `f97bf133ccbffd34f648e0e002f5b25a3b67f1e0d730a13994df17e65c7074b9` verificado independentemente.
+- 100 verificações compartilhadas, baseline arquivado 45/100, candidata 100/100. Cinco dimensões de viewport 320×720, 390×844, 800×390, 801×900 e 1440×900. São 20 verificações por largura, não 100 funções distintas.
+- À largura 390, a baseline exibiu Pincel realçado (rgb60,77,98), com texto Seleção: wand e sem atributo aria-pressed. Candidata exibe somente Varinha realçada e aria-pressed=true. Zoom baseline sobrepôs 9,66 px do viewport e 3,66 px do status; candidata tem intervalos de 8 px entre viewport/zoom/status. Capturas reais de ambos os braços em cinco larguras arquivadas em `proof/`.
+- Pointer Varinha, Enter Laço, Espaço Pincel, foco mantido, máscara nativa com alfa exato e original/exportação PNG preservados; zoom 100%/ajuste, incompatibilidade de dimensão com controle desabilitado e rejeição do clique, reimport com reabilitação. Zero POST do fixture e zero requisições externas/erros JS observados.
+- Primeira CI 51788557778 (commit 48ce9937e18877905a9234c50b8eb96bdc6b1cb0) parou na primeira baseline por reimportar o mesmo arquivo sem evento change. Preservado screenshot da baseline `negative-baseline-320-wand.png` (ZIP confirmado SHA 62b62e135247e6655ac19815aacc20ad0b959863e0a1c00d5db6b2b9e08799cc; não conta na aprovação). Harness corrigido usando o mesmo conteúdo com novo nome; CSS adicional preservou altura mínima móvel de 300px. Nenhuma alteração no produto estável.
+
+## Limites
+Servidor fixture local e imagens sintéticas próprias; não comprova backend real, aplicação de ajustes, todas as funções de máscara (traçado de laço/pincel/cancelamento), todas as bancadas, executável, aprovação estética ou PC físico. Não mesclar com QA315.3, não instalar. A candidata apenas corrige o estado visual/semântico e a sobreposição descrita, não substitui a prova anterior.
