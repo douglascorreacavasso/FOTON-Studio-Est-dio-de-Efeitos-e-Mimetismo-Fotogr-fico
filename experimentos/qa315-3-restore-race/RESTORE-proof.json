@@ -1,0 +1,231 @@
+{
+  "scope": "Node VM controlled asynchronous event order only; not actual GUI/EXE",
+  "sourceSha256": "f47d3f2d854a9237efb035df69cfb966c47a5f10bbcaba5a68dcc8a18d41a1bf",
+  "patchedSha256": "f77091146790a0d4a2c3f88ec769ef6ad48baf7213d1d50433262017913017ad",
+  "baseline": [
+    {
+      "kind": "control",
+      "before": {
+        "original": "ORIGINAL",
+        "result": "PREVIOUS",
+        "mask": "MASK",
+        "history": [
+          {
+            "label": "prior",
+            "image": "ORIGINAL"
+          }
+        ]
+      },
+      "after": {
+        "original": "ORIGINAL",
+        "result": "LATE_RESULT",
+        "mask": "MASK",
+        "history": [
+          {
+            "label": "prior",
+            "image": "ORIGINAL"
+          },
+          {
+            "label": "Ajuste aplicado",
+            "image": "PREVIOUS"
+          }
+        ],
+        "busy": false
+      },
+      "originalPreserved": true,
+      "resultCorrect": true,
+      "historyCorrect": true,
+      "maskCorrect": true,
+      "busyReleased": true,
+      "requests": 1
+    },
+    {
+      "kind": "restore",
+      "before": {
+        "original": "ORIGINAL",
+        "result": "ORIGINAL",
+        "mask": null,
+        "history": []
+      },
+      "after": {
+        "original": "ORIGINAL",
+        "result": "LATE_RESULT",
+        "mask": null,
+        "history": [
+          {
+            "label": "Ajuste aplicado",
+            "image": "PREVIOUS"
+          }
+        ],
+        "busy": false
+      },
+      "originalPreserved": true,
+      "resultCorrect": false,
+      "historyCorrect": false,
+      "maskCorrect": true,
+      "busyReleased": true,
+      "requests": 1
+    },
+    {
+      "kind": "original",
+      "before": {
+        "original": "ORIGINAL",
+        "result": "ORIGINAL",
+        "mask": null,
+        "history": []
+      },
+      "after": {
+        "original": "ORIGINAL",
+        "result": "LATE_RESULT",
+        "mask": null,
+        "history": [
+          {
+            "label": "Ajuste aplicado",
+            "image": "PREVIOUS"
+          }
+        ],
+        "busy": false
+      },
+      "originalPreserved": true,
+      "resultCorrect": false,
+      "historyCorrect": false,
+      "maskCorrect": true,
+      "busyReleased": true,
+      "requests": 1
+    },
+    {
+      "kind": "undo",
+      "before": {
+        "original": "ORIGINAL",
+        "result": "ORIGINAL",
+        "mask": "MASK",
+        "history": []
+      },
+      "after": {
+        "original": "ORIGINAL",
+        "result": "LATE_RESULT",
+        "mask": "MASK",
+        "history": [
+          {
+            "label": "Ajuste aplicado",
+            "image": "PREVIOUS"
+          }
+        ],
+        "busy": false
+      },
+      "originalPreserved": true,
+      "resultCorrect": false,
+      "historyCorrect": false,
+      "maskCorrect": true,
+      "busyReleased": true,
+      "requests": 1
+    }
+  ],
+  "candidate": [
+    {
+      "kind": "control",
+      "before": {
+        "original": "ORIGINAL",
+        "result": "PREVIOUS",
+        "mask": "MASK",
+        "history": [
+          {
+            "label": "prior",
+            "image": "ORIGINAL"
+          }
+        ]
+      },
+      "after": {
+        "original": "ORIGINAL",
+        "result": "LATE_RESULT",
+        "mask": "MASK",
+        "history": [
+          {
+            "label": "prior",
+            "image": "ORIGINAL"
+          },
+          {
+            "label": "Ajuste aplicado",
+            "image": "PREVIOUS"
+          }
+        ],
+        "busy": false
+      },
+      "originalPreserved": true,
+      "resultCorrect": true,
+      "historyCorrect": true,
+      "maskCorrect": true,
+      "busyReleased": true,
+      "requests": 1
+    },
+    {
+      "kind": "restore",
+      "before": {
+        "original": "ORIGINAL",
+        "result": "ORIGINAL",
+        "mask": null,
+        "history": []
+      },
+      "after": {
+        "original": "ORIGINAL",
+        "result": "ORIGINAL",
+        "mask": null,
+        "history": [],
+        "busy": false
+      },
+      "originalPreserved": true,
+      "resultCorrect": true,
+      "historyCorrect": true,
+      "maskCorrect": true,
+      "busyReleased": true,
+      "requests": 1
+    },
+    {
+      "kind": "original",
+      "before": {
+        "original": "ORIGINAL",
+        "result": "ORIGINAL",
+        "mask": null,
+        "history": []
+      },
+      "after": {
+        "original": "ORIGINAL",
+        "result": "ORIGINAL",
+        "mask": null,
+        "history": [],
+        "busy": false
+      },
+      "originalPreserved": true,
+      "resultCorrect": true,
+      "historyCorrect": true,
+      "maskCorrect": true,
+      "busyReleased": true,
+      "requests": 1
+    },
+    {
+      "kind": "undo",
+      "before": {
+        "original": "ORIGINAL",
+        "result": "ORIGINAL",
+        "mask": "MASK",
+        "history": []
+      },
+      "after": {
+        "original": "ORIGINAL",
+        "result": "ORIGINAL",
+        "mask": "MASK",
+        "history": [],
+        "busy": false
+      },
+      "originalPreserved": true,
+      "resultCorrect": true,
+      "historyCorrect": true,
+      "maskCorrect": true,
+      "busyReleased": true,
+      "requests": 1
+    }
+  ],
+  "baselinePassed": 14,
+  "candidatePassed": 20,
+  "total": 20
+}
