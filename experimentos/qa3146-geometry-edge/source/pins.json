@@ -1,0 +1,12 @@
+{
+  "original/index.html": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+  "original/studio.js": "e11aa9b2f1a48988d3a498591a7c01b72fd6fa3ac83cf8049c1822da9d64b8b1",
+  "original/style.css": "2d49c55bbe505ce0d1ca03db79f9440c1ed0c51ed0d74970067e23d20e2d0dca",
+  "candidate/index.html": "3baa4c912d7f19402fa21626d4dc3ea419105a63bdbadbf68f90e5b059723c4f",
+  "candidate/studio.js": "4a80b4fe3961f546c084f842d52187c3ee4f5a684b258b3e79135997ae65a42c",
+  "candidate/style.css": "28a3a64c9f2c4bb01d596bfe421b986c72185e20658695dfd988a1cd925072f5",
+  "assets/icone.svg": "8a33b2ac99fb078476e3740100dc45c8b64c5cca0cd780ff74297ff4a68ad2ed",
+  "assets/fixture.png": "4ce5bd5f5810c94a5f2e831ffe29212aba81e251092ae64963b366a3da9a7757",
+  "assets/reference.png": "adaf8ff5d3f0680b8f314478c37d09808c5bd05807e3bf0167c0baa90c383d20",
+  "assets/artifact.png": "62cfaff16974e9889d187fc6fea3055b7a02ed4e95442864e9768174c1096511"
+}

@@ -1,0 +1,30 @@
+name: FOTON QA3146 real geometry Edge
+on:
+  push:
+    branches: ["candidate/qa3146-geometry-edge-20261225"]
+    paths:
+      - ".github/workflows/foton-qa3146-edge.yml"
+      - "experimentos/qa3146-geometry-edge/**"
+permissions:
+  contents: read
+jobs:
+  edge-real:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            experimentos/qa3146-geometry-edge
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "Pillow>=10.4,<13" "playwright>=1.49,<2"
+      - name: Real geometry and project mask tests
+        run: python experimentos/qa3146-geometry-edge/test_edge.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foton-qa3146-edge-proof
+          path: experimentos/qa3146-geometry-edge/proof-output/
+          retention-days: 3
