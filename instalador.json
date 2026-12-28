@@ -2,7 +2,7 @@
   "app_id": "FotonStudio.Editor",
   "nome": "FOTON Studio",
   "versao_arquivo": "VERSION",
-  "versao": "0.11.0",
+  "versao": "0.12.0",
   "modo": "python",
   "executavel": "FotonStudio.exe",
   "pasta": "FotonStudio",
@@ -10,16 +10,17 @@
   "webview2": false,
   "python": {
     "entrada": "foton_launcher.py",
-    "requirements": "requirements-visao.txt",
+    "requirements": "requirements-build-lock.txt",
     "janela": true,
-    "preparar_modulo": "ferramentas.gerar_identidade",
+    "preparar_modulo": "",
     "coletar": [
       "skimage"
     ],
     "dados": [
       "identidade_visual;identidade_visual",
       "app/cain-r19;app/cain-r19",
-      "app/cain_runner.cjs;app"
+      "app/cain_runner.cjs;app",
+      "app/cain-r24;app/cain-r24"
     ]
   },
   "teste_fumaca": {

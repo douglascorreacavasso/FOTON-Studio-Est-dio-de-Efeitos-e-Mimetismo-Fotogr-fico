@@ -18,7 +18,7 @@ def smoke(destino):
     if abs(m["ssim"]-1)>1e-9 or m["delta_e_2000_medio"]>1e-9:
         raise RuntimeError("Falha nas métricas ópticas")
     with Path(destino).open("x",encoding="utf-8") as f:
-        json.dump({"ok":True,"versao":"0.11.0","motores":deps,"metricas":m},f,ensure_ascii=False)
+        json.dump({"ok":True,"versao":"0.12.0","motores":deps,"metricas":m},f,ensure_ascii=False)
 def qa_runtime(destino):
     from PIL import Image,ImageDraw
     from app import visao,creative,effects
@@ -36,9 +36,9 @@ def qa_runtime(destino):
     assert rejected==3
     z=Image.new("RGBA",(128,96));z.putdata([(40+(x+y)%130,50+(x*2+y)%125,70+(x+2*y)%110,255) for y in range(96) for x in range(128)])
     ImageDraw.Draw(z).ellipse((20,20,100,80),fill=(95,148,188,255));before=hash_image(z)
-    q=creative.propose(z);assert q["status"]=="proposals" and len(q["proposals"])>=2 and q["baseline"]["evaluation_count"]==q["creative_evaluation_count"]==12 and hash_image(z)==before
+    q=creative.propose(z);assert q["planning_engine"]=="CAIN R24" and q["status"]=="proposals" and len(q["proposals"])>=2 and q["baseline"]["evaluation_count"]==q["creative_evaluation_count"]==12 and hash_image(z)==before
     for r in q["proposals"]:assert hash_image(effects.aplicar(z,r["recipe"]))==r["output_sha"] and r["gate"]["pass"]
-    out={"ok":True,"versao":"0.11.0","five_optical_tests":{"identidade":True,"mudanca":True,"analisar":True,"filtros":True,"rejeicoes":True},"optical_identity":id,"optical_negative":change,"rejected_inputs":rejected,"cain_proposals":len(q["proposals"]),"cain_families":q["selected_structural_families"],"cain_gate_receipt":q["gate_proof"]["gateReceipt"],"same_budget":12,"original_unchanged":True,"no_training":True}
+    out={"ok":True,"versao":"0.12.0","five_optical_tests":{"identidade":True,"mudanca":True,"analisar":True,"filtros":True,"rejeicoes":True},"optical_identity":id,"optical_negative":change,"rejected_inputs":rejected,"planning_engine":q["planning_engine"],"planning_receipts":q["planning_receipts"],"cain_proposals":len(q["proposals"]),"cain_families":q["selected_structural_families"],"cain_gate_receipt":q["gate_proof"]["gateReceipt"],"same_budget":12,"original_unchanged":True,"no_training":True}
     with Path(destino).open("x",encoding="utf8") as f:json.dump(out,f,ensure_ascii=False,indent=2)
 
 if __name__=="__main__":

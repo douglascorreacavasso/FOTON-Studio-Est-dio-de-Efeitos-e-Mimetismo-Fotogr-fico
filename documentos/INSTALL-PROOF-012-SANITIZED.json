@@ -1,0 +1,36 @@
+{
+  "version": "0.12.0",
+  "installer_sha": "a372bdac3280258fdf3806b6c270418776019034fbe308fb1863d6b8a9b13309",
+  "exe_sha": "d3492aa000845a6709d5a3269767fb5de6f665d4105365cebe8f42e239821cd7",
+  "payload_files_verified": 1777,
+  "backup_manifest_sha": "1325904cdce599464ec9cd8f01ac43c8c348331b29144213d537e49c169d5f18",
+  "runnable_rollback_verified": true,
+  "original_profile_identical_except_standard_updater_log": true,
+  "updater_task_preserved": true,
+  "db_file_and_row_counts_identical": true,
+  "ci_frozen_receipt_verified": true,
+  "registered_windows_version": "0.12.0",
+  "no_reboot": true,
+  "no_live_process_started": true,
+  "synthetic_runtime_qa": {
+    "ok": true,
+    "five_optical_tests": {
+      "identidade": true,
+      "mudanca": true,
+      "analisar": true,
+      "filtros": true,
+      "rejeicoes": true
+    },
+    "rejected_inputs": 3,
+    "planning_engine": "CAIN R24",
+    "cain_proposals": 3,
+    "cain_families": [
+      "Cor e definição",
+      "Tom e cor",
+      "Tom e definição"
+    ],
+    "same_budget": 12,
+    "original_unchanged": true,
+    "no_training": true
+  }
+}
