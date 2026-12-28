@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve exact pinned CAIN bytes on every checkout.
+app/cain-r19/** -text

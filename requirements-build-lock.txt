@@ -1,0 +1,16 @@
+altgraph==0.17.5
+ImageIO==2.39.0
+lazy-loader==0.6
+networkx==3.7
+numpy==2.2.6
+opencv-python-headless==4.12.0.88
+packaging==26.4
+pefile==2024.8.26
+pillow==12.1.1
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+pywin32-ctypes==0.2.3
+scikit-image==0.25.2
+scipy==1.18.1
+setuptools==84.2.1
+tifffile==2026.12.12

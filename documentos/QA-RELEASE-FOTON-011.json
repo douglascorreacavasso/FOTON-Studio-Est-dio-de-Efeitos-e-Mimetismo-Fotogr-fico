@@ -1,0 +1,189 @@
+{
+  "version": "0.11.0",
+  "installer_sha": "c3537e19beb44efa492af5bf09bc572d82a3b80c626489b0526ad7affd7459bf",
+  "exe_sha": "0909bb9b483100bb7c412dc48b3c5ff1a97c5eea25be44d296850732f3687389",
+  "payload_files_verified": 1735,
+  "runnable_rollback_verified": true,
+  "original_profile_identical_except_standard_updater_log": true,
+  "updater_task_preserved": true,
+  "db_rows_identical": true,
+  "installed_runtime_qa": {
+    "ok": true,
+    "versao": "0.11.0",
+    "five_optical_tests": {
+      "identidade": true,
+      "mudanca": true,
+      "analisar": true,
+      "filtros": true,
+      "rejeicoes": true
+    },
+    "optical_identity": {
+      "ssim": 1.0,
+      "delta_e_2000_medio": 0.0,
+      "delta_e_2000_p95": 0.0,
+      "iou_bordas": 1.0,
+      "amostra": [
+        64,
+        64
+      ],
+      "premissa": "par alinhado, opaco, RGB presumido sRGB; amostra até 1024px"
+    },
+    "optical_negative": {
+      "ssim": 0.4777882996962699,
+      "delta_e_2000_medio": 50.37257480553776,
+      "delta_e_2000_p95": 56.81173479307194,
+      "iou_bordas": 0.0,
+      "amostra": [
+        64,
+        64
+      ],
+      "premissa": "par alinhado, opaco, RGB presumido sRGB; amostra até 1024px"
+    },
+    "rejected_inputs": 3,
+    "cain_proposals": 3,
+    "cain_families": [
+      "Cor e definição",
+      "Tom e cor",
+      "Tom e definição"
+    ],
+    "cain_gate_receipt": "e73c7b19baa97509858a924bf5f03d984f2bb3ae61d9efd130510b3bc61f476e",
+    "same_budget": 12,
+    "original_unchanged": true,
+    "no_training": true
+  },
+  "registered_windows_version": "0.11.0",
+  "no_reboot": true,
+  "no_live_process_started": true,
+  "build": {
+    "schema": "foton-011-real-release-candidate",
+    "version": "0.11.0",
+    "full_source_build": true,
+    "python": "3.12",
+    "installer_sha": "c3537e19beb44efa492af5bf09bc572d82a3b80c626489b0526ad7affd7459bf",
+    "installer_bytes": 80799137,
+    "payload_files": 1735,
+    "icons": {
+      "exe": {
+        "sha": "0909bb9b483100bb7c412dc48b3c5ff1a97c5eea25be44d296850732f3687389",
+        "sizes_exact": [
+          [
+            16,
+            16
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            256,
+            256
+          ]
+        ]
+      },
+      "setup": {
+        "sha": "c3537e19beb44efa492af5bf09bc572d82a3b80c626489b0526ad7affd7459bf",
+        "sizes_exact": [
+          [
+            16,
+            16
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            256,
+            256
+          ]
+        ]
+      }
+    },
+    "packaged_runtime_qa": {
+      "ok": true,
+      "versao": "0.11.0",
+      "five_optical_tests": {
+        "identidade": true,
+        "mudanca": true,
+        "analisar": true,
+        "filtros": true,
+        "rejeicoes": true
+      },
+      "optical_identity": {
+        "ssim": 1.0,
+        "delta_e_2000_medio": 0.0,
+        "delta_e_2000_p95": 0.0,
+        "iou_bordas": 1.0,
+        "amostra": [
+          64,
+          64
+        ],
+        "premissa": "par alinhado, opaco, RGB presumido sRGB; amostra até 1024px"
+      },
+      "optical_negative": {
+        "ssim": 0.4777882996962699,
+        "delta_e_2000_medio": 50.37257480553776,
+        "delta_e_2000_p95": 56.81173479307194,
+        "iou_bordas": 0.0,
+        "amostra": [
+          64,
+          64
+        ],
+        "premissa": "par alinhado, opaco, RGB presumido sRGB; amostra até 1024px"
+      },
+      "rejected_inputs": 3,
+      "cain_proposals": 3,
+      "cain_families": [
+        "Cor e definição",
+        "Tom e cor",
+        "Tom e definição"
+      ],
+      "cain_gate_receipt": "e73c7b19baa97509858a924bf5f03d984f2bb3ae61d9efd130510b3bc61f476e",
+      "same_budget": 12,
+      "original_unchanged": true,
+      "no_training": true
+    },
+    "wheel_manifest_sha": "4150a89c71a6afcf525bdbc5c6055f20f7db8b2f1c0d459ddaf1c121de58a645",
+    "official_registry": "PyPI",
+    "no_live_db_payload": true,
+    "setup_not_run": true,
+    "node_runtime_dependency": "local v24.17.0 tested; absence gracefully abstains"
+  },
+  "source_regression": {
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0
+  },
+  "scope": "synthetic optical and CAIN tests, actual Windows installed executable; no private images, profiles or database data"
+}

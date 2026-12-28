@@ -6,9 +6,91 @@ from PIL import Image, ImageTk
 from .effects import abrir, aplicar, calibrar
 from .graph import Grafo
 
+def _integrar_janela(root, barra, titulo, tk, ttk):
+    """Moldura própria do FOTON Windows; mantém o gerenciador de janela nativo."""
+    if os.name != "nt":
+        return
+    import ctypes
+    class RECT(ctypes.Structure):
+        _fields_=[("left",ctypes.c_long),("top",ctypes.c_long),("right",ctypes.c_long),("bottom",ctypes.c_long)]
+    class w:
+        HWND=HANDLE=ctypes.c_void_p
+        UINT=ctypes.c_uint
+        DWORD=ctypes.c_ulong
+        BOOL=ctypes.c_int
+        WPARAM=ctypes.c_size_t
+        LPARAM=ctypes.c_ssize_t
+    w.RECT=RECT
+    u=ctypes.WinDLL("user32",use_last_error=True);g=ctypes.WinDLL("gdi32",use_last_error=True)
+    u.GetAncestor.argtypes=[w.HWND,w.UINT];u.GetAncestor.restype=w.HWND
+    u.GetWindowThreadProcessId.argtypes=[w.HWND,ctypes.POINTER(w.DWORD)]
+    u.GetWindowLongW.argtypes=[w.HWND,ctypes.c_int];u.GetWindowLongW.restype=ctypes.c_long
+    u.SetWindowLongW.argtypes=[w.HWND,ctypes.c_int,ctypes.c_long];u.SetWindowLongW.restype=ctypes.c_long
+    u.SetWindowPos.argtypes=[w.HWND,w.HWND,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_int,w.UINT];u.SetWindowPos.restype=w.BOOL
+    u.GetWindowRect.argtypes=[w.HWND,ctypes.POINTER(w.RECT)];u.GetWindowRect.restype=w.BOOL
+    u.SetWindowRgn.argtypes=[w.HWND,w.HANDLE,w.BOOL];u.SetWindowRgn.restype=ctypes.c_int
+    u.SendMessageW.argtypes=[w.HWND,w.UINT,w.WPARAM,w.LPARAM]
+    g.CreateRoundRectRgn.argtypes=[ctypes.c_int]*6;g.CreateRoundRectRgn.restype=w.HANDLE
+    g.DeleteObject.argtypes=[w.HANDLE]
+    root.update_idletasks()
+    hwnd=u.GetAncestor(w.HWND(root.winfo_id()),2)
+    pid=w.DWORD()
+    if not hwnd or not u.GetWindowThreadProcessId(hwnd,ctypes.byref(pid)) or pid.value!=os.getpid():
+        return
+    # Remove caption only; retain native taskbar, minimize and maximize; own grip replaces resize frame.
+    style=u.GetWindowLongW(hwnd,-16)
+    u.SetWindowLongW(hwnd,-16,style & ~0x00c40000)
+    u.SetWindowPos(hwnd,None,0,0,0,0,0x0027)
+    if u.GetWindowLongW(hwnd,-16)&0x00c00000:
+        return
+    last=[None]
+    def forma(event=None):
+        if event is not None and event.widget is not root:return
+        if root.state()=="iconic":return
+        rc=w.RECT()
+        if not u.GetWindowRect(hwnd,ctypes.byref(rc)):return
+        key=(rc.right-rc.left,rc.bottom-rc.top,root.state())
+        if key==last[0]:return
+        last[0]=key
+        if key[2]=="zoomed":
+            u.SetWindowRgn(hwnd,None,True);return
+        if min(key[:2])<32:return
+        region=g.CreateRoundRectRgn(0,0,key[0]+1,key[1]+1,28,28)
+        if region and not u.SetWindowRgn(hwnd,region,True):g.DeleteObject(region)
+    def maximizar():
+        root.state("normal" if root.state()=="zoomed" else "zoomed")
+        root.after_idle(forma)
+    def arrastar(event):
+        u.ReleaseCapture()
+        u.SendMessageW(hwnd,0x00A1,2,0)
+    titulo.configure(cursor="fleur")
+    titulo.bind("<ButtonPress-1>",arrastar,add="+")
+    # Labels remain part of the existing toolbar; no extra title row.
+    for name,text,cmd in (("Fechar","×",root.destroy),("Maximizar","□",maximizar),("Minimizar","−",root.iconify)):
+        b=ttk.Button(barra,text=text,width=3,command=cmd,takefocus=True)
+        b.pack(side="right",padx=2)
+    grip=tk.Label(root,text="◢",fg="#22D3EE",bg="#0A1428",cursor="size_nw_se",font=("Segoe UI",10))
+    grip.place(relx=1,rely=1,anchor="se")
+    resize_start=[None]
+    def iniciar_resize(event):
+        if root.state()!="zoomed":resize_start[0]=(event.x_root,event.y_root,root.winfo_width(),root.winfo_height())
+    def mover_resize(event):
+        if resize_start[0] is None:return
+        x,y,ww,hh=resize_start[0];mw,mh=root.minsize()
+        root.geometry(f"{max(mw,ww+event.x_root-x)}x{max(mh,hh+event.y_root-y)}")
+    def terminar_resize(event):resize_start[0]=None
+    grip.bind("<ButtonPress-1>",iniciar_resize)
+    grip.bind("<B1-Motion>",mover_resize)
+    grip.bind("<ButtonRelease-1>",terminar_resize)
+    root.bind("<Configure>",forma,add="+")
+    root.bind("<Map>",forma,add="+")
+    forma()
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--autoteste",action="store_true")
+    p.add_argument("--cain-variacoes",nargs="+",metavar="ORIGINAL [ALVO]")
     p.add_argument("--calibrar",nargs=2,metavar=("ORIGINAL","ALVO"))
     p.add_argument("--validar",nargs=3,metavar=("ORIGINAL","ALVO","RECEITA_JSON"))
     p.add_argument("--aplicar",nargs=3,metavar=("ORIGINAL","RECEITA_JSON","SAIDA_PNG"))
@@ -18,6 +100,11 @@ def main():
         a=Image.new("RGBA",(24,24),(80,100,120,255));b=aplicar(a,[{"op":"brilho","valor":1.5}])
         r=calibrar(a,b);assert r["melhorou"];print(json.dumps(r));return
     pasta=Path(os.environ.get("FOTON_DADOS") or Path(os.environ.get("LOCALAPPDATA",str(Path.home()/".local/share")))/"FotonStudio")
+    if args.cain_variacoes:
+        if len(args.cain_variacoes) not in (1,2) or any((args.calibrar,args.aplicar,args.exportar_experiencias,args.validar)):p.error("CAIN: original e referência alinhada opcional, uma operação.")
+        from .creative import propose,Memory
+        a=abrir(args.cain_variacoes[0]);t=abrir(args.cain_variacoes[1]) if len(args.cain_variacoes)==2 else None
+        print(json.dumps(propose(a,t,Memory(pasta/"cain-r19-feedback.sqlite")),ensure_ascii=False));return
     if args.calibrar or args.aplicar or args.exportar_experiencias or args.validar:
         if sum(bool(x) for x in (args.calibrar,args.aplicar,args.exportar_experiencias,args.validar))!=1:
             p.error("Escolha uma operação por chamada.")
@@ -61,7 +148,8 @@ def main():
     rede=Grafo(pasta/"experiencias.sqlite")
     estado={"original":None,"saida":None,"alvo":None,"receita":[],"fotos":[],"origem":None}
     barra=ttk.Frame(root);barra.pack(fill="x",padx=14,pady=10)
-    tk.Label(barra,text="FOTON Studio",font=("Segoe UI",18,"bold"),fg="#22D3EE",bg="#0A1428").pack(side="left",padx=12)
+    titulo=tk.Label(barra,text="FOTON Studio",font=("Segoe UI",18,"bold"),fg="#22D3EE",bg="#0A1428")
+    titulo.pack(side="left",padx=12)
     status=tk.StringVar(value="Abra uma imagem para começar.")
     centro=ttk.Frame(root);centro.pack(fill="both",expand=True,padx=14)
     controles=ttk.Frame(centro,width=220);controles.pack(side="right",fill="y",padx=(12,0))
@@ -106,6 +194,49 @@ def main():
             exp=rede.registrar(estado["original"],alvo,r["receita"])
             status.set(f"Erro RGB: {r['erro_base']:.4f} → {r['erro_final']:.4f}. {r['candidatos']} candidatos; {exp['estado']}. Evidência local, sem garantia de generalização.")
         except Exception as e:messagebox.showerror("Mimetismo",str(e))
+    def cain_creative():
+        if estado["original"] is None:return messagebox.showinfo("FOTON","Abra a imagem original.")
+        from .creative import propose,Memory
+        from .graph import hash_image
+        choice=messagebox.askyesnocancel("CAIN R19","Usar uma referência alinhada para avaliar as variações?\nSim: comparar com alvo. Não: variações estéticas locais, sem alegar melhor qualidade.")
+        if choice is None:return
+        target=None
+        if choice:
+            f=filedialog.askopenfilename(title="Referência alinhada (opcional)",filetypes=[("Imagens","*.png *.jpg *.jpeg *.webp *.bmp")])
+            if not f:return
+            try:target=abrir(f)
+            except Exception as exc:return messagebox.showerror("CAIN R19",str(exc))
+        original=estado["original"];memory=Memory(pasta/"cain-r19-feedback.sqlite")
+        try:batch=propose(original,target,memory)
+        except Exception as exc:return messagebox.showerror("CAIN R19",str(exc))
+        if not batch["proposals"]:return messagebox.showinfo("CAIN R19","Abstenção: nenhuma candidata nova e segura. Original e prévia preservados.")
+        w=tk.Toplevel(root);w.title("FOTON • CAIN R19 / Variações locais");w.geometry("1150x720");w.minsize(900,560);w.transient(root);w.grab_set()
+        ttk.Label(w,text="CAIN R19 • Varie a estrutura da receita, não a identidade da imagem",style="Section.TLabel").pack(anchor="w",padx=14,pady=(12,5))
+        info=tk.StringVar(value=f"Baseline justo {batch['baseline']['evaluation_count']} / CAIN {batch['creative_evaluation_count']} candidatos. Gate finito verificável; nenhuma aplicação automática.")
+        ttk.Label(w,textvariable=info,wraplength=1080).pack(anchor="w",padx=14,pady=(2,10))
+        panel=ttk.Frame(w);panel.pack(fill="both",expand=True,padx=12);photos=[]
+        for i,row in enumerate(batch["proposals"]):
+            panel.columnconfigure(i,weight=1,uniform="cain");card=ttk.Frame(panel,padding=8);card.grid(row=0,column=i,sticky="nsew",padx=5)
+            ttk.Label(card,text=f"Proposta {i+1} • {row['family']}",style="Section.TLabel").pack(anchor="w")
+            image=aplicar(original,row["recipe"]);assert hash_image(image)==row["output_sha"];image.thumbnail((335,400));photo=ImageTk.PhotoImage(image,master=w);photos.append(photo);ttk.Label(card,image=photo,anchor="center").pack(fill="both",expand=True,pady=6)
+            ttk.Label(card,text=" → ".join(x["op"] for x in row["recipe"]),wraplength=300).pack(anchor="w")
+            ttk.Label(card,text=f"Diferença visual {row['source_delta']:.3f} | gate 3/3 | {row['gate']['preference']}",wraplength=300).pack(anchor="w",pady=4)
+            if target is not None:ttk.Label(card,text=f"Erro RGB no alvo: {row['full_target_error']:.4f}").pack(anchor="w")
+            buttons=ttk.Frame(card);buttons.pack(fill="x",pady=5)
+            def decide(accepted,r=row,button_group=buttons):
+                try:
+                    if estado["original"] is None or hash_image(estado["original"])!=batch["original_sha"]:raise ValueError("Original mudou; abra novo lote.")
+                    memory.record(original,target,batch,r["candidate"],accepted)
+                    if accepted:
+                        atualizar(r["recipe"]);status.set("Prévia CAIN aplicada após escolha explícita; original intacto. Exportação separada.");w.destroy()
+                    else:
+                        for btn in button_group.winfo_children():btn.configure(state="disabled")
+                        info.set("Rejeição explícita registrada somente neste projeto; outras propostas continuam disponíveis.")
+                except Exception as exc:messagebox.showerror("CAIN R19",str(exc),parent=w)
+            ttk.Button(buttons,text="Usar prévia",style="Accent.TButton",command=lambda f=decide:f(True)).pack(side="left",padx=3)
+            ttk.Button(buttons,text="Rejeitar",command=lambda f=decide:f(False)).pack(side="left",padx=3)
+        ttk.Button(w,text="Fechar sem aplicar",command=w.destroy).pack(anchor="e",padx=14,pady=12)
+        w._cain_photos=photos;root.wait_window(w)
     def salvar():
         if estado["saida"] is None:return
         path=filedialog.asksaveasfilename(defaultextension=".png",filetypes=[("PNG","*.png")])
@@ -212,8 +343,8 @@ def main():
         ttk.Button(b,text="Atualizar",command=atualizar_lista).pack(side="left",padx=4)
         box.bind("<<ListboxSelect>>",mostrar_receita)
         atualizar_lista()
-    for label,cmd in [("Abrir imagem",abrir_imagem),("Mimetizar efeito",mimetismo),("Biblioteca de receitas",biblioteca),("Exportar PNG",salvar)]:
-        ttk.Button(barra,text=label,command=cmd).pack(side="left",padx=4)
+    for label,cmd in [("Abrir imagem",abrir_imagem),("Mimetizar efeito",mimetismo),("CAIN R19 • Variações",cain_creative),("Biblioteca de receitas",biblioteca),("Exportar PNG",salvar)]:
+        ttk.Button(barra,text=label,command=cmd,style="Accent.TButton" if label.startswith("CAIN") else "TButton").pack(side="left",padx=4)
     sliders={}
     for k,lo,hi in [("brilho",.5,1.8),("contraste",.5,1.8),("saturacao",0,2),("nitidez",0,2)]:
         ttk.Label(controles,text=k.capitalize()).pack(pady=(12,0));v=tk.DoubleVar(value=1);sliders[k]=v
@@ -236,5 +367,6 @@ def main():
         from .mesa_ajustes import abrir_mesa
         abrir_mesa(root,estado["saida"])
     ttk.Button(controles,text="Editor não destrutivo",command=ajustes).pack(fill="x",pady=6)
+    _integrar_janela(root,barra,titulo,tk,ttk)
     root.mainloop()
 if __name__=="__main__":main()
