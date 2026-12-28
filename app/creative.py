@@ -81,7 +81,15 @@ def propose(original,target=None,memory=None):
  sat=max(.83,min(1.22,ImageStat.Stat(t.convert('HSV')).mean[1]/max(ImageStat.Stat(a.convert('HSV')).mean[1],1))) if t else 1.055;sharp=1.11
  ops=[('brilho',br),('contraste',co),('saturacao',sat),('nitidez',sharp)]
  baseline=[recipe(x) for x in ops]+[recipe(x,y) for x,y in itertools.combinations(ops,2)]+[recipe(('brilho',.92 if br>1 else 1.10)),recipe(('saturacao',.82))]
- creative=[recipe(*x) for group in (ops[:3],[ops[0],ops[1],ops[3]],[ops[0],ops[2],ops[3]]) for x in list(itertools.permutations(group,3))[:4]]
+ # Native R19 known combinations remain the explicitly identified fallback.
+ groups=(ops[:3],[ops[0],ops[1],ops[3]],[ops[0],ops[2],ops[3]])
+ known=[recipe(*x) for group in groups for x in list(itertools.permutations(group,3))[:4]]
+ route='CAIN R24';planning=[]
+ try:
+  from .planning_r24 import proposals as plan_r24
+  creative,planning=plan_r24(groups)
+ except (ValueError,OSError,RuntimeError,subprocess.TimeoutExpired,KeyError) as e:
+  creative=known;route='R19 known fallback'
  assert len(baseline)==len(creative)==12
  identity=hash_image(a);base_error=erro(a,t) if t else None;base_clip=clipping(a);clip_limit=max(.035,clipping(t)-base_clip+.01) if t else .035
  b=[];seen=set()
@@ -120,8 +128,29 @@ def propose(original,target=None,memory=None):
   output_seen.add(full_sha);family_seen.add(x['family']);preview_seen.append(thumb);selected.append({**x,'output_sha':full_sha,'full_target_error':full_err,'preview_receipt_only':True})
  base_best=min((x['target_error'] for x in b),default=None) if t else None
  # Input is unmodified; user must explicitly choose one preview or reject.
- batch={'status':'proposals' if selected else 'abstain_no_safe_novel_candidate','project':key,'session':uuid.uuid4().hex,'original_sha':hash_image(original),'target_sha':hash_image(target) if target else None,'baseline':{'evaluation_count':len(b),'recipes':b,'best_target_error':base_best},'creative_evaluation_count':len(out),'selected_structural_families':sorted(family_seen),'creative_candidates':out,'proposals':selected,'gate_proof':{k:v for k,v in g.items() if k!='candidates'},'full_baseline_identity_error':erro(original,target) if target else None,'clip_limit':clip_limit,'no_auto_apply':True,'training':False,'scope':'local deterministic image effect proposals; finite gate verifies safety, not aesthetic truth'}
+ batch={'status':'proposals' if selected else 'abstain_no_safe_novel_candidate','project':key,'session':uuid.uuid4().hex,'original_sha':hash_image(original),'target_sha':hash_image(target) if target else None,'baseline':{'evaluation_count':len(b),'recipes':b,'best_target_error':base_best},'creative_evaluation_count':len(out),'selected_structural_families':sorted(family_seen),'creative_candidates':out,'proposals':selected,'gate_proof':{k:v for k,v in g.items() if k!='candidates'},'full_baseline_identity_error':erro(original,target) if target else None,'clip_limit':clip_limit,'no_auto_apply':True,'training':False,'planning_engine':route,'planning_receipts':planning,'scope':'R24 plans local deterministic image effects; R19 finite gate verifies measurements, not aesthetic truth'}
  if memory is not None and selected:
   memory.issued[batch['session']]=digest(batch)
   if len(memory.issued)>64:memory.issued.pop(next(iter(memory.issued)))
  return batch
+def calibrar_com_cain(original,alvo):
+ """Known calibrator first; CAIN only when residual error remains. Never writes preference."""
+ from .effects import calibrar
+ known=calibrar(original,alvo)
+ answer={**known,'origem':'calibrador conhecido','cain':{'status':'not_needed'}}
+ if known['erro_final']<=.02:return answer
+ try:batch=propose(original,alvo)
+ except (ValueError,RuntimeError,OSError,subprocess.TimeoutExpired):
+  return {**answer,'cain':{'status':'unavailable'}}
+ if batch.get('planning_engine')!='CAIN R24':
+  return {**answer,'cain':{'status':'abstain'}}
+ eligible=[]
+ for row in batch["proposals"]:
+  image=aplicar(original,row["recipe"])
+  err=erro(image,alvo)
+  if row["gate"]["pass"] and hash_image(image)==row["output_sha"] and err+.002<known["erro_final"]:
+   eligible.append((err,row))
+ if not eligible:return {**answer,'cain':{'status':'no_gain','planning_receipts':batch["planning_receipts"]}}
+ err,row=min(eligible,key=lambda x:x[0])
+ return {**known,"origem":"CAIN R24","receita":row["recipe"],"erro_final":err,
+         "melhorou":err+.002<known["erro_base"],"cain":{"status":"verified_gain","planning_receipts":batch["planning_receipts"],"output_sha":row["output_sha"],"known_error":known["erro_final"]}}

@@ -2,7 +2,7 @@
   "app_id": "FotonStudio.Editor",
   "nome": "FOTON Studio",
   "versao_arquivo": "VERSION",
-  "versao": "0.11.0",
+  "versao": "0.12.0",
   "modo": "python",
   "executavel": "FotonStudio.exe",
   "pasta": "FotonStudio",
@@ -19,7 +19,8 @@
     "dados": [
       "identidade_visual;identidade_visual",
       "app/cain-r19;app/cain-r19",
-      "app/cain_runner.cjs;app"
+      "app/cain_runner.cjs;app",
+      "app/cain-r24;app/cain-r24"
     ]
   },
   "teste_fumaca": {

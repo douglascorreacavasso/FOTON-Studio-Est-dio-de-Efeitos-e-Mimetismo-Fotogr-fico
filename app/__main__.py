@@ -113,7 +113,7 @@ def main():
             rede.exportar(args.exportar_experiencias);return
         if args.calibrar:
             a,b=(abrir(x) for x in args.calibrar)
-            r=calibrar(a,b);exp=rede.registrar(a,b,r["receita"])
+            from .creative import calibrar_com_cain; r=calibrar_com_cain(a,b);exp=rede.registrar(a,b,r["receita"])
             print(json.dumps({**r,"experiencia":exp},ensure_ascii=False));return
         if args.validar:
             original,alvo,receita_path=args.validar
@@ -189,30 +189,30 @@ def main():
         path=filedialog.askopenfilename(title="Referência alinhada, mesma imagem com efeito",filetypes=[("Imagens","*.png *.jpg *.jpeg *.webp *.bmp")])
         if not path:return
         try:
-            alvo=abrir(path);r=calibrar(estado["original"],alvo)
+            from .creative import calibrar_com_cain; alvo=abrir(path);r=calibrar_com_cain(estado["original"],alvo)
             estado["alvo"]=alvo;atualizar(r["receita"])
             exp=rede.registrar(estado["original"],alvo,r["receita"])
-            status.set(f"Erro RGB: {r['erro_base']:.4f} → {r['erro_final']:.4f}. {r['candidatos']} candidatos; {exp['estado']}. Evidência local, sem garantia de generalização.")
+            status.set(f"Erro RGB: {r['erro_base']:.4f} → {r['erro_final']:.4f}. {r['candidatos']} candidatos; {r.get('origem','calibrador conhecido')}; {exp['estado']}. Evidência local, sem garantia de generalização.")
         except Exception as e:messagebox.showerror("Mimetismo",str(e))
     def cain_creative():
         if estado["original"] is None:return messagebox.showinfo("FOTON","Abra a imagem original.")
         from .creative import propose,Memory
         from .graph import hash_image
-        choice=messagebox.askyesnocancel("CAIN R19","Usar uma referência alinhada para avaliar as variações?\nSim: comparar com alvo. Não: variações estéticas locais, sem alegar melhor qualidade.")
+        choice=messagebox.askyesnocancel("CAIN R24","Usar uma referência alinhada para avaliar as variações?\nSim: comparar com alvo. Não: variações estéticas locais, sem alegar melhor qualidade.")
         if choice is None:return
         target=None
         if choice:
             f=filedialog.askopenfilename(title="Referência alinhada (opcional)",filetypes=[("Imagens","*.png *.jpg *.jpeg *.webp *.bmp")])
             if not f:return
             try:target=abrir(f)
-            except Exception as exc:return messagebox.showerror("CAIN R19",str(exc))
+            except Exception as exc:return messagebox.showerror("CAIN R24",str(exc))
         original=estado["original"];memory=Memory(pasta/"cain-r19-feedback.sqlite")
         try:batch=propose(original,target,memory)
-        except Exception as exc:return messagebox.showerror("CAIN R19",str(exc))
-        if not batch["proposals"]:return messagebox.showinfo("CAIN R19","Abstenção: nenhuma candidata nova e segura. Original e prévia preservados.")
-        w=tk.Toplevel(root);w.title("FOTON • CAIN R19 / Variações locais");w.geometry("1150x720");w.minsize(900,560);w.transient(root);w.grab_set()
-        ttk.Label(w,text="CAIN R19 • Varie a estrutura da receita, não a identidade da imagem",style="Section.TLabel").pack(anchor="w",padx=14,pady=(12,5))
-        info=tk.StringVar(value=f"Baseline justo {batch['baseline']['evaluation_count']} / CAIN {batch['creative_evaluation_count']} candidatos. Gate finito verificável; nenhuma aplicação automática.")
+        except Exception as exc:return messagebox.showerror("CAIN R24",str(exc))
+        if not batch["proposals"]:return messagebox.showinfo("CAIN R24","Abstenção: nenhuma candidata nova e segura. Original e prévia preservados.")
+        w=tk.Toplevel(root);w.title("FOTON • CAIN R24 / Variações locais");w.geometry("1150x720");w.minsize(900,560);w.transient(root);w.grab_set()
+        ttk.Label(w,text="CAIN R24 • Varie a estrutura da receita, não a identidade da imagem",style="Section.TLabel").pack(anchor="w",padx=14,pady=(12,5))
+        info=tk.StringVar(value=f"Busca {batch.get("planning_engine","R19")}: baseline {batch['baseline']['evaluation_count']} / CAIN {batch['creative_evaluation_count']} candidatos. Gate finito verificável; nenhuma aplicação automática.")
         ttk.Label(w,textvariable=info,wraplength=1080).pack(anchor="w",padx=14,pady=(2,10))
         panel=ttk.Frame(w);panel.pack(fill="both",expand=True,padx=12);photos=[]
         for i,row in enumerate(batch["proposals"]):
@@ -232,7 +232,7 @@ def main():
                     else:
                         for btn in button_group.winfo_children():btn.configure(state="disabled")
                         info.set("Rejeição explícita registrada somente neste projeto; outras propostas continuam disponíveis.")
-                except Exception as exc:messagebox.showerror("CAIN R19",str(exc),parent=w)
+                except Exception as exc:messagebox.showerror("CAIN R24",str(exc),parent=w)
             ttk.Button(buttons,text="Usar prévia",style="Accent.TButton",command=lambda f=decide:f(True)).pack(side="left",padx=3)
             ttk.Button(buttons,text="Rejeitar",command=lambda f=decide:f(False)).pack(side="left",padx=3)
         ttk.Button(w,text="Fechar sem aplicar",command=w.destroy).pack(anchor="e",padx=14,pady=12)
@@ -343,7 +343,7 @@ def main():
         ttk.Button(b,text="Atualizar",command=atualizar_lista).pack(side="left",padx=4)
         box.bind("<<ListboxSelect>>",mostrar_receita)
         atualizar_lista()
-    for label,cmd in [("Abrir imagem",abrir_imagem),("Mimetizar efeito",mimetismo),("CAIN R19 • Variações",cain_creative),("Biblioteca de receitas",biblioteca),("Exportar PNG",salvar)]:
+    for label,cmd in [("Abrir imagem",abrir_imagem),("Mimetizar efeito",mimetismo),("CAIN R24 • Variações",cain_creative),("Biblioteca de receitas",biblioteca),("Exportar PNG",salvar)]:
         ttk.Button(barra,text=label,command=cmd,style="Accent.TButton" if label.startswith("CAIN") else "TButton").pack(side="left",padx=4)
     sliders={}
     for k,lo,hi in [("brilho",.5,1.8),("contraste",.5,1.8),("saturacao",0,2),("nitidez",0,2)]:
