@@ -1,0 +1,86 @@
+{
+  "official_registry": "https://pypi.org/simple",
+  "wheel_sha256": {
+    "altgraph-0.17.5-py2.py3-none-any.whl": {
+      "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+      "bytes": 21228,
+      "license_files": 1
+    },
+    "imageio-2.39.0-py3-none-any.whl": {
+      "sha256": "e8590eccf59aea1e4667dbf83e700a037e38b8377daf2e7c88cca43c18b49267",
+      "bytes": 328883,
+      "license_files": 1
+    },
+    "lazy_loader-0.6-py3-none-any.whl": {
+      "sha256": "77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056",
+      "bytes": 8791,
+      "license_files": 1
+    },
+    "networkx-3.7-py3-none-any.whl": {
+      "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+      "bytes": 2142205,
+      "license_files": 1
+    },
+    "numpy-2.2.6-cp312-cp312-win_amd64.whl": {
+      "sha256": "c1f9540be57940698ed329904db803cf7a402f3fc200bfe599334c9bd84a40b2",
+      "bytes": 12614190,
+      "license_files": 1
+    },
+    "opencv_python_headless-4.12.0.88-cp37-abi3-win_amd64.whl": {
+      "sha256": "86b413bdd6c6bf497832e346cd5371995de148e579b9774f8eba686dee3f5528",
+      "bytes": 38923559,
+      "license_files": 2
+    },
+    "packaging-26.4-py3-none-any.whl": {
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "bytes": 140049,
+      "license_files": 3
+    },
+    "pefile-2024.8.26-py3-none-any.whl": {
+      "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+      "bytes": 74766,
+      "license_files": 1
+    },
+    "pillow-12.1.1-cp312-cp312-win_amd64.whl": {
+      "sha256": "21329ec8c96c6e979cd0dfd29406c40c1d52521a90544463057d2aaa937d66a6",
+      "bytes": 7033367,
+      "license_files": 1
+    },
+    "pyinstaller-6.22.3-py3-none-win_amd64.whl": {
+      "sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+      "bytes": 1454907,
+      "license_files": 1
+    },
+    "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl": {
+      "sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+      "bytes": 469359,
+      "license_files": 1
+    },
+    "pywin32_ctypes-0.2.3-py3-none-any.whl": {
+      "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+      "bytes": 30756,
+      "license_files": 1
+    },
+    "scikit_image-0.25.2-cp312-cp312-win_amd64.whl": {
+      "sha256": "bdd2b8c1de0849964dbc54037f36b4e9420157e67e45a8709a80d727f52c7da2",
+      "bytes": 12899474,
+      "license_files": 1
+    },
+    "scipy-1.18.1-cp312-cp312-win_amd64.whl": {
+      "sha256": "5e4d44984abc0020154ea81b247adeddcc3ac5527b975ff798bd1ba0adc513c2",
+      "bytes": 36658278,
+      "license_files": 1
+    },
+    "setuptools-84.2.1-py3-none-any.whl": {
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "bytes": 876263,
+      "license_files": 15
+    },
+    "tifffile-2026.12.12-py3-none-any.whl": {
+      "sha256": "3330e1fcafb4ac7f00f0519195fde10943bd2f35615b6ef3985a79e6ddbb5fb2",
+      "bytes": 283049,
+      "license_files": 1
+    }
+  },
+  "lock_sha256": "91efffeb7dbd403664f0e7f3d2b2afae5da3b531776ba2d75f0b3f81b0131a10"
+}
