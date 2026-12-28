@@ -2,7 +2,7 @@ name: Instalador Windows candidato
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, candidate/cain-r24-foton]
     paths: ['VERSION', 'instalador.json', 'app/**', 'foton_launcher.py', 'ferramentas_instalador/**', 'ferramentas/**', 'requirements*.txt', '.github/workflows/instalador-candidato.yml']
 permissions:
   contents: read
@@ -15,9 +15,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Testes de fonte
         run: |
-          python -m pip install -r requirements-visao.txt
+          python -m pip install -r requirements-build-lock.txt
           python -m unittest discover -s tests -v
         env:
           FOTON_EXIGIR_VISAO: '1'
@@ -57,6 +60,13 @@ jobs:
           if ($p.ExitCode -ne 0 -or -not (Test-Path $report)) { throw "Autoteste do executável falhou" }
           $m = Get-Content $report -Raw | ConvertFrom-Json
           if (-not $m.ok -or $m.versao -ne (Get-Content VERSION -Raw).Trim()) { throw "Autoteste inválido" }
+          $runtime = Join-Path (Resolve-Path candidato).Path 'qa-runtime.json'
+          $p = Start-Process $exe -ArgumentList @('--qa-runtime-file',('"{0}"' -f $runtime)) -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or !(Test-Path $runtime)) { throw 'Autoteste R24 congelado falhou' }
+          $r = Get-Content $runtime -Raw | ConvertFrom-Json
+          if (!$r.ok -or $r.versao -ne (Get-Content VERSION -Raw).Trim() -or $r.planning_engine -ne 'CAIN R24' -or $r.cain_proposals -lt 2 -or !$r.original_unchanged -or !$r.no_training) { throw 'Recibo R24 congelado divergente' }
+          $icon = Get-FileHash (Join-Path $pasta 'identidade_visual/app.ico') -Algorithm SHA256
+          if ($icon.Hash.ToLowerInvariant() -ne 'e9608de9b4e6947aaf0974625a3b51057d401d029ac4233a38061d3b5aa5c6e0') { throw 'Icone original divergente' }
           $uninstall = Join-Path $pasta 'unins000.exe'
           $ulog = Join-Path (Resolve-Path candidato).Path 'desinstalacao.log'
           $p = Start-Process $uninstall -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',('/LOG="{0}"' -f $ulog)) -Wait -PassThru

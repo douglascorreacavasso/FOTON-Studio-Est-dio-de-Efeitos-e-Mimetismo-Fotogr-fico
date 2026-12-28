@@ -10,9 +10,9 @@
   "webview2": false,
   "python": {
     "entrada": "foton_launcher.py",
-    "requirements": "requirements-visao.txt",
+    "requirements": "requirements-build-lock.txt",
     "janela": true,
-    "preparar_modulo": "ferramentas.gerar_identidade",
+    "preparar_modulo": "",
     "coletar": [
       "skimage"
     ],
