@@ -90,12 +90,17 @@ def _integrar_janela(root, barra, titulo, tk, ttk):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--autoteste",action="store_true")
+    p.add_argument("--direcao-visual",nargs=2,metavar=("IMAGEM","PERFIL"))
     p.add_argument("--cain-variacoes",nargs="+",metavar="ORIGINAL [ALVO]")
     p.add_argument("--calibrar",nargs=2,metavar=("ORIGINAL","ALVO"))
     p.add_argument("--validar",nargs=3,metavar=("ORIGINAL","ALVO","RECEITA_JSON"))
     p.add_argument("--aplicar",nargs=3,metavar=("ORIGINAL","RECEITA_JSON","SAIDA_PNG"))
     p.add_argument("--exportar-experiencias",type=Path)
     args=p.parse_args()
+    if args.direcao_visual:
+        if any((args.autoteste,args.cain_variacoes,args.calibrar,args.aplicar,args.exportar_experiencias,args.validar)):p.error("Escolha uma operação por chamada.")
+        from .visual_palette import analyze
+        print(json.dumps(analyze(abrir(args.direcao_visual[0]),args.direcao_visual[1]),ensure_ascii=False));return
     if args.autoteste:
         a=Image.new("RGBA",(24,24),(80,100,120,255));b=aplicar(a,[{"op":"brilho","valor":1.5}])
         r=calibrar(a,b);assert r["melhorou"];print(json.dumps(r));return
@@ -363,6 +368,39 @@ def main():
         from .mesa_visao import abrir_mesa
         abrir_mesa(root,estado["saida"],rede)
     ttk.Button(controles,text="Engenharia óptica",command=engenharia_optica).pack(fill="x",pady=6)
+    def direcao_visual():
+        image=estado["saida"] if estado["saida"] is not None else estado["original"]
+        if image is None:return messagebox.showinfo("FOTON","Abra uma imagem.")
+        from .visual_palette import analyze,PROFILES
+        w=tk.Toplevel(root);w.title("MOTRIZ · Paleta da prévia");w.geometry("760x580")
+        profile=tk.StringVar(value="livre")
+        ttk.Label(w,text="Perfil de referência (nenhuma alteração na imagem)").pack(anchor="w",padx=12,pady=8)
+        ttk.Combobox(w,textvariable=profile,values=PROFILES,state="readonly").pack(anchor="w",padx=12)
+        body=ttk.Frame(w);body.pack(fill="both",expand=True,padx=12,pady=8)
+        def refresh(*_):
+            for child in body.winfo_children():child.destroy()
+            try:r=analyze(image,profile.get())
+            except (ValueError,RuntimeError) as ex:
+                ttk.Label(body,text=str(ex),wraplength=700).pack();return
+            def swatches(cores):
+                row=ttk.Frame(body);row.pack(fill="x",pady=3)
+                for cor in cores:
+                    cell=ttk.Frame(row);cell.pack(side="left",padx=3)
+                    tk.Label(cell,bg=cor,width=7,height=2).pack()
+                    ttk.Label(cell,text=cor).pack()
+            ttk.Label(body,text="Paleta observada · "+str(r["amostra_opaca"])+" pixels opacos").pack(anchor="w")
+            swatches([x["cor"] for x in r["paleta"]])
+            current=next((x for x in r["direcao"]["ranking"] if x["id"]=="amostra_da_imagem"),None)
+            ttk.Label(body,text="Aderência do original: "+(str(round(current["score"],3)) if current else "não avaliada")).pack(anchor="w")
+            for v in r["direcao"]["ranking"][:3]:
+                colors=next((x["cores"] for x in r["harmonia"]["variantes"] if x["modo"]==v["id"]),None)
+                if colors:
+                    ttk.Label(body,text=v["id"]+" · "+str(round(v["score"],3))).pack(anchor="w")
+                    swatches(colors)
+            ttk.Label(body,text=r["premissa"],wraplength=690).pack(anchor="w",pady=10)
+        ttk.Button(w,text="Analisar",command=refresh).pack(anchor="e",padx=12)
+        refresh()
+    ttk.Button(controles,text="MOTRIZ · Paleta da prévia",command=direcao_visual).pack(fill="x",pady=6)
     def ajustes():
         from .mesa_ajustes import abrir_mesa
         abrir_mesa(root,estado["saida"])
