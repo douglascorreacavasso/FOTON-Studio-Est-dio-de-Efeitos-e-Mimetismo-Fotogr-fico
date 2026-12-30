@@ -94,6 +94,18 @@ def qa_structural(destino):
     else:raise RuntimeError("motor externo aceitou configuração ausente")
     with Path(destino).open("x",encoding="utf8") as f:json.dump({"ok":True,"versao":"0.12.1","geometria_evidenciada":True,"curva_intacta":True,"zero_identidade":True,"diagnostico_4k":True,"diagnostico_estrutural":True,"sem_escrita":True,"externo_config_guard":True,"psnr_before":psnr_before,"psnr_after":psnr_after},f,ensure_ascii=False,indent=2)
 
+def qa_modelos_locais(destino,config,entrada):
+    import hashlib,numpy as np
+    from PIL import Image
+    from app.ensaios_motriz import ensaiar
+    p=Path(entrada);before=hashlib.sha256(p.read_bytes()).hexdigest()
+    with Image.open(p) as im:a=np.asarray(im.convert("RGB")).copy()
+    src,hat,hmeta=ensaiar(a,"hatl",config)
+    ref,dep,dmeta=ensaiar(a,"depth",config)
+    assert src.shape==hat.shape and ref.shape==dep.shape and hmeta["nao_recuperacao_optica"] and dmeta["metrica"] is False
+    assert hashlib.sha256(p.read_bytes()).hexdigest()==before
+    with Path(destino).open("x",encoding="utf8") as f:json.dump({"ok":True,"hatl":hmeta,"depth":dmeta,"source_unchanged":True,"cpu":True},f,ensure_ascii=False,indent=2)
+
 if __name__=="__main__":
     if len(sys.argv)==3 and sys.argv[1]=="--smoke-file":
         try:smoke(sys.argv[2])
@@ -106,5 +118,8 @@ if __name__=="__main__":
         except Exception:sys.exit(1)
     elif len(sys.argv)==3 and sys.argv[1]=="--qa-structural-file":
         try:qa_structural(sys.argv[2])
+        except Exception:sys.exit(1)
+    elif len(sys.argv)==5 and sys.argv[1]=="--qa-modelos-locais-file":
+        try:qa_modelos_locais(sys.argv[2],sys.argv[3],sys.argv[4])
         except Exception:sys.exit(1)
     else:main()
