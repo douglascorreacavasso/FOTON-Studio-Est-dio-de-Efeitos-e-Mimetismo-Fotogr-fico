@@ -63,9 +63,13 @@ def qa_optics(destino):
     bright=orig.copy();bright[70:100,100:300,:3]=[250,200,90];light=Image.fromarray(bright)
     cine=np.asarray(aplicar(light,[{"op":"cinema","valor":1}]))
     assert np.array_equal(cine[...,3],alpha) and np.array_equal(cine[:,:34],bright[:,:34]) and not np.array_equal(cine,bright)
+    strong=np.asarray(aplicar(light,[{"op":"cinema_neon","valor":1}]))
+    assert np.array_equal(strong[...,3],alpha) and np.array_equal(strong[:,:34],bright[:,:34])
+    assert float(np.mean(cv2.absdiff(strong,bright)))>float(np.mean(cv2.absdiff(cine,bright)))
+    assert np.array_equal(np.asarray(aplicar(light,[{"op":"cinema_neon","valor":0}])),bright)
     assert np.array_equal(np.asarray(aplicar(light,[{"op":"cinema","valor":0}])),bright)
     assert np.array_equal(np.asarray(aplicar(im,[{"op":"detalhe","valor":0}])),orig)
-    with Path(destino).open("x",encoding="utf8") as f:json.dump({"ok":True,"versao":"0.12.1","realce_detalhes":True,"cinema_float32":True,"alpha_unchanged":True,"zero_identity":True,"original_dimensions":True,"psnr_before":psnr_before,"psnr_after":psnr_after,"cinema_pixels_changed":int(np.any(cine!=bright,axis=2).sum()),"optical_reconstruction":False},f,ensure_ascii=False,indent=2)
+    with Path(destino).open("x",encoding="utf8") as f:json.dump({"ok":True,"versao":"0.12.1","realce_detalhes":True,"cinema_float32":True,"neon_preset":True,"alpha_unchanged":True,"zero_identity":True,"original_dimensions":True,"psnr_before":psnr_before,"psnr_after":psnr_after,"cinema_pixels_changed":int(np.any(cine!=bright,axis=2).sum()),"optical_reconstruction":False},f,ensure_ascii=False,indent=2)
 
 if __name__=="__main__":
     if len(sys.argv)==3 and sys.argv[1]=="--smoke-file":
