@@ -90,12 +90,17 @@ def _integrar_janela(root, barra, titulo, tk, ttk):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--autoteste",action="store_true")
+    p.add_argument("--direcao-visual",nargs=2,metavar=("IMAGEM","PERFIL"))
     p.add_argument("--cain-variacoes",nargs="+",metavar="ORIGINAL [ALVO]")
     p.add_argument("--calibrar",nargs=2,metavar=("ORIGINAL","ALVO"))
     p.add_argument("--validar",nargs=3,metavar=("ORIGINAL","ALVO","RECEITA_JSON"))
     p.add_argument("--aplicar",nargs=3,metavar=("ORIGINAL","RECEITA_JSON","SAIDA_PNG"))
     p.add_argument("--exportar-experiencias",type=Path)
     args=p.parse_args()
+    if args.direcao_visual:
+        if any((args.autoteste,args.cain_variacoes,args.calibrar,args.aplicar,args.exportar_experiencias,args.validar)):p.error("Escolha uma operação por chamada.")
+        from .visual_palette import analyze
+        print(json.dumps(analyze(abrir(args.direcao_visual[0]),args.direcao_visual[1]),ensure_ascii=False));return
     if args.autoteste:
         a=Image.new("RGBA",(24,24),(80,100,120,255));b=aplicar(a,[{"op":"brilho","valor":1.5}])
         r=calibrar(a,b);assert r["melhorou"];print(json.dumps(r));return
@@ -159,7 +164,9 @@ def main():
     ttk.Label(painel,text="ORIGINAL").grid(row=0,column=0);ttk.Label(painel,text="PRÉVIA").grid(row=0,column=1)
     views=[ttk.Label(painel,anchor="center"),ttk.Label(painel,anchor="center")]
     for i,v in enumerate(views):v.grid(row=1,column=i,sticky="nsew",padx=5,pady=5)
-    ttk.Label(root,textvariable=status,wraplength=1080).pack(fill="x",padx=14,pady=12)
+    barra_status=ttk.Frame(root);barra_status.pack(side="bottom",fill="x",padx=14,pady=8,before=centro)
+    barra_status.columnconfigure(0,weight=1)
+    ttk.Label(barra_status,textvariable=status,wraplength=810).grid(row=0,column=0,sticky="ew",padx=(0,8))
     def mostrar():
         fotos=[]
         for v,im in zip(views,[estado["original"],estado["saida"]]):
@@ -182,7 +189,13 @@ def main():
         if estado["original"] is None:return
         estado["saida"]=aplicar(estado["original"],receita);estado["receita"]=receita;mostrar()
     def manual():
-        try:atualizar([{"op":k,"valor":v.get()} for k,v in sliders.items()])
+        try:
+            receita=[{"op":("cinema_neon" if k=="cinema" and perfil_cinema.get()=="NEON forte" else k),"valor":v.get()} for k,v in sliders.items()]
+            if geometria_ativa.get():receita.append({"op":"geometria","valor":1.0})
+            if nucleo_ativo.get():receita.append({"op":"nucleo_luminoso","valor":1.0})
+            atualizar(receita)
+            if nucleo_ativo.get() and estado["original"] is not None:status.set("Núcleo luminoso seletivo: só barras comprovadas por perfil. Compare antes de exportar.")
+            elif geometria_ativa.get() and estado["original"] is not None:status.set("Retificação geométrica seletiva em prévia: linhas/cantos evidenciados; sem recriar textura. Compare antes de exportar.")
         except Exception as e:messagebox.showerror("Efeito",str(e))
     def mimetismo():
         if estado["original"] is None:return messagebox.showinfo("FOTON","Abra a imagem original.")
@@ -256,7 +269,10 @@ def main():
             except Exception as e:messagebox.showerror("Exportar",str(e))
     def reset():
         atualizar([])
-        for v in sliders.values():v.set(1)
+        for k,v in sliders.items():v.set(0 if k in ("detalhe","cinema") else 1)
+        perfil_cinema.set("Suave")
+        geometria_ativa.set(False)
+        nucleo_ativo.set(False)
     def mesa_validacao(receita):
         w=tk.Toplevel(root);w.title("Validação fotográfica — receita congelada");w.geometry("1120x690");w.minsize(850,560)
         w.transient(root);w.grab_set()
@@ -343,12 +359,37 @@ def main():
         ttk.Button(b,text="Atualizar",command=atualizar_lista).pack(side="left",padx=4)
         box.bind("<<ListboxSelect>>",mostrar_receita)
         atualizar_lista()
+    def mesa_wiener():
+        from .mesa_wiener import abrir_mesa
+        abrir_mesa(root,estado["original"],estado["origem"])
+    ttk.Button(barra_status,text="Wiener calibrado",command=mesa_wiener).grid(row=0,column=1,sticky="e")
+    def abrir_semantico():
+        from .laboratorio_semantico import abrir_laboratorio_semantico
+        abrir_laboratorio_semantico(root,estado["saida"],estado["origem"])
+    ttk.Button(barra_status,text="Laboratório semântico",command=abrir_semantico).grid(row=0,column=2,sticky="e",padx=(4,0))
     for label,cmd in [("Abrir imagem",abrir_imagem),("Mimetizar efeito",mimetismo),("CAIN R24 • Variações",cain_creative),("Biblioteca de receitas",biblioteca),("Exportar PNG",salvar)]:
         ttk.Button(barra,text=label,command=cmd,style="Accent.TButton" if label.startswith("CAIN") else "TButton").pack(side="left",padx=4)
     sliders={}
-    for k,lo,hi in [("brilho",.5,1.8),("contraste",.5,1.8),("saturacao",0,2),("nitidez",0,2)]:
-        ttk.Label(controles,text=k.capitalize()).pack(pady=(12,0));v=tk.DoubleVar(value=1);sliders[k]=v
+    for k,lo,hi in [("brilho",.5,1.8),("contraste",.5,1.8),("saturacao",0,2),("nitidez",0,2),("detalhe",0,1.5),("cinema",0,1)]:
+        ttk.Label(controles,text=("Detalhes existentes (sem ampliação)" if k=="detalhe" else "Cinema float32 (estética)" if k=="cinema" else k.capitalize())).pack(pady=(12,0));v=tk.DoubleVar(value=0 if k in ("detalhe","cinema") else 1);sliders[k]=v
         ttk.Scale(controles,from_=lo,to=hi,variable=v,orient="horizontal").pack(fill="x")
+    perfil_cinema=tk.StringVar(value="Suave")
+    ttk.Combobox(controles,textvariable=perfil_cinema,values=("Suave","NEON forte"),state="readonly").pack(fill="x",pady=(3,0))
+    geometria_ativa=tk.BooleanVar(value=False)
+    ttk.Checkbutton(controles,text="Retificar linhas e cantos (prévia)",variable=geometria_ativa).pack(fill="x",pady=(3,0))
+    nucleo_ativo=tk.BooleanVar(value=False)
+    ttk.Checkbutton(controles,text="Núcleo luminoso (barras comprovadas)",variable=nucleo_ativo).pack(fill="x",pady=(3,0))
+    def diagnostico_nucleo():
+        if estado["saida"] is None:return messagebox.showinfo("Núcleo luminoso","Abra uma imagem.")
+        try:
+            import numpy as np
+            from .nucleo_luminoso import process
+            im=estado["saida"]
+            if im.getchannel("A").getextrema()!=(255,255):return messagebox.showinfo("Núcleo luminoso","Diagnóstico requer imagem opaca.")
+            _,mask,regioes=process(np.asarray(im.convert("RGB")))
+            messagebox.showinfo("Núcleo luminoso (somente leitura)",f"{len(regioes)} barras com evidência; {int(mask.sum())} pixels candidatos.\nPrévias e arquivos não alterados. Não é recuperação óptica.")
+        except Exception as e:messagebox.showerror("Núcleo luminoso",str(e))
+    ttk.Button(controles,text="Diagnóstico de barras (sem alterar)",command=diagnostico_nucleo).pack(fill="x",pady=(3,0))
     ttk.Button(controles,text="Aplicar ajustes",command=manual,style="Accent.TButton").pack(fill="x",pady=12)
     ttk.Button(controles,text="Restaurar original",command=reset).pack(fill="x")
     def camadas():
@@ -363,10 +404,108 @@ def main():
         from .mesa_visao import abrir_mesa
         abrir_mesa(root,estado["saida"],rede)
     ttk.Button(controles,text="Engenharia óptica",command=engenharia_optica).pack(fill="x",pady=6)
+    def direcao_visual():
+        image=estado["saida"] if estado["saida"] is not None else estado["original"]
+        if image is None:return messagebox.showinfo("FOTON","Abra uma imagem.")
+        from .visual_palette import analyze,PROFILES
+        w=tk.Toplevel(root);w.title("MOTRIZ · Paleta da prévia");w.geometry("760x580")
+        profile=tk.StringVar(value="livre")
+        ttk.Label(w,text="Perfil de referência (nenhuma alteração na imagem)").pack(anchor="w",padx=12,pady=8)
+        ttk.Combobox(w,textvariable=profile,values=PROFILES,state="readonly").pack(anchor="w",padx=12)
+        body=ttk.Frame(w);body.pack(fill="both",expand=True,padx=12,pady=8)
+        def refresh(*_):
+            for child in body.winfo_children():child.destroy()
+            try:r=analyze(image,profile.get())
+            except (ValueError,RuntimeError) as ex:
+                ttk.Label(body,text=str(ex),wraplength=700).pack();return
+            def swatches(cores):
+                row=ttk.Frame(body);row.pack(fill="x",pady=3)
+                for cor in cores:
+                    cell=ttk.Frame(row);cell.pack(side="left",padx=3)
+                    tk.Label(cell,bg=cor,width=7,height=2).pack()
+                    ttk.Label(cell,text=cor).pack()
+            ttk.Label(body,text="Paleta observada · "+str(r["amostra_opaca"])+" pixels opacos").pack(anchor="w")
+            swatches([x["cor"] for x in r["paleta"]])
+            current=next((x for x in r["direcao"]["ranking"] if x["id"]=="amostra_da_imagem"),None)
+            ttk.Label(body,text="Aderência do original: "+(str(round(current["score"],3)) if current else "não avaliada")).pack(anchor="w")
+            for v in r["direcao"]["ranking"][:3]:
+                colors=next((x["cores"] for x in r["harmonia"]["variantes"] if x["modo"]==v["id"]),None)
+                if colors:
+                    ttk.Label(body,text=v["id"]+" · "+str(round(v["score"],3))).pack(anchor="w")
+                    swatches(colors)
+            ttk.Label(body,text=r["premissa"],wraplength=690).pack(anchor="w",pady=10)
+        ttk.Button(w,text="Analisar",command=refresh).pack(anchor="e",padx=12)
+        refresh()
+    ttk.Button(controles,text="MOTRIZ · Paleta da prévia",command=direcao_visual).pack(fill="x",pady=6)
     def ajustes():
         from .mesa_ajustes import abrir_mesa
         abrir_mesa(root,estado["saida"])
     ttk.Button(controles,text="Editor não destrutivo",command=ajustes).pack(fill="x",pady=6)
+    def diagnostico_4k():
+        if estado["saida"] is None:return messagebox.showinfo("Diagnóstico 4K","Abra uma imagem antes.")
+        try:
+            import numpy as np,cv2
+            from .diagnostico_4k import diagnosticar
+            im=estado["saida"]
+            # Não converter áreas transparentes sem fundo definido, para não interpretar pixels invisíveis.
+            if im.getchannel("A").getextrema()!=(255,255):return messagebox.showinfo("Diagnóstico 4K","Use uma imagem opaca; áreas transparentes não são evidência de detalhe.")
+            q=diagnosticar(cv2.cvtColor(np.asarray(im.convert("RGB")),cv2.COLOR_RGB2BGR))
+            titulo=f"{q['dimensoes'][0]} × {q['dimensoes'][1]} px"
+            linhas=[f"{round(z['fracao']*100)}% → {z['temporario'][0]} × {z['temporario'][1]} → original: PSNR {z['psnr']:.1f} dB; MAE {z['mae']:.2f}" for z in q["comparacoes"]]
+            rec=(f"Ensaio recomendado a {round(q['fracao_ensaio']*100)}% temporariamente." if q["fracao_ensaio"] else "Não há redução recomendada pelo teste.")
+            do=[]
+            if min(im.size)>=24:
+                from .diagnostico_estrutural import diagnosticar as analisar_estrutura
+                estrutural=analisar_estrutura(cv2.cvtColor(np.asarray(im.convert("RGB")),cv2.COLOR_RGB2BGR))
+                do=["Regiões estruturais: "+str(len(estrutural["regioes"])),", ".join(f"{k}: {v}" for k,v in estrutural["classes_contagem"].items()),"Classificação heurística: não comprova origem óptica; nenhuma correção automática."]
+            messagebox.showinfo("Diagnóstico 4K (somente leitura)","\n".join([titulo,*linhas,rec,*do,q["nota"],"Original e prévia intactos."]))
+        except Exception as e:messagebox.showerror("Diagnóstico 4K",str(e))
+    ttk.Button(controles,text="Diagnóstico 4K (sem alterar)",command=diagnostico_4k).pack(fill="x",pady=6)
+    def ensaios_externos():
+        if estado["saida"] is None:return messagebox.showinfo("Ensaios MOTRIZ","Abra uma imagem antes.")
+        from .ensaios_motriz import ensaiar
+        import queue,threading,numpy as np
+        conf=pasta/"motriz-modelos-config.json"
+        if not conf.is_file():return messagebox.showinfo("Ensaios MOTRIZ","Runtime local ainda não configurado. Nenhum modelo será baixado automaticamente.")
+        if estado["saida"].getchannel("A").getextrema()!=(255,255):return messagebox.showinfo("Ensaios MOTRIZ","Use uma prévia opaca para não tratar pixels transparentes como evidência.")
+        # Snapshot only for this read-only experiment; it is never written back into estado.
+        img=np.asarray(estado["saida"].convert("RGB")).copy()
+        w=tk.Toplevel(root);w.title("Ensaios locais MOTRIZ · sem alterar a imagem");w.geometry("960x580");w.transient(root);w.grab_set()
+        modo=tk.StringVar(value="HAT-L PSNR (recorte redundante)")
+        ttk.Combobox(w,textvariable=modo,values=("HAT-L PSNR (recorte redundante)","Depth Anything Small (mapa relativo)"),state="readonly").pack(fill="x",padx=12,pady=8)
+        nota=tk.StringVar(value="CPU local. Não modifica a prévia; HAT-L só em recorte central quando AREA 25% é justificável; Depth não mede distâncias.")
+        ttk.Label(w,textvariable=nota,wraplength=860).pack(padx=12,pady=8)
+        quadro=ttk.Frame(w);quadro.pack(fill="both",expand=True,padx=12);quadro.columnconfigure((0,1),weight=1);quadro.rowconfigure(1,weight=1)
+        ttk.Label(quadro,text="REFERÊNCIA DO ENSAIO").grid(row=0,column=0);ttk.Label(quadro,text="RESULTADO ESTIMADO").grid(row=0,column=1)
+        vistas=[ttk.Label(quadro,anchor="center") for _ in range(2)]
+        for i,l in enumerate(vistas):l.grid(row=1,column=i,sticky="nsew",padx=5,pady=6)
+        busy=[False];fotos_local=[];q=queue.Queue()
+        def fechar():
+            if busy[0]:nota.set("Aguarde a execução local em andamento (limite 150 segundos).")
+            else:w.destroy()
+        w.protocol("WM_DELETE_WINDOW",fechar)
+        def receber():
+            if not w.winfo_exists():return
+            try:tipo,payload=q.get_nowait()
+            except queue.Empty:w.after(150,receber);return
+            busy[0]=False;bot.configure(state="normal")
+            if tipo=="erro":nota.set(str(payload));return
+            a,b,meta=payload;fotos_local.clear()
+            for label,arr in zip(vistas,(a,b)):
+                pic=Image.fromarray(arr);pic.thumbnail((420,400));photo=ImageTk.PhotoImage(pic);label.configure(image=photo);fotos_local.append(photo)
+            nota.set(meta["modo"]+" · Sem alteração do original/prévia. "+("Mapa relativo; arte abstrata pode ser imprecisa." if "metrica" in meta else "Sem recuperação óptica comprovada; PSNR vs prévia atual %.1f dB."%meta["psnr_vs_referencia_atual"]))
+        def executar_ensaio():
+            if busy[0]:return
+            busy[0]=True;bot.configure(state="disabled");nota.set("Executando motor local em CPU… (não altera suas imagens)");escolhido="hatl" if modo.get().startswith("HAT-L") else "depth"
+            def worker():
+                try:q.put(("ok",ensaiar(img,escolhido,conf)))
+                except Exception as e:q.put(("erro",str(e)))
+            threading.Thread(target=worker,daemon=True).start();w.after(150,receber)
+        bot=ttk.Button(w,text="Executar ensaio local (CPU)",command=executar_ensaio);bot.pack(fill="x",padx=12,pady=6)
+        ttk.Button(w,text="Fechar",command=fechar).pack(pady=6)
+    ttk.Button(controles,text="Ensaios MOTRIZ (HAT-L / Depth)",command=ensaios_externos).pack(fill="x",pady=6)
+
+
     _integrar_janela(root,barra,titulo,tk,ttk)
     root.mainloop()
 if __name__=="__main__":main()

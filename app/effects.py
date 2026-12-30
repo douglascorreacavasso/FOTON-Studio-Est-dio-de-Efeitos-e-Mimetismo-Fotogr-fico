@@ -3,11 +3,27 @@ import math
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps, ImageChops, ImageStat
 
 MAX_PIXELS=20_000_000
+
+class _RealceDetalhes:
+    """Receita determinística de textura existente; sem reconstrução óptica."""
+    def __init__(self,image):self.image=image
+    def enhance(self,valor):
+        import cv2
+        import numpy as np
+        from .realce_detalhes import realcar
+        bgr=cv2.cvtColor(np.asarray(self.image.convert("RGB")),cv2.COLOR_RGB2BGR)
+        return Image.fromarray(cv2.cvtColor(realcar(bgr,float(valor)),cv2.COLOR_BGR2RGB))
+
 OPERADORES={
  "brilho":(0.5,1.8,ImageEnhance.Brightness),
  "contraste":(0.5,1.8,ImageEnhance.Contrast),
  "saturacao":(0.0,2.0,ImageEnhance.Color),
  "nitidez":(0.0,2.0,ImageEnhance.Sharpness),
+ "detalhe":(0.0,1.5,_RealceDetalhes),
+ "cinema":(0.0,1.0,_RealceDetalhes),
+ "cinema_neon":(0.0,1.0,_RealceDetalhes),
+ "geometria":(0.0,1.0,_RealceDetalhes),
+ "nucleo_luminoso":(0.0,1.0,_RealceDetalhes),
 }
 
 def abrir(path):
@@ -30,7 +46,34 @@ def aplicar(im, receita):
         if not lo<=v<=hi or not math.isfinite(v):
             raise ValueError("Parâmetro fora dos limites.")
         alpha=out.getchannel("A")
-        out=fn(out.convert("RGB")).enhance(v).convert("RGBA")
+        if op in ("detalhe", "cinema", "cinema_neon", "geometria", "nucleo_luminoso"):
+            import cv2
+            import numpy as np
+            from .realce_detalhes import realcar
+            a=np.asarray(out.convert("RGB"))
+            # Não alterar áreas transparentes ou parcialmente transparentes nem halos próximos.
+            prot=cv2.dilate((np.asarray(alpha)<255).astype(np.uint8),np.ones((9,9),np.uint8))>0
+            if op=="nucleo_luminoso":
+                from .nucleo_luminoso import process
+                rgb=a.copy()
+                if v:
+                    estimada,mask,_=process(a)
+                    aceitar=mask & ~prot
+                    rgb[aceitar]=np.rint(a[aceitar].astype(np.float32)*(1-float(v))+estimada[aceitar].astype(np.float32)*float(v)).astype(np.uint8)
+                out=Image.fromarray(rgb).convert("RGBA")
+            elif op=="geometria":
+                from .geometria_evidenciada import corrigir
+                rgb=a.copy() if not v else corrigir(a,intensidade=float(v),proteger=prot)[0]
+                out=Image.fromarray(rgb).convert("RGBA")
+            else:
+                if op in ("cinema","cinema_neon"):
+                    from .cinematografico import cinema
+                    b=cinema(cv2.cvtColor(a,cv2.COLOR_RGB2BGR),float(v),proteger=prot,perfil="neon" if op=="cinema_neon" else "suave")
+                else:
+                    b=realcar(cv2.cvtColor(a,cv2.COLOR_RGB2BGR),float(v),proteger=prot)
+                out=Image.fromarray(cv2.cvtColor(b,cv2.COLOR_BGR2RGB)).convert("RGBA")
+        else:
+            out=fn(out.convert("RGB")).enhance(v).convert("RGBA")
         out.putalpha(alpha)
     return out
 
