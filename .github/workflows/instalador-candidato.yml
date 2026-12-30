@@ -69,7 +69,7 @@ jobs:
           $p = Start-Process $exe -ArgumentList @('--qa-optics-file',('"{0}"' -f $optica)) -WindowStyle Hidden -Wait -PassThru
           if ($p.ExitCode -ne 0 -or !(Test-Path $optica)) { throw 'Autoteste de realce/cinema congelado falhou' }
           $o = Get-Content $optica -Raw | ConvertFrom-Json
-          if (!$o.ok -or !$o.realce_detalhes -or !$o.cinema_float32 -or !$o.alpha_unchanged -or !$o.zero_identity -or !$o.original_dimensions -or $o.optical_reconstruction -or $o.psnr_after -le $o.psnr_before -or $o.cinema_pixels_changed -lt 1) { throw 'Recibo de realce/cinema congelado divergente' }
+          if (!$o.ok -or !$o.realce_detalhes -or !$o.cinema_float32 -or !$o.neon_preset -or !$o.alpha_unchanged -or !$o.zero_identity -or !$o.original_dimensions -or $o.optical_reconstruction -or $o.psnr_after -le $o.psnr_before -or $o.cinema_pixels_changed -lt 1) { throw 'Recibo de realce/cinema congelado divergente' }
           $icon = Get-FileHash (Join-Path $pasta 'identidade_visual/app.ico') -Algorithm SHA256
           if ($icon.Hash.ToLowerInvariant() -ne 'e9608de9b4e6947aaf0974625a3b51057d401d029ac4233a38061d3b5aa5c6e0') { throw 'Icone original divergente' }
           $uninstall = Join-Path $pasta 'unins000.exe'
