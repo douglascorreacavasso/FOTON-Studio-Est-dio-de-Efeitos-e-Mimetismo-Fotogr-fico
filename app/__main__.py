@@ -164,7 +164,9 @@ def main():
     ttk.Label(painel,text="ORIGINAL").grid(row=0,column=0);ttk.Label(painel,text="PRÉVIA").grid(row=0,column=1)
     views=[ttk.Label(painel,anchor="center"),ttk.Label(painel,anchor="center")]
     for i,v in enumerate(views):v.grid(row=1,column=i,sticky="nsew",padx=5,pady=5)
-    ttk.Label(root,textvariable=status,wraplength=1080).pack(fill="x",padx=14,pady=12)
+    barra_status=ttk.Frame(root);barra_status.pack(side="bottom",fill="x",padx=14,pady=8,before=centro)
+    barra_status.columnconfigure(0,weight=1)
+    ttk.Label(barra_status,textvariable=status,wraplength=810).grid(row=0,column=0,sticky="ew",padx=(0,8))
     def mostrar():
         fotos=[]
         for v,im in zip(views,[estado["original"],estado["saida"]]):
@@ -357,6 +359,10 @@ def main():
         ttk.Button(b,text="Atualizar",command=atualizar_lista).pack(side="left",padx=4)
         box.bind("<<ListboxSelect>>",mostrar_receita)
         atualizar_lista()
+    def mesa_wiener():
+        from .mesa_wiener import abrir_mesa
+        abrir_mesa(root,estado["original"],estado["origem"])
+    ttk.Button(barra_status,text="Wiener calibrado",command=mesa_wiener).grid(row=0,column=1,sticky="e")
     for label,cmd in [("Abrir imagem",abrir_imagem),("Mimetizar efeito",mimetismo),("CAIN R24 • Variações",cain_creative),("Biblioteca de receitas",biblioteca),("Exportar PNG",salvar)]:
         ttk.Button(barra,text=label,command=cmd,style="Accent.TButton" if label.startswith("CAIN") else "TButton").pack(side="left",padx=4)
     sliders={}
@@ -451,10 +457,6 @@ def main():
             messagebox.showinfo("Diagnóstico 4K (somente leitura)","\n".join([titulo,*linhas,rec,*do,q["nota"],"Original e prévia intactos."]))
         except Exception as e:messagebox.showerror("Diagnóstico 4K",str(e))
     ttk.Button(controles,text="Diagnóstico 4K (sem alterar)",command=diagnostico_4k).pack(fill="x",pady=6)
-    def mesa_wiener():
-        from .mesa_wiener import abrir_mesa
-        abrir_mesa(root,estado["original"],estado["origem"])
-    ttk.Button(controles,text="Wiener calibrado (prévia local)",command=mesa_wiener).pack(fill="x",pady=6)
     def ensaios_externos():
         if estado["saida"] is None:return messagebox.showinfo("Ensaios MOTRIZ","Abra uma imagem antes.")
         from .ensaios_motriz import ensaiar
