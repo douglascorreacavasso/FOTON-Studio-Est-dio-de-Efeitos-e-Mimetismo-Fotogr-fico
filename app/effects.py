@@ -22,6 +22,7 @@ OPERADORES={
  "detalhe":(0.0,1.5,_RealceDetalhes),
  "cinema":(0.0,1.0,_RealceDetalhes),
  "cinema_neon":(0.0,1.0,_RealceDetalhes),
+ "geometria":(0.0,1.0,_RealceDetalhes),
 }
 
 def abrir(path):
@@ -44,19 +45,24 @@ def aplicar(im, receita):
         if not lo<=v<=hi or not math.isfinite(v):
             raise ValueError("Parâmetro fora dos limites.")
         alpha=out.getchannel("A")
-        if op in ("detalhe", "cinema", "cinema_neon"):
+        if op in ("detalhe", "cinema", "cinema_neon", "geometria"):
             import cv2
             import numpy as np
             from .realce_detalhes import realcar
             a=np.asarray(out.convert("RGB"))
             # Não alterar áreas transparentes ou parcialmente transparentes nem halos próximos.
             prot=cv2.dilate((np.asarray(alpha)<255).astype(np.uint8),np.ones((9,9),np.uint8))>0
-            if op in ("cinema","cinema_neon"):
-                from .cinematografico import cinema
-                b=cinema(cv2.cvtColor(a,cv2.COLOR_RGB2BGR),float(v),proteger=prot,perfil="neon" if op=="cinema_neon" else "suave")
+            if op=="geometria":
+                from .geometria_evidenciada import corrigir
+                rgb=a.copy() if not v else corrigir(a,intensidade=float(v),proteger=prot)[0]
+                out=Image.fromarray(rgb).convert("RGBA")
             else:
-                b=realcar(cv2.cvtColor(a,cv2.COLOR_RGB2BGR),float(v),proteger=prot)
-            out=Image.fromarray(cv2.cvtColor(b,cv2.COLOR_BGR2RGB)).convert("RGBA")
+                if op in ("cinema","cinema_neon"):
+                    from .cinematografico import cinema
+                    b=cinema(cv2.cvtColor(a,cv2.COLOR_RGB2BGR),float(v),proteger=prot,perfil="neon" if op=="cinema_neon" else "suave")
+                else:
+                    b=realcar(cv2.cvtColor(a,cv2.COLOR_RGB2BGR),float(v),proteger=prot)
+                out=Image.fromarray(cv2.cvtColor(b,cv2.COLOR_BGR2RGB)).convert("RGBA")
         else:
             out=fn(out.convert("RGB")).enhance(v).convert("RGBA")
         out.putalpha(alpha)
