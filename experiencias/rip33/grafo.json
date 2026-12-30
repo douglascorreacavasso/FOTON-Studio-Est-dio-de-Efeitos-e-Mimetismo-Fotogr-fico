@@ -1,0 +1,516 @@
+{
+  "schema": "mimicry-experience-graph/1",
+  "id": "rip33-foton",
+  "role": "Foton",
+  "source": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/tree/f5a5988da04d212d997956895cd90f07ea8dc624",
+  "nodes": [
+    {
+      "id": "lesson",
+      "type": "lesson",
+      "label": "Avaliar resolução, contraste e duplicatas separadamente da visibilidade do personagem. A câmera aérea melhorou a leitura de MarsCode 01 e 05.",
+      "tags": [
+        "rip33",
+        "Foton"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "DroneFarm-01",
+      "type": "evidence",
+      "label": "Foton / DroneFarm-01",
+      "source": "amostras.json#/0",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "DroneFarm-02",
+      "type": "evidence",
+      "label": "Foton / DroneFarm-02",
+      "source": "amostras.json#/1",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "DroneFarm-03",
+      "type": "evidence",
+      "label": "Foton / DroneFarm-03",
+      "source": "amostras.json#/2",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "DroneFarm-04",
+      "type": "evidence",
+      "label": "Foton / DroneFarm-04",
+      "source": "amostras.json#/3",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "DroneFarm-05",
+      "type": "evidence",
+      "label": "Foton / DroneFarm-05",
+      "source": "amostras.json#/4",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "DroneFarm-06",
+      "type": "evidence",
+      "label": "Foton / DroneFarm-06",
+      "source": "amostras.json#/5",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "DroneFarm-07",
+      "type": "evidence",
+      "label": "Foton / DroneFarm-07",
+      "source": "amostras.json#/6",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "DroneFarm-08",
+      "type": "evidence",
+      "label": "Foton / DroneFarm-08",
+      "source": "amostras.json#/7",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "MarsCode-01",
+      "type": "evidence",
+      "label": "Foton / MarsCode-01",
+      "source": "amostras.json#/8",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "MarsCode-02",
+      "type": "evidence",
+      "label": "Foton / MarsCode-02",
+      "source": "amostras.json#/9",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "MarsCode-03",
+      "type": "evidence",
+      "label": "Foton / MarsCode-03",
+      "source": "amostras.json#/10",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "MarsCode-04",
+      "type": "evidence",
+      "label": "Foton / MarsCode-04",
+      "source": "amostras.json#/11",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "MarsCode-05",
+      "type": "evidence",
+      "label": "Foton / MarsCode-05",
+      "source": "amostras.json#/12",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "MarsCode-06",
+      "type": "evidence",
+      "label": "Foton / MarsCode-06",
+      "source": "amostras.json#/13",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "MarsCode-07",
+      "type": "evidence",
+      "label": "Foton / MarsCode-07",
+      "source": "amostras.json#/14",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "CyberGrid-01",
+      "type": "evidence",
+      "label": "Foton / CyberGrid-01",
+      "source": "amostras.json#/15",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "CyberGrid-02",
+      "type": "evidence",
+      "label": "Foton / CyberGrid-02",
+      "source": "amostras.json#/16",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "CyberGrid-03",
+      "type": "evidence",
+      "label": "Foton / CyberGrid-03",
+      "source": "amostras.json#/17",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "CyberGrid-04",
+      "type": "evidence",
+      "label": "Foton / CyberGrid-04",
+      "source": "amostras.json#/18",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "CyberGrid-05",
+      "type": "evidence",
+      "label": "Foton / CyberGrid-05",
+      "source": "amostras.json#/19",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "CyberGrid-06",
+      "type": "evidence",
+      "label": "Foton / CyberGrid-06",
+      "source": "amostras.json#/20",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "CyberGrid-07",
+      "type": "evidence",
+      "label": "Foton / CyberGrid-07",
+      "source": "amostras.json#/21",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "CyberGrid-08",
+      "type": "evidence",
+      "label": "Foton / CyberGrid-08",
+      "source": "amostras.json#/22",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "EcoCode-01",
+      "type": "evidence",
+      "label": "Foton / EcoCode-01",
+      "source": "amostras.json#/23",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "EcoCode-02",
+      "type": "evidence",
+      "label": "Foton / EcoCode-02",
+      "source": "amostras.json#/24",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "EcoCode-03",
+      "type": "evidence",
+      "label": "Foton / EcoCode-03",
+      "source": "amostras.json#/25",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "EcoCode-04",
+      "type": "evidence",
+      "label": "Foton / EcoCode-04",
+      "source": "amostras.json#/26",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "EcoCode-05",
+      "type": "evidence",
+      "label": "Foton / EcoCode-05",
+      "source": "amostras.json#/27",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "EcoCode-06",
+      "type": "evidence",
+      "label": "Foton / EcoCode-06",
+      "source": "amostras.json#/28",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "EcoCode-07",
+      "type": "evidence",
+      "label": "Foton / EcoCode-07",
+      "source": "amostras.json#/29",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "EcoCode-08",
+      "type": "evidence",
+      "label": "Foton / EcoCode-08",
+      "source": "amostras.json#/30",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "EcoCode-09",
+      "type": "evidence",
+      "label": "Foton / EcoCode-09",
+      "source": "amostras.json#/31",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "EcoCode-10",
+      "type": "evidence",
+      "label": "Foton / EcoCode-10",
+      "source": "amostras.json#/32",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "DroneFarm-01",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "DroneFarm-02",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "DroneFarm-03",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "DroneFarm-04",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "DroneFarm-05",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "DroneFarm-06",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "DroneFarm-07",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "DroneFarm-08",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "MarsCode-01",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "MarsCode-02",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "MarsCode-03",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "MarsCode-04",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "MarsCode-05",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "MarsCode-06",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "MarsCode-07",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "CyberGrid-01",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "CyberGrid-02",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "CyberGrid-03",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "CyberGrid-04",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "CyberGrid-05",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "CyberGrid-06",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "CyberGrid-07",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "CyberGrid-08",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "EcoCode-01",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "EcoCode-02",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "EcoCode-03",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "EcoCode-04",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "EcoCode-05",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "EcoCode-06",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "EcoCode-07",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "EcoCode-08",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "EcoCode-09",
+      "to": "lesson",
+      "type": "supports"
+    },
+    {
+      "from": "EcoCode-10",
+      "to": "lesson",
+      "type": "supports"
+    }
+  ],
+  "neural_training": false
+}

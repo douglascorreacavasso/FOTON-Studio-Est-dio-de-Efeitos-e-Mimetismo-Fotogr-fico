@@ -1,0 +1,365 @@
+[
+  {
+    "id": "DroneFarm-01",
+    "sha256": "15845e433b5a40ca2ea7bd2008e6d4979b663092d8623b8e62245868c620fdbc",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 42.502354309972205,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "DroneFarm-02",
+    "sha256": "8b716f7ad21af8791ec9119362be433d45b99445dfea0e0d1d1da0cbd7284288",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 42.2448761623846,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "DroneFarm-03",
+    "sha256": "65c7ffa11401572e6ec4511c9681572feb2901ff370c5edc307dce6f14615883",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 46.52183745737034,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "DroneFarm-04",
+    "sha256": "0f5b7fae433a4ed67a3fe76fa72d5277748adc5ce349283619b4632cb2b55a4a",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 46.41876595096364,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "DroneFarm-05",
+    "sha256": "21c1a195a7c7a3f074c20ad40503eacdc4e09facbd3315307226f13c2ec03f92",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 44.758442994922014,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "DroneFarm-06",
+    "sha256": "1aa945ebda167e7efed3d80ad7f42e7cc7e46a664e070208dcb27e8aa27085f6",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 43.43334882850697,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "DroneFarm-07",
+    "sha256": "f386434a9ea9bc8bdf217f5b2e0879328b7fba6263e1309323bde785bc3fc2c4",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 44.7392197777065,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "DroneFarm-08",
+    "sha256": "4a4c7d8e8677892fedfa68fdcc935e93fafeb699f3eaf85b6258af1b4daef0af",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 41.26996258260028,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "MarsCode-01",
+    "sha256": "3413b7b45ea4391f986c85411efc9fd38cfb7a6890e6372bc39967a7103dbc36",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 21.837985783354846,
+    "gate": "CAIN-R19",
+    "camera": "top"
+  },
+  {
+    "id": "MarsCode-02",
+    "sha256": "171dee59d813bf23647f41ba19910e8af43d52c3b8621c82e416004a45f75cdf",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 44.06096801496607,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "MarsCode-03",
+    "sha256": "b980534759d856c6cf5e569059a4cd2663418daa14027988a1cc2c29952a8f14",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 40.497797576759375,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "MarsCode-04",
+    "sha256": "4d33d0107a18d5d53bb23b412a487714d2c815e55d75678433d3705c5d3accb6",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 43.68994920925044,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "MarsCode-05",
+    "sha256": "85d870c4a180c3cfde27b14f46b6836ccc37d7ff77b79e0f4393978cad21b927",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 23.595274870716228,
+    "gate": "CAIN-R19",
+    "camera": "top"
+  },
+  {
+    "id": "MarsCode-06",
+    "sha256": "ba881b0c9de3334b8f7d8a865bad377fc22b27d04ea2285fd3ddf93ec8b1a476",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 40.61550956580775,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "MarsCode-07",
+    "sha256": "9fd1eb2f4980a26a77f2c791b3b10ac24009b3031274794e28d775a38699019f",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 41.076521732679026,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "CyberGrid-01",
+    "sha256": "1a2123f0b369a9a0cc46b46e29e4c6d2ce5af491cf6ed61055e2f5aea3268ce7",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 26.024840356112197,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "CyberGrid-02",
+    "sha256": "9c368958301932f4ec839329688b0a2a4752b8329e9dea146f082e564b4702a3",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 24.502603852666336,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "CyberGrid-03",
+    "sha256": "c5dd1424e9f8004a09765131828bbc5bfc47d7b157998237060985464c99a459",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 24.33681675272206,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "CyberGrid-04",
+    "sha256": "adc6f77971933a937ccc1fe7b83abbcededf2a43797c72b449234a4ae4ff2846",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 26.97586998454036,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "CyberGrid-05",
+    "sha256": "d47daf48bc9551f1401578c1275fd538240cde561d463d9176224ce09e03b34e",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 26.852319491555445,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "CyberGrid-06",
+    "sha256": "ae0156d48a557472a8ae9391d380820a72d05e75666f275ff586c2d164737e0a",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 26.54316950083173,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "CyberGrid-07",
+    "sha256": "5e15265803d9df0f342b322b4d4addfaf58a047ab437eb3362fe240fadaab329",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 27.730734448479094,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "CyberGrid-08",
+    "sha256": "2a9284c95897bbf87a27ded5d2cad8ea65748c6b878ca6683279ac083ef8d669",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 29.64059324552205,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "EcoCode-01",
+    "sha256": "d1d0d9e2e9bc88e54d1d9e511f36884b788136d2492dc9856b589fa213bbb6b7",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 43.4210477949832,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "EcoCode-02",
+    "sha256": "68d38de07efc962c619ebd024f0f10b90273a1a37d9987441243aebd02b93a6d",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 48.66706514489027,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "EcoCode-03",
+    "sha256": "d663110b63f36e9aad76f2f55548687b1d281e266c6f16f2bcf23cc0f4da05e0",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 38.699108195466785,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "EcoCode-04",
+    "sha256": "a172e5322ebc7d100e604b8913687c5cc7f34a6b83dc82ea9d7ca24b30e9961f",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 42.22523788295265,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "EcoCode-05",
+    "sha256": "29b6e88e54bb8668e73f940e28a8c9c8d61f4d9e548e03b8215caa6f7ee46fd9",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 37.97153298837173,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "EcoCode-06",
+    "sha256": "3c1b3d5da6c4e5f4fb7ddc997fe5c403f7e88b375899ea4e6b5a38d2d7f9f672",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 37.68809845942186,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "EcoCode-07",
+    "sha256": "b2d6c8db6c1228ddd6241ed07b977af6d0309ea861de3b9385934d32ce96c4b5",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 42.66580206467592,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "EcoCode-08",
+    "sha256": "3547914a0d2b0130d9b10e62402109947b93e45bbe991098dbd32f22df72c485",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 45.09628377090968,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "EcoCode-09",
+    "sha256": "ef2f5e064c70ac640b72ad07a153d152698fd154d4906b15eb4460b75e63311d",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 39.2340594110577,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  },
+  {
+    "id": "EcoCode-10",
+    "sha256": "5d6ee5d3c6e6d7c29ef6fd98350b9a53c204ee8eead67e7da90b7596274486ec",
+    "size": [
+      1520,
+      1040
+    ],
+    "sd": 45.41441753668156,
+    "gate": "CAIN-R19",
+    "camera": "auto"
+  }
+]
