@@ -451,6 +451,10 @@ def main():
             messagebox.showinfo("Diagnóstico 4K (somente leitura)","\n".join([titulo,*linhas,rec,*do,q["nota"],"Original e prévia intactos."]))
         except Exception as e:messagebox.showerror("Diagnóstico 4K",str(e))
     ttk.Button(controles,text="Diagnóstico 4K (sem alterar)",command=diagnostico_4k).pack(fill="x",pady=6)
+    def mesa_wiener():
+        from .mesa_wiener import abrir_mesa
+        abrir_mesa(root,estado["original"],estado["origem"])
+    ttk.Button(controles,text="Wiener calibrado (prévia local)",command=mesa_wiener).pack(fill="x",pady=6)
     def ensaios_externos():
         if estado["saida"] is None:return messagebox.showinfo("Ensaios MOTRIZ","Abra uma imagem antes.")
         from .ensaios_motriz import ensaiar

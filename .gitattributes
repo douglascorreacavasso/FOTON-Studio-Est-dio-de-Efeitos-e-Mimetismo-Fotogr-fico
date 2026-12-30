@@ -4,5 +4,5 @@
 # Preserve exact pinned CAIN bytes on every checkout.
 app/cain-r19/** -text
 
-# Preserve the exact MOTRIZ luminous-core module.
-app/nucleo_luminoso.py -text
+# Preserve the MOTRIZ/FOTON calibrated raster motor byte for byte.
+app/wiener_calibrado.py -text
