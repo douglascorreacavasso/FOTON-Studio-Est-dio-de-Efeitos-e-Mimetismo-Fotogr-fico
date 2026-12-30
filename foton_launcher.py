@@ -119,6 +119,11 @@ if __name__=="__main__":
     elif len(sys.argv)==3 and sys.argv[1]=="--qa-structural-file":
         try:qa_structural(sys.argv[2])
         except Exception:sys.exit(1)
+    elif len(sys.argv)==3 and sys.argv[1]=="--qa-semantica-wiener-file":
+        try:
+            from app.qa_semantica_wiener import executar
+            executar(sys.argv[2])
+        except Exception:sys.exit(1)
     elif len(sys.argv)==5 and sys.argv[1]=="--qa-modelos-locais-file":
         try:qa_modelos_locais(sys.argv[2],sys.argv[3],sys.argv[4])
         except Exception:sys.exit(1)

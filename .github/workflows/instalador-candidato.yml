@@ -75,6 +75,11 @@ jobs:
           if ($p.ExitCode -ne 0 -or !(Test-Path $estrutural)) { throw 'Autoteste estrutural congelado falhou' }
           $e = Get-Content $estrutural -Raw | ConvertFrom-Json
           if (!$e.ok -or !$e.geometria_evidenciada -or !$e.curva_intacta -or !$e.zero_identidade -or !$e.diagnostico_4k -or !$e.diagnostico_estrutural -or !$e.sem_escrita -or !$e.externo_config_guard -or $e.psnr_after -le $e.psnr_before) { throw 'Recibo estrutural congelado divergente' }
+          $semantica = Join-Path (Resolve-Path candidato).Path 'qa-semantica-wiener.json'
+          $p = Start-Process $exe -ArgumentList @('--qa-semantica-wiener-file',('"{0}"' -f $semantica)) -WindowStyle Hidden -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or !(Test-Path $semantica)) { throw 'Autoteste semântico/Wiener congelado falhou' }
+          $q = Get-Content $semantica -Raw | ConvertFrom-Json
+          if (!$q.ok -or !$q.semantico -or !$q.no_auto_apply -or !$q.roi_guard -or !$q.opt_in_guard -or !$q.outside_mask_exact -or !$q.reject_continuous -or !$q.wiener_calibrado -or !$q.wiener_reject_mismatch -or $q.wiener_psnr_after -le $q.wiener_psnr_before -or $q.optical_reconstruction) { throw 'Recibo semântico/Wiener congelado divergente' }
           $icon = Get-FileHash (Join-Path $pasta 'identidade_visual/app.ico') -Algorithm SHA256
           if ($icon.Hash.ToLowerInvariant() -ne 'e9608de9b4e6947aaf0974625a3b51057d401d029ac4233a38061d3b5aa5c6e0') { throw 'Icone original divergente' }
           $uninstall = Join-Path $pasta 'unins000.exe'
