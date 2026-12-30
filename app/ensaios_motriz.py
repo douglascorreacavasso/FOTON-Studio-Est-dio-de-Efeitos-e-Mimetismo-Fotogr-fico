@@ -54,8 +54,22 @@ def ensaiar(rgb,modo,config):
     flags=getattr(subprocess,'CREATE_NO_WINDOW',0);temp=Path(tempfile.mkdtemp(prefix='ensaio-',dir=work));src=temp/'entrada.npy';dst=temp/'resultado.npy'
     try:
         np.save(src,entrada,allow_pickle=False)
-        proc=subprocess.run([str(py),'-B','-I','-c',WORKER,modo,str(root),str(src),str(dst)],env=env,cwd=str(temp),capture_output=True,timeout=150,creationflags=flags)
-        if proc.returncode or not dst.is_file():raise ValueError('motor local falhou: '+proc.stderr.decode(errors='replace')[-1000:])
+        cmd=[str(py),'-B','-I','-c',WORKER,modo,str(root),str(src),str(dst)]
+        # PyInstaller on Windows sets its own DLL directory, inherited by a child.
+        # Temporarily restore native search during creation of the external Python process.
+        if os.name=='nt' and getattr(sys,'frozen',False):
+            import ctypes
+            frozen_dir=str(getattr(sys,'_MEIPASS',Path(sys.executable).parent))
+            env['PATH']=os.pathsep.join(x for x in env.get('PATH','').split(os.pathsep) if not x.lower().startswith(frozen_dir.lower()))
+            dll=ctypes.windll.kernel32.SetDllDirectoryW
+            if not dll(None):raise ValueError('nao foi possivel isolar a busca DLL do runtime externo')
+            try:proc=subprocess.Popen(cmd,env=env,cwd=str(temp),stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=flags)
+            finally:dll(frozen_dir)
+        else:proc=subprocess.Popen(cmd,env=env,cwd=str(temp),stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=flags)
+        try:stdout,stderr=proc.communicate(timeout=150)
+        except subprocess.TimeoutExpired:
+            proc.kill();proc.communicate();raise ValueError('tempo limite de 150 s no ensaio CPU')
+        if proc.returncode or not dst.is_file():raise ValueError('motor local falhou: '+stderr.decode(errors='replace')[-1000:])
         z=np.load(dst,allow_pickle=False)
         if modo=='hatl':
             if z.shape!=ref.shape or z.dtype!=np.uint8:raise ValueError('saida HAT-L incompatível')
