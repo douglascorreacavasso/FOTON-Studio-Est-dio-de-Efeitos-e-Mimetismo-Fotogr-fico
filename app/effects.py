@@ -20,6 +20,7 @@ OPERADORES={
  "saturacao":(0.0,2.0,ImageEnhance.Color),
  "nitidez":(0.0,2.0,ImageEnhance.Sharpness),
  "detalhe":(0.0,1.5,_RealceDetalhes),
+ "cinema":(0.0,1.0,_RealceDetalhes),
 }
 
 def abrir(path):
@@ -42,14 +43,18 @@ def aplicar(im, receita):
         if not lo<=v<=hi or not math.isfinite(v):
             raise ValueError("Parâmetro fora dos limites.")
         alpha=out.getchannel("A")
-        if op=="detalhe":
+        if op in ("detalhe", "cinema"):
             import cv2
             import numpy as np
             from .realce_detalhes import realcar
             a=np.asarray(out.convert("RGB"))
             # Não alterar áreas transparentes ou parcialmente transparentes nem halos próximos.
             prot=cv2.dilate((np.asarray(alpha)<255).astype(np.uint8),np.ones((9,9),np.uint8))>0
-            b=realcar(cv2.cvtColor(a,cv2.COLOR_RGB2BGR),float(v),proteger=prot)
+            if op=="cinema":
+                from .cinematografico import cinema
+                b=cinema(cv2.cvtColor(a,cv2.COLOR_RGB2BGR),float(v),proteger=prot)
+            else:
+                b=realcar(cv2.cvtColor(a,cv2.COLOR_RGB2BGR),float(v),proteger=prot)
             out=Image.fromarray(cv2.cvtColor(b,cv2.COLOR_BGR2RGB)).convert("RGBA")
         else:
             out=fn(out.convert("RGB")).enhance(v).convert("RGBA")
