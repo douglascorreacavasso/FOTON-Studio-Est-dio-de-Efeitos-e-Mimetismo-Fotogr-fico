@@ -363,6 +363,10 @@ def main():
         from .mesa_wiener import abrir_mesa
         abrir_mesa(root,estado["original"],estado["origem"])
     ttk.Button(barra_status,text="Wiener calibrado",command=mesa_wiener).grid(row=0,column=1,sticky="e")
+    def abrir_semantico():
+        from .laboratorio_semantico import abrir_laboratorio_semantico
+        abrir_laboratorio_semantico(root,estado["saida"],estado["origem"])
+    ttk.Button(barra_status,text="Laboratório semântico",command=abrir_semantico).grid(row=0,column=2,sticky="e",padx=(4,0))
     for label,cmd in [("Abrir imagem",abrir_imagem),("Mimetizar efeito",mimetismo),("CAIN R24 • Variações",cain_creative),("Biblioteca de receitas",biblioteca),("Exportar PNG",salvar)]:
         ttk.Button(barra,text=label,command=cmd,style="Accent.TButton" if label.startswith("CAIN") else "TButton").pack(side="left",padx=4)
     sliders={}

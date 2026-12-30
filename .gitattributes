@@ -6,3 +6,8 @@ app/cain-r19/** -text
 
 # Preserve the MOTRIZ/FOTON calibrated raster motor byte for byte.
 app/wiener_calibrado.py -text
+
+# Preserve canonical MOTRIZ semantic cores.
+app/motor_semantico.py -text
+app/emissao_discreta.py -text
+app/interpretacao_semantica.py -text
