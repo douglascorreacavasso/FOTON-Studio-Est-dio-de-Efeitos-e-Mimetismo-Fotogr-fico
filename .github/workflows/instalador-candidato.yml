@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, candidate/cain-r24-foton, candidate/motriz-visual-foton-0121]
-    paths: ['VERSION', 'instalador.json', 'app/**', 'foton_launcher.py', 'ferramentas_instalador/**', 'ferramentas/**', 'requirements*.txt', '.github/workflows/instalador-candidato.yml']
+    paths: ['VERSION', 'instalador.json', 'app/**', 'foton_launcher.py', 'ferramentas_instalador/**', 'ferramentas/**', 'requirements*.txt', 'tests/**', '.github/workflows/instalador-candidato.yml']
 permissions:
   contents: read
 jobs:
@@ -65,6 +65,11 @@ jobs:
           if ($p.ExitCode -ne 0 -or !(Test-Path $runtime)) { throw 'Autoteste R24 congelado falhou' }
           $r = Get-Content $runtime -Raw | ConvertFrom-Json
           if (!$r.ok -or $r.versao -ne (Get-Content VERSION -Raw).Trim() -or $r.planning_engine -ne 'CAIN R24' -or $r.cain_proposals -lt 2 -or !$r.original_unchanged -or !$r.no_training -or !$r.motriz_visual_palette) { throw 'Recibo R24 congelado divergente' }
+          $optica = Join-Path (Resolve-Path candidato).Path 'qa-optics.json'
+          $p = Start-Process $exe -ArgumentList @('--qa-optics-file',('"{0}"' -f $optica)) -WindowStyle Hidden -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or !(Test-Path $optica)) { throw 'Autoteste de realce/cinema congelado falhou' }
+          $o = Get-Content $optica -Raw | ConvertFrom-Json
+          if (!$o.ok -or !$o.realce_detalhes -or !$o.cinema_float32 -or !$o.alpha_unchanged -or !$o.zero_identity -or !$o.original_dimensions -or $o.optical_reconstruction -or $o.psnr_after -le $o.psnr_before -or $o.cinema_pixels_changed -lt 1) { throw 'Recibo de realce/cinema congelado divergente' }
           $icon = Get-FileHash (Join-Path $pasta 'identidade_visual/app.ico') -Algorithm SHA256
           if ($icon.Hash.ToLowerInvariant() -ne 'e9608de9b4e6947aaf0974625a3b51057d401d029ac4233a38061d3b5aa5c6e0') { throw 'Icone original divergente' }
           $uninstall = Join-Path $pasta 'unins000.exe'
