@@ -71,6 +71,29 @@ def qa_optics(destino):
     assert np.array_equal(np.asarray(aplicar(im,[{"op":"detalhe","valor":0}])),orig)
     with Path(destino).open("x",encoding="utf8") as f:json.dump({"ok":True,"versao":"0.12.1","realce_detalhes":True,"cinema_float32":True,"neon_preset":True,"alpha_unchanged":True,"zero_identity":True,"original_dimensions":True,"psnr_before":psnr_before,"psnr_after":psnr_after,"cinema_pixels_changed":int(np.any(cine!=bright,axis=2).sum()),"optical_reconstruction":False},f,ensure_ascii=False,indent=2)
 
+def qa_structural(destino):
+    import cv2,numpy as np
+    from PIL import Image
+    from app.effects import aplicar
+    from app.diagnostico_4k import diagnosticar
+    from app.diagnostico_estrutural import diagnosticar as estrutural
+    from app.ensaios_motriz import ensaiar
+    a=np.full((512,704,3),25,np.uint8);cv2.rectangle(a,(65,50),(290,195),(160,190,220),-1)
+    cv2.rectangle(a,(390,45),(635,185),(230,170,50),6,cv2.LINE_AA);cv2.line(a,(55,310),(305,420),(80,210,240),4,cv2.LINE_AA)
+    cv2.circle(a,(525,370),71,(200,190,90),6,cv2.LINE_AA);cv2.circle(a,(525,370),31,(130,200,240),-1,cv2.LINE_AA);cv2.line(a,(55,270),(305,270),(230,220,150),3,cv2.LINE_AA)
+    y,x=np.mgrid[:512,:704].astype(np.float32);mx=x.copy();mx[:,40:310]+=np.sin(y[:,40:310]/12)*1.3;my=y.copy();my[42:204,45:310]+=np.sin(x[42:204,45:310]/17)
+    blur=cv2.GaussianBlur(cv2.remap(a,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101),(0,0),2.2)
+    _,enc=cv2.imencode(".jpg",cv2.cvtColor(blur,cv2.COLOR_RGB2BGR),[cv2.IMWRITE_JPEG_QUALITY,72]);b=cv2.cvtColor(cv2.imdecode(enc,1),cv2.COLOR_BGR2RGB)
+    im=Image.fromarray(b).convert("RGBA");out=np.asarray(aplicar(im,[{"op":"geometria","valor":1}]))
+    psnr_before=float(cv2.PSNR(a,b));psnr_after=float(cv2.PSNR(a,out[...,:3]))
+    assert psnr_after>psnr_before+.3 and np.array_equal(out[275:465,430:620,:3],b[275:465,430:620])
+    assert np.array_equal(np.asarray(aplicar(im,[{"op":"geometria","valor":0}])),np.asarray(im))
+    before=b.copy();q=diagnosticar(b);s=estrutural(b);assert q["dimensoes"]==[704,512] and len(s["regioes"])>0 and np.array_equal(before,b)
+    try:ensaiar(b,"hatl",Path(destino).with_name("config-nao-existe.json"))
+    except FileNotFoundError:pass
+    else:raise RuntimeError("motor externo aceitou configuração ausente")
+    with Path(destino).open("x",encoding="utf8") as f:json.dump({"ok":True,"versao":"0.12.1","geometria_evidenciada":True,"curva_intacta":True,"zero_identidade":True,"diagnostico_4k":True,"diagnostico_estrutural":True,"sem_escrita":True,"externo_config_guard":True,"psnr_before":psnr_before,"psnr_after":psnr_after},f,ensure_ascii=False,indent=2)
+
 if __name__=="__main__":
     if len(sys.argv)==3 and sys.argv[1]=="--smoke-file":
         try:smoke(sys.argv[2])
@@ -80,5 +103,8 @@ if __name__=="__main__":
         except Exception:sys.exit(1)
     elif len(sys.argv)==3 and sys.argv[1]=="--qa-optics-file":
         try:qa_optics(sys.argv[2])
+        except Exception:sys.exit(1)
+    elif len(sys.argv)==3 and sys.argv[1]=="--qa-structural-file":
+        try:qa_structural(sys.argv[2])
         except Exception:sys.exit(1)
     else:main()
