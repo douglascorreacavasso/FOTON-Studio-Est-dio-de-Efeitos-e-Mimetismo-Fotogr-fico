@@ -187,7 +187,7 @@ def main():
         if estado["original"] is None:return
         estado["saida"]=aplicar(estado["original"],receita);estado["receita"]=receita;mostrar()
     def manual():
-        try:atualizar([{"op":k,"valor":v.get()} for k,v in sliders.items()])
+        try:atualizar([{"op":("cinema_neon" if k=="cinema" and perfil_cinema.get()=="NEON forte" else k),"valor":v.get()} for k,v in sliders.items()])
         except Exception as e:messagebox.showerror("Efeito",str(e))
     def mimetismo():
         if estado["original"] is None:return messagebox.showinfo("FOTON","Abra a imagem original.")
@@ -262,6 +262,7 @@ def main():
     def reset():
         atualizar([])
         for k,v in sliders.items():v.set(0 if k in ("detalhe","cinema") else 1)
+        perfil_cinema.set("Suave")
     def mesa_validacao(receita):
         w=tk.Toplevel(root);w.title("Validação fotográfica — receita congelada");w.geometry("1120x690");w.minsize(850,560)
         w.transient(root);w.grab_set()
@@ -354,6 +355,8 @@ def main():
     for k,lo,hi in [("brilho",.5,1.8),("contraste",.5,1.8),("saturacao",0,2),("nitidez",0,2),("detalhe",0,1.5),("cinema",0,1)]:
         ttk.Label(controles,text=("Detalhes existentes (sem ampliação)" if k=="detalhe" else "Cinema float32 (estética)" if k=="cinema" else k.capitalize())).pack(pady=(12,0));v=tk.DoubleVar(value=0 if k in ("detalhe","cinema") else 1);sliders[k]=v
         ttk.Scale(controles,from_=lo,to=hi,variable=v,orient="horizontal").pack(fill="x")
+    perfil_cinema=tk.StringVar(value="Suave")
+    ttk.Combobox(controles,textvariable=perfil_cinema,values=("Suave","NEON forte"),state="readonly").pack(fill="x",pady=(3,0))
     ttk.Button(controles,text="Aplicar ajustes",command=manual,style="Accent.TButton").pack(fill="x",pady=12)
     ttk.Button(controles,text="Restaurar original",command=reset).pack(fill="x")
     def camadas():
