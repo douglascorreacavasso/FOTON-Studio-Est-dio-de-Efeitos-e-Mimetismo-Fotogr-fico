@@ -261,7 +261,7 @@ def main():
             except Exception as e:messagebox.showerror("Exportar",str(e))
     def reset():
         atualizar([])
-        for k,v in sliders.items():v.set(0 if k=="detalhe" else 1)
+        for k,v in sliders.items():v.set(0 if k in ("detalhe","cinema") else 1)
     def mesa_validacao(receita):
         w=tk.Toplevel(root);w.title("Validação fotográfica — receita congelada");w.geometry("1120x690");w.minsize(850,560)
         w.transient(root);w.grab_set()
@@ -351,8 +351,8 @@ def main():
     for label,cmd in [("Abrir imagem",abrir_imagem),("Mimetizar efeito",mimetismo),("CAIN R24 • Variações",cain_creative),("Biblioteca de receitas",biblioteca),("Exportar PNG",salvar)]:
         ttk.Button(barra,text=label,command=cmd,style="Accent.TButton" if label.startswith("CAIN") else "TButton").pack(side="left",padx=4)
     sliders={}
-    for k,lo,hi in [("brilho",.5,1.8),("contraste",.5,1.8),("saturacao",0,2),("nitidez",0,2),("detalhe",0,1.5)]:
-        ttk.Label(controles,text=("Detalhes existentes (sem ampliação)" if k=="detalhe" else k.capitalize())).pack(pady=(12,0));v=tk.DoubleVar(value=0 if k=="detalhe" else 1);sliders[k]=v
+    for k,lo,hi in [("brilho",.5,1.8),("contraste",.5,1.8),("saturacao",0,2),("nitidez",0,2),("detalhe",0,1.5),("cinema",0,1)]:
+        ttk.Label(controles,text=("Detalhes existentes (sem ampliação)" if k=="detalhe" else "Cinema float32 (estética)" if k=="cinema" else k.capitalize())).pack(pady=(12,0));v=tk.DoubleVar(value=0 if k in ("detalhe","cinema") else 1);sliders[k]=v
         ttk.Scale(controles,from_=lo,to=hi,variable=v,orient="horizontal").pack(fill="x")
     ttk.Button(controles,text="Aplicar ajustes",command=manual,style="Accent.TButton").pack(fill="x",pady=12)
     ttk.Button(controles,text="Restaurar original",command=reset).pack(fill="x")
