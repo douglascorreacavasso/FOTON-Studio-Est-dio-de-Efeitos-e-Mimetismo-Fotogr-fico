@@ -3,3 +3,6 @@
 
 # Preserve exact pinned CAIN bytes on every checkout.
 app/cain-r19/** -text
+
+# Preserve the exact MOTRIZ luminous-core module.
+app/nucleo_luminoso.py -text

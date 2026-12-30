@@ -23,6 +23,7 @@ OPERADORES={
  "cinema":(0.0,1.0,_RealceDetalhes),
  "cinema_neon":(0.0,1.0,_RealceDetalhes),
  "geometria":(0.0,1.0,_RealceDetalhes),
+ "nucleo_luminoso":(0.0,1.0,_RealceDetalhes),
 }
 
 def abrir(path):
@@ -45,14 +46,22 @@ def aplicar(im, receita):
         if not lo<=v<=hi or not math.isfinite(v):
             raise ValueError("Parâmetro fora dos limites.")
         alpha=out.getchannel("A")
-        if op in ("detalhe", "cinema", "cinema_neon", "geometria"):
+        if op in ("detalhe", "cinema", "cinema_neon", "geometria", "nucleo_luminoso"):
             import cv2
             import numpy as np
             from .realce_detalhes import realcar
             a=np.asarray(out.convert("RGB"))
             # Não alterar áreas transparentes ou parcialmente transparentes nem halos próximos.
             prot=cv2.dilate((np.asarray(alpha)<255).astype(np.uint8),np.ones((9,9),np.uint8))>0
-            if op=="geometria":
+            if op=="nucleo_luminoso":
+                from .nucleo_luminoso import process
+                rgb=a.copy()
+                if v:
+                    estimada,mask,_=process(a)
+                    aceitar=mask & ~prot
+                    rgb[aceitar]=np.rint(a[aceitar].astype(np.float32)*(1-float(v))+estimada[aceitar].astype(np.float32)*float(v)).astype(np.uint8)
+                out=Image.fromarray(rgb).convert("RGBA")
+            elif op=="geometria":
                 from .geometria_evidenciada import corrigir
                 rgb=a.copy() if not v else corrigir(a,intensidade=float(v),proteger=prot)[0]
                 out=Image.fromarray(rgb).convert("RGBA")

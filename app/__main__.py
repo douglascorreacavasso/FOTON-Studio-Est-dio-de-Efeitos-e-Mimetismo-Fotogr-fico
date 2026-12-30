@@ -190,8 +190,10 @@ def main():
         try:
             receita=[{"op":("cinema_neon" if k=="cinema" and perfil_cinema.get()=="NEON forte" else k),"valor":v.get()} for k,v in sliders.items()]
             if geometria_ativa.get():receita.append({"op":"geometria","valor":1.0})
+            if nucleo_ativo.get():receita.append({"op":"nucleo_luminoso","valor":1.0})
             atualizar(receita)
-            if geometria_ativa.get() and estado["original"] is not None:status.set("Retificação geométrica seletiva em prévia: linhas/cantos evidenciados; sem recriar textura. Compare antes de exportar.")
+            if nucleo_ativo.get() and estado["original"] is not None:status.set("Núcleo luminoso seletivo: só barras comprovadas por perfil. Compare antes de exportar.")
+            elif geometria_ativa.get() and estado["original"] is not None:status.set("Retificação geométrica seletiva em prévia: linhas/cantos evidenciados; sem recriar textura. Compare antes de exportar.")
         except Exception as e:messagebox.showerror("Efeito",str(e))
     def mimetismo():
         if estado["original"] is None:return messagebox.showinfo("FOTON","Abra a imagem original.")
@@ -268,6 +270,7 @@ def main():
         for k,v in sliders.items():v.set(0 if k in ("detalhe","cinema") else 1)
         perfil_cinema.set("Suave")
         geometria_ativa.set(False)
+        nucleo_ativo.set(False)
     def mesa_validacao(receita):
         w=tk.Toplevel(root);w.title("Validação fotográfica — receita congelada");w.geometry("1120x690");w.minsize(850,560)
         w.transient(root);w.grab_set()
@@ -364,6 +367,19 @@ def main():
     ttk.Combobox(controles,textvariable=perfil_cinema,values=("Suave","NEON forte"),state="readonly").pack(fill="x",pady=(3,0))
     geometria_ativa=tk.BooleanVar(value=False)
     ttk.Checkbutton(controles,text="Retificar linhas e cantos (prévia)",variable=geometria_ativa).pack(fill="x",pady=(3,0))
+    nucleo_ativo=tk.BooleanVar(value=False)
+    ttk.Checkbutton(controles,text="Núcleo luminoso (barras comprovadas)",variable=nucleo_ativo).pack(fill="x",pady=(3,0))
+    def diagnostico_nucleo():
+        if estado["saida"] is None:return messagebox.showinfo("Núcleo luminoso","Abra uma imagem.")
+        try:
+            import numpy as np
+            from .nucleo_luminoso import process
+            im=estado["saida"]
+            if im.getchannel("A").getextrema()!=(255,255):return messagebox.showinfo("Núcleo luminoso","Diagnóstico requer imagem opaca.")
+            _,mask,regioes=process(np.asarray(im.convert("RGB")))
+            messagebox.showinfo("Núcleo luminoso (somente leitura)",f"{len(regioes)} barras com evidência; {int(mask.sum())} pixels candidatos.\nPrévias e arquivos não alterados. Não é recuperação óptica.")
+        except Exception as e:messagebox.showerror("Núcleo luminoso",str(e))
+    ttk.Button(controles,text="Diagnóstico de barras (sem alterar)",command=diagnostico_nucleo).pack(fill="x",pady=(3,0))
     ttk.Button(controles,text="Aplicar ajustes",command=manual,style="Accent.TButton").pack(fill="x",pady=12)
     ttk.Button(controles,text="Restaurar original",command=reset).pack(fill="x")
     def camadas():
