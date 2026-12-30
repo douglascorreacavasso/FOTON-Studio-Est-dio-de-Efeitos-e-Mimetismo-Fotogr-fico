@@ -46,11 +46,35 @@ def qa_runtime(destino):
     out={"ok":True,"versao":"0.12.1","five_optical_tests":{"identidade":True,"mudanca":True,"analisar":True,"filtros":True,"rejeicoes":True},"optical_identity":id,"optical_negative":change,"rejected_inputs":rejected,"planning_engine":q["planning_engine"],"planning_receipts":q["planning_receipts"],"cain_proposals":len(q["proposals"]),"cain_families":q["selected_structural_families"],"cain_gate_receipt":q["gate_proof"]["gateReceipt"],"same_budget":12,"original_unchanged":True,"no_training":True,"motriz_visual_palette":True,"palette_opaque_pixels":800}
     with Path(destino).open("x",encoding="utf8") as f:json.dump(out,f,ensure_ascii=False,indent=2)
 
+def qa_optics(destino):
+    import cv2,numpy as np
+    from PIL import Image
+    from app.effects import aplicar
+    y,x=np.mgrid[:200,:400]
+    g=(60+80*(x>110)+50*np.exp(-((y-.15*x-55)/3)**2)).astype(np.uint8)
+    true=np.repeat(g[...,None],3,2);blur=cv2.GaussianBlur(true,(0,0),1.5)
+    alpha=np.full(g.shape,255,np.uint8);alpha[:,:20]=0;alpha[:,20:30]=100
+    orig=np.dstack([blur,alpha]);im=Image.fromarray(orig)
+    detalhe=np.asarray(aplicar(im,[{"op":"detalhe","valor":1}]))
+    assert np.array_equal(detalhe[...,3],alpha) and np.array_equal(detalhe[:,:34],orig[:,:34])
+    psnr_before=float(cv2.PSNR(true[:,40:],blur[:,40:]))
+    psnr_after=float(cv2.PSNR(true[:,40:],detalhe[:,40:,:3]))
+    assert psnr_after>psnr_before
+    bright=orig.copy();bright[70:100,100:300,:3]=[250,200,90];light=Image.fromarray(bright)
+    cine=np.asarray(aplicar(light,[{"op":"cinema","valor":1}]))
+    assert np.array_equal(cine[...,3],alpha) and np.array_equal(cine[:,:34],bright[:,:34]) and not np.array_equal(cine,bright)
+    assert np.array_equal(np.asarray(aplicar(light,[{"op":"cinema","valor":0}])),bright)
+    assert np.array_equal(np.asarray(aplicar(im,[{"op":"detalhe","valor":0}])),orig)
+    with Path(destino).open("x",encoding="utf8") as f:json.dump({"ok":True,"versao":"0.12.1","realce_detalhes":True,"cinema_float32":True,"alpha_unchanged":True,"zero_identity":True,"original_dimensions":True,"psnr_before":psnr_before,"psnr_after":psnr_after,"cinema_pixels_changed":int(np.any(cine!=bright,axis=2).sum()),"optical_reconstruction":False},f,ensure_ascii=False,indent=2)
+
 if __name__=="__main__":
     if len(sys.argv)==3 and sys.argv[1]=="--smoke-file":
         try:smoke(sys.argv[2])
         except Exception:sys.exit(1)
     elif len(sys.argv)==3 and sys.argv[1]=="--qa-runtime-file":
         try:qa_runtime(sys.argv[2])
+        except Exception:sys.exit(1)
+    elif len(sys.argv)==3 and sys.argv[1]=="--qa-optics-file":
+        try:qa_optics(sys.argv[2])
         except Exception:sys.exit(1)
     else:main()
