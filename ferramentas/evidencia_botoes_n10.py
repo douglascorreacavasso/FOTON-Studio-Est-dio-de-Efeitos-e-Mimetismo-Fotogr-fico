@@ -50,10 +50,21 @@ def main():
             root.update()
             shot(root,out/"principal-classico.png")
             w=root.winfo_width();h=root.winfo_height()
+            heights={b.cget("text"):b.winfo_height() for b in (abrir,aplicar,restaurar)}
+            ultimo=find(root,"Ensaios MOTRIZ (HAT-L / Depth)")
+            assert ultimo is not None
+            def visivel(b):
+                parent=b.nametowidget(b.winfo_parent())
+                return b.winfo_ismapped() and b.winfo_height()>1 and b.winfo_rooty()+b.winfo_height()<=parent.winfo_rooty()+parent.winfo_height()
+            assert visivel(ultimo),"Ação final oculta no clássico."
             toggle.invoke();root.update()
             assert aplicar.cget("style")==CLASSES["vidro"]
             assert restaurar.cget("style")==CLASSES["metal"]
             assert (w,h)==(root.winfo_width(),root.winfo_height())
+            assert visivel(ultimo),"Ação final oculta no N10."
+            newheights={b.cget("text"):b.winfo_height() for b in (abrir,aplicar,restaurar)}
+            assert all(newheights[k]<=heights[k]+2 for k in heights),(heights,newheights)
+            checks.update({"acao_final_visivel":True,"altura_classico":heights,"altura_n10":newheights})
             shot(root,out/"principal-n10.png")
             # Exercita ttk nativo, foco e ativação por espaço; callback de restaurar protegido.
             original=restaurar.cget("command");calls=[]

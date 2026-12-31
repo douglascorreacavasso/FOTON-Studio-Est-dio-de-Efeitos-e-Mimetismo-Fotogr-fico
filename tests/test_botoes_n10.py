@@ -16,6 +16,8 @@ class TesteMaterial(unittest.TestCase):
                 self.assertEqual(img.mode,"RGBA")
                 self.assertEqual(img.tobytes(),material(f,e).tobytes())
                 digests[e]=sha256(img.tobytes()).hexdigest()
+                # Centro extensível sem gradiente: emendas horizontais não são aceitáveis.
+                self.assertEqual(img.getpixel((32,17)),img.getpixel((32,21)))
             self.assertEqual(len(set(digests.values())),4)
             self.assertNotEqual(material(f,"normal",True).tobytes(),material(f).tobytes())
         self.assertNotEqual(material("metal").tobytes(),material("vidro").tobytes())

@@ -3,7 +3,7 @@ A imagem de nove partes é gerada uma vez por janela/escala; ttk mantém comando
 foco, teclado e estados nativos. Sem animações, captura de tela ou dependência de GPU.
 """
 from __future__ import annotations
-from math import hypot, sin, exp, isfinite
+from math import hypot, exp, isfinite
 from weakref import WeakKeyDictionary
 
 from PIL import Image, ImageTk
@@ -90,21 +90,25 @@ def material(familia="metal", estado="normal", foco=False, escala=1.0):
                     pix[ix,iy]=(0,5,15,a if ds<5 else 0)
                 continue
             t=min(1,max(0,(y-2-dy)/29))
-            if t < .44:
-                c=_mix(top,base,min(1,t/.32))
+            def smooth(v):
+                v=min(1,max(0,v));return v*v*(3-2*v)
+            if t<.32:
+                c=_mix(top,base,smooth(t/.32))
+            elif t<=.78:
+                c=base
             else:
-                c=_mix(base,bottom,(t-.44)/.56)
-            # Reflexo superior suave e microestrutura horizontal discreta.
-            sheen=exp(-((t-.135)/.085)**2)*(.07 if vidro else .014)
-            grain=(sin(y*2.9)+.4*sin(y*9.1))*(.0014 if vidro else .003)
-            if not alpha:sheen=grain=0
-            c=tuple(max(0,v+sheen+grain) for v in c)
+                c=_mix(base,bottom,smooth((t-.78)/.22))
+            # Reflexo superior suave. O trecho central tem cor constante para
+            # uma expansão de nove partes sem emendas ou estrias.
+            sheen=exp(-((t-.11)/.07)**2)*(.055 if vidro else .013) if t<.32 else 0
+            if not alpha:sheen=0
+            c=tuple(max(0,v+sheen) for v in c)
             # Bevel / reflexo de contorno aumenta em ângulo rasante.
             edge=exp(-(-d/.95)**2)
-            if t<.48:
-                c=_mix(c,rim,edge*(.85 if alpha else .42))
-            else:
-                c=_mix(c,_rgb("#071322"),edge*.60)
+            # A transição superior/inferior é contínua; não cria uma divisão reta.
+            rasante=smooth((.8-t)/.6)
+            c=_mix(c,rim,edge*rasante*(.85 if alpha else .42))
+            c=_mix(c,_rgb("#071322"),edge*(1-rasante)*.60)
             pix[ix,iy]=tuple(_srgb(v) for v in c)+(255,)
     return img.resize((w,h),Image.Resampling.LANCZOS)
 
@@ -142,7 +146,9 @@ class CamadaN10:
                 ("disabled",im("disabled")),("pressed","focus",im("pressed",True)),
                 ("pressed",im("pressed")),("active","focus",im("active",True)),
                 ("active",im("active")),("focus",im("normal",True)),
-                border=borda,sticky="nswe")
+                # O recorte NÃO vira padding/min-size da caixa de conteúdo.
+                # Conserva o tamanho original do botão (texto + padding ttk).
+                border=borda,padding=(1,1,1,1),width=1,height=1,sticky="nswe")
             self.style.layout(nome,[(elemento,{"sticky":"nswe","children":[
                 ("Button.padding",{"sticky":"nswe","children":[("Button.label",{"sticky":"nswe"})]})]})])
             self.style.configure(nome,foreground=FG,padding=(9,6))
