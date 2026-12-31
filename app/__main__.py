@@ -146,6 +146,8 @@ def main():
     root=tk.Tk();root.title("FOTON Studio — 0.10.0");root.geometry("1200x820");root.minsize(1000,650);root.configure(bg="#0A1428")
     from .tema import instalar
     instalar(root,"#22D3EE")
+    from .botoes_n10 import CamadaN10
+    botoes_n10=CamadaN10(root)
     pasta.mkdir(parents=True,exist_ok=True)
     png,ico=garantir(pasta/"identidade_visual")
     icon=tk.PhotoImage(file=str(png));root.iconphoto(True,icon)
@@ -367,8 +369,14 @@ def main():
         from .laboratorio_semantico import abrir_laboratorio_semantico
         abrir_laboratorio_semantico(root,estado["saida"],estado["origem"])
     ttk.Button(barra_status,text="Laboratório semântico",command=abrir_semantico).grid(row=0,column=2,sticky="e",padx=(4,0))
+    modo_n10=tk.BooleanVar(value=False)
+    escolha_n10=ttk.Checkbutton(barra_status,text="Botões N10",variable=modo_n10,command=lambda:modo_n10.set(botoes_n10.ativar(modo_n10.get())))
+    escolha_n10.grid(row=0,column=3,sticky="e",padx=(8,0))
+    if not botoes_n10.available:
+        escolha_n10.state(["disabled"])
     for label,cmd in [("Abrir imagem",abrir_imagem),("Mimetizar efeito",mimetismo),("CAIN R24 • Variações",cain_creative),("Biblioteca de receitas",biblioteca),("Exportar PNG",salvar)]:
-        ttk.Button(barra,text=label,command=cmd,style="Accent.TButton" if label.startswith("CAIN") else "TButton").pack(side="left",padx=4)
+        botao=ttk.Button(barra,text=label,command=cmd,style="Accent.TButton" if label.startswith("CAIN") else "TButton")
+        botoes_n10.registrar(botao,"vidro" if label.startswith("CAIN") or label=="Exportar PNG" else "metal").pack(side="left",padx=4)
     sliders={}
     for k,lo,hi in [("brilho",.5,1.8),("contraste",.5,1.8),("saturacao",0,2),("nitidez",0,2),("detalhe",0,1.5),("cinema",0,1)]:
         ttk.Label(controles,text=("Detalhes existentes (sem ampliação)" if k=="detalhe" else "Cinema float32 (estética)" if k=="cinema" else k.capitalize())).pack(pady=(12,0));v=tk.DoubleVar(value=0 if k in ("detalhe","cinema") else 1);sliders[k]=v
@@ -390,8 +398,8 @@ def main():
             messagebox.showinfo("Núcleo luminoso (somente leitura)",f"{len(regioes)} barras com evidência; {int(mask.sum())} pixels candidatos.\nPrévias e arquivos não alterados. Não é recuperação óptica.")
         except Exception as e:messagebox.showerror("Núcleo luminoso",str(e))
     ttk.Button(controles,text="Diagnóstico de barras (sem alterar)",command=diagnostico_nucleo).pack(fill="x",pady=(3,0))
-    ttk.Button(controles,text="Aplicar ajustes",command=manual,style="Accent.TButton").pack(fill="x",pady=12)
-    ttk.Button(controles,text="Restaurar original",command=reset).pack(fill="x")
+    botoes_n10.registrar(ttk.Button(controles,text="Aplicar ajustes",command=manual,style="Accent.TButton"),"vidro").pack(fill="x",pady=12)
+    botoes_n10.registrar(ttk.Button(controles,text="Restaurar original",command=reset)).pack(fill="x")
     def camadas():
         from .mesa_camadas import abrir_mesa
         abrir_mesa(root,estado["saida"] if estado["saida"] is not None else Image.new("RGBA",(1024,768)),rede)
@@ -439,8 +447,8 @@ def main():
     ttk.Button(controles,text="MOTRIZ · Paleta da prévia",command=direcao_visual).pack(fill="x",pady=6)
     def ajustes():
         from .mesa_ajustes import abrir_mesa
-        abrir_mesa(root,estado["saida"])
-    ttk.Button(controles,text="Editor não destrutivo",command=ajustes).pack(fill="x",pady=6)
+        abrir_mesa(root,estado["saida"],botoes_n10=botoes_n10)
+    botoes_n10.registrar(ttk.Button(controles,text="Editor não destrutivo",command=ajustes)).pack(fill="x",pady=6)
     def diagnostico_4k():
         if estado["saida"] is None:return messagebox.showinfo("Diagnóstico 4K","Abra uma imagem antes.")
         try:
