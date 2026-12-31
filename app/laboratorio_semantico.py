@@ -12,8 +12,8 @@ def abrir_laboratorio_semantico(root,imagem,origem=None):
     from tkinter import ttk,filedialog,messagebox
     from .triagem_necessidade import diagnosticar
     from .interpretacao_semantica import observar
-    from .motor_semantico import render_scene,validate_scene,detect_peaks
-    from .emissao_discreta import avaliar_recriacao_emissiva
+    from .motor_semantico import render_scene
+    from .auditoria_cena import auditar
     if imagem is None:return messagebox.showinfo('Laboratório semântico','Abra uma imagem primeiro.')
     im=imagem.convert('RGBA').copy()
     if min(im.size)<384:return messagebox.showinfo('Laboratório semântico','O renderizador experimental requer região nativa de 384 × 384, sem ampliar.')
@@ -26,7 +26,7 @@ def abrir_laboratorio_semantico(root,imagem,origem=None):
     ttk.Label(fields,text='Recorte nativo 384×384; X').pack(side='left');ttk.Entry(fields,width=8,textvariable=vx).pack(side='left',padx=4);ttk.Label(fields,text='Y').pack(side='left');ttk.Entry(fields,width=8,textvariable=vy).pack(side='left',padx=4)
     intencao=tk.StringVar(value='desconhecida');ttk.Combobox(fields,state='readonly',values=('desconhecida','preservar_desfoque','nitidez_estrutura'),textvariable=intencao,width=22).pack(side='left',padx=4)
     opt=tk.BooleanVar(value=False);override=tk.BooleanVar(value=False);aceitar_gate=tk.BooleanVar(value=False)
-    state={'roi':None,'diagnostico':None,'observacao':None,'scene':None,'result':None,'photos':[],'busy':False,'coord':None,'sha':None,'render_token':None,'gate':False};q=queue.Queue()
+    state={'roi':None,'diagnostico':None,'observacao':None,'scene':None,'result':None,'photos':[],'busy':False,'coord':None,'sha':None,'render_token':None,'gate':False,'integrity':False};q=queue.Queue()
     detail=tk.Text(win,height=11,wrap='word');detail.grid(row=3,column=0,sticky='ew',padx=10,pady=4);detail.configure(state='disabled')
     panel=ttk.Frame(win);panel.grid(row=4,column=0,sticky='nsew',padx=10,pady=4);panel.columnconfigure((0,1),weight=1);panel.rowconfigure(1,weight=1)
     ttk.Label(panel,text='REFERÊNCIA DA REGIÃO').grid(row=0,column=0);ttk.Label(panel,text='RECRIAÇÃO ESTIMADA — não original recuperado').grid(row=0,column=1)
@@ -39,7 +39,7 @@ def abrir_laboratorio_semantico(root,imagem,origem=None):
     def report(t):
         detail.configure(state='normal');detail.delete('1.0','end');detail.insert('end',t);detail.configure(state='disabled')
     def disable_export(*_):
-        state['result']=None;state['gate']=False;aceitar_gate.set(False)
+        state['result']=None;state['gate']=False;state['integrity']=False;aceitar_gate.set(False)
         export.configure(state='disabled')
     def invalidate(*_):
         if state['busy']:return
@@ -79,9 +79,9 @@ def abrir_laboratorio_semantico(root,imagem,origem=None):
         if kind=='erro':status.set('Render não realizado.');messagebox.showerror('Render',str(result),parent=win);return
         if state['render_token']!=(vx.get(),vy.get(),intencao.get(),bool(opt.get()),bool(override.get())):
             invalidate();return
-        candidate,mask,info,auditoria=result;state['result']=candidate;state['gate']=all(z['gate_independente'] for z in auditoria);show(state['roi'],candidate)
-        detail.configure(state='normal');detail.insert('end','\nAUDITORIA EMISSIVA (não fotorealismo):\n'+json.dumps(auditoria,ensure_ascii=False,indent=2));detail.configure(state='disabled')
-        export.configure(state='normal' if state['gate'] else 'disabled');status.set(f"Recriação estimada: {int(mask.sum())} pixels de máscara. Gate independente: {'aprovado' if state['gate'] else 'não aprovado; aceite experimental para exportar'}. Nenhum original alterado.")
+        candidate,mask,info,auditoria=result;state['result']=candidate;state['gate']=auditoria['cena_integral_aprovada'];state['integrity']=auditoria['pixels_fora_mascara_preservados'];show(state['roi'],candidate)
+        detail.configure(state='normal');detail.insert('end','\nAUDITORIA PARCIAL DE COMPOSIÇÃO E LUZ (não fotorealismo):\n'+json.dumps(auditoria,ensure_ascii=False,indent=2));detail.configure(state='disabled')
+        export.configure(state='normal' if state['gate'] and state['integrity'] else 'disabled');status.set(f"Recriação estimada: {int(mask.sum())} pixels de máscara. Gates locais: {'aprovados' if auditoria['gates_locais_aprovados'] else 'pendentes ou reprovados'}; parede não avaliada. {'Confirme exportação experimental' if state['integrity'] else 'Exportação bloqueada: alteração fora da máscara'}. Nenhum original alterado.")
     def render():
         if state['scene'] is None or state['busy']:return
         if not opt.get():return messagebox.showinfo('Confirmação','Confirme explicitamente as hipóteses e aceite recriação, não recuperação óptica.',parent=win)
@@ -91,15 +91,12 @@ def abrir_laboratorio_semantico(root,imagem,origem=None):
         def work():
             try:
                 candidate,mask,info=render_scene(roi,scene,accept_semantic=True)
-                val=validate_scene(scene,accept_semantic=True);auditoria=[]
-                for srcobj in scene['objects']:
-                    if srcobj.get('primitive')!='cylinder':continue
-                    rod=next(z for z in val['rods'] if z['id']==srcobj['id']);p0,_=detect_peaks(roi,rod);p1,_=detect_peaks(candidate,rod);g=avaliar_recriacao_emissiva(roi,candidate,srcobj['a'],srcobj['b'],srcobj['radius']);auditoria.append({'id':rod['id'],'picos_originais_px':[z['axial_px'] for z in p0],'picos_recriados_px':[z['axial_px'] for z in p1],'gate_independente':g['gate'],'recall_picos':g['recall_picos'],'precisao_picos':g['precisao_picos'],'gaps_preservados':[z['preservado'] for z in g['gaps']]})
+                auditoria=auditar(roi,candidate,mask,scene)
                 q.put(('ok',(candidate,mask,info,auditoria)))
             except Exception as e:q.put(('erro',str(e)))
         threading.Thread(target=work,daemon=True).start();win.after(150,receive)
     def save():
-        if state['result'] is None or state['busy'] or (not state['gate'] and not aceitar_gate.get()):return
+        if state['result'] is None or state['busy'] or not state['integrity'] or (not state['gate'] and not aceitar_gate.get()):return
         path=filedialog.asksaveasfilename(parent=win,defaultextension='.png',filetypes=[('PNG','*.png')]);
         if not path:return
         try:
@@ -117,8 +114,8 @@ def abrir_laboratorio_semantico(root,imagem,origem=None):
     ttk.Checkbutton(checks,text='Intervenção humana se diagnóstico abstiver',variable=override,command=disable_export).pack(side='left',padx=4)
     render_btn=ttk.Button(checks,text='Renderizar cena confirmada',command=render,state='disabled');render_btn.pack(side='left',padx=4)
     def aceitar_experimental():
-        export.configure(state='normal' if state['result'] is not None and (state['gate'] or aceitar_gate.get()) and not state['busy'] else 'disabled')
-    ttk.Checkbutton(win,text='Aceito exportar como experimento mesmo se o gate emissivo não aprovar',variable=aceitar_gate,command=aceitar_experimental).grid(row=5,column=0,sticky='w',padx=10,pady=2)
+        export.configure(state='normal' if state['result'] is not None and state['integrity'] and (state['gate'] or aceitar_gate.get()) and not state['busy'] else 'disabled')
+    ttk.Checkbutton(win,text='Compreendo os limites da auditoria e aceito exportar como experimento',variable=aceitar_gate,command=aceitar_experimental).grid(row=5,column=0,sticky='w',padx=10,pady=2)
     export=ttk.Button(win,text='Exportar PNG da recriação (novo arquivo)',command=save,state='disabled');export.grid(row=6,column=0,sticky='ew',padx=10,pady=4)
     ttk.Label(win,textvariable=status,wraplength=1040).grid(row=7,column=0,sticky='ew',padx=10,pady=(2,8))
     for v in (vx,vy,intencao):v.trace_add('write',invalidate)
