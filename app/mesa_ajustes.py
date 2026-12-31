@@ -4,7 +4,10 @@ from tkinter import ttk,filedialog,messagebox,colorchooser
 from PIL import Image,ImageTk
 from . import ajustes,cor_icc,imagens_grandes
 
-def abrir_mesa(root,base=None):
+def abrir_mesa(root,base=None,*,botoes_n10=None):
+    def botao(parent,text,command,familia="metal"):
+        b=ttk.Button(parent,text=text,command=command)
+        return botoes_n10.registrar(b,familia) if botoes_n10 is not None else b
     w=tk.Toplevel(root);w.title("FOTON — Ajustes não destrutivos · V0.10");w.geometry("1200x800");w.minsize(1000,680)
     s={"doc":ajustes.Documento(cor_icc.converter(base,cor_icc.srgb())) if base is not None else None,"sel":None,"points":[],"color":[255,180,40],"pic":None,"scale":1,"offset":(0,0)}
     status=tk.StringVar(value="Abra uma imagem RGB ou projeto de ajustes.")
@@ -91,9 +94,9 @@ def abrir_mesa(root,base=None):
     canvas.bind("<ButtonPress-1>",press);canvas.bind("<B1-Motion>",drag);canvas.bind("<ButtonRelease-1>",lambda e:safe(lambda:release(e)))
     canvas.bind("<Configure>",lambda e:show())
     for t,f in (("Abrir imagem",open_image),("Prévia grande",lambda:open_image(True)),("Abrir projeto",open_project),("Salvar projeto",save),("Exportar sRGB",export),("Exportar P3",lambda:export(True))):
-        ttk.Button(bar,text=t,command=lambda f=f:safe(f)).pack(side="left",padx=3)
+        botao(bar,t,lambda f=f:safe(f),"vidro" if t.startswith("Exportar") else "metal").pack(side="left",padx=3)
     for parent,t,f in ((left,"Cor do pincel",color),(left,"Limpar seleção",lambda:s.update(sel=None) or show()),(right,"Adicionar ajuste",add),(right,"Desfazer",undo),(right,"Refazer",redo)):
-        ttk.Button(parent,text=t,command=lambda f=f:safe(f)).pack(fill="x",pady=3)
+        botao(parent,t,lambda f=f:safe(f),"vidro" if t=="Adicionar ajuste" else "metal").pack(fill="x",pady=3)
     ttk.Label(w,textvariable=status).pack(fill="x",padx=12,pady=8)
     w.after_idle(show)
     return w
